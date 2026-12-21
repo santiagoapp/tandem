@@ -11,7 +11,7 @@ Tandem has four parts, each interactive:
 - **The reference product:** a small neobank run by five people and their agents.
 - **The curriculum:** ten chapters and eighty lessons, each with diagrams or animations, an AI lab and a check.
 
-Version 2.1. It was revised after field tests against real incidents and projects, and has not yet been used by a real team. The site lists its known weak points.
+Version 2.2. It was revised after field tests against real incidents and projects, and has not yet been used by a real team. The site lists its known weak points.
 
 ## Contributing
 

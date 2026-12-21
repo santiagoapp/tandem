@@ -2,6 +2,16 @@
 // Tandem, the working method for people, teams and their agents. Version 2.1: revised after field tests,
 // then after an adversarial review (agents.js holds the part about how agents are organised).
 (function () {
+  // The one place the version is set. Every page reads it from here.
+  const VERSION = '2.2', VDATE = 'December 2026';
+  // [version, what it was, how it was checked]
+  const HISTORY = [
+    ['1.0', 'The cycle, thirteen rules, four roles and four risk tiers.', 'Tested on paper against 46 real cases, six projects and nine settings, and in a live build experiment. It did badly.'],
+    ['2.0', 'Rewritten from those tests: the watch over what is already running, rebuilt tiers, nineteen rules, six profiles, a layer above the pod.', 'Reviewed by a critic whose only job was to attack it. Not tested on real cases.'],
+    ['2.1', 'How agents are organised: feedback at every stage, sizing rules, the manager agent, the triggers that send a decision to a person. Twenty-five rules.', 'Checked against published practice. Not tested.'],
+    ['2.2', 'Time and cost: where a change spends its time, same-day and two-day targets by tier, "waiting for a person" as a tracked number, and a project estimator.', 'Defaults compared with published measurements. Not tested.']
+  ];
+  window.TANDEM = { version: VERSION, date: VDATE, HISTORY };
   const D = window.PATH_DEMOS || (window.PATH_DEMOS = {});
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -142,7 +152,7 @@
     ['Hiring, careers, budgets', 'Out of scope.']];
   D.profiles = el => {
     let i = 0;
-    el.innerHTML = `<div class="hd">Which profile are you?</div><p class="goal">Version 1.0 claimed to fit everyone. Tested against nine real settings, it fitted none as written. Version 2 says who it is for, and what each setting changes.</p>
+    el.innerHTML = `<div class="hd">Which profile are you?</div><p class="goal">Version 1.0 claimed to fit everyone. Tested against nine real settings, it fitted none as written. Since version 2.0 the standard says who it is for, and what each setting changes.</p>
       <div class="ctl wrap">${PROFILES.map((t, k) => `<button class="btn" data-k="${k}">${esc(t[0])}</button>`).join('')}</div><div class="cap" aria-live="polite"></div>`;
     const cap = el.querySelector('.cap');
     function draw() { const t = PROFILES[i];
@@ -246,8 +256,8 @@
       const done = RULES.filter((r, k) => state.done['std2/r' + (k + 1)]).length;
       let n = 0;
       return `<div class="col wide" style="--line:var(--signal)">
-      <header class="st-head"><div class="meta"><span class="pill solid">The method</span><span class="pill">Part 2 of the standard</span><span class="pill">version 2.1</span><a class="pill" href="#tests">revised after field tests</a><a class="pill" href="#agents">agents at work</a></div>
-        <h1>Tandem</h1><p class="lede">A working method for small teams and their agents. It says who answers for what, how much attention each change gets, what is watched while nothing is changing, and what the team measures. Version 2 was rewritten after version 1 was tested against 46 real cases, six real projects, nine hard settings and a live build experiment. Version 2.1 adds how the agents themselves are organised, after a review whose only job was to attack version 2.</p></header>
+      <header class="st-head"><div class="meta"><span class="pill solid">The method</span><span class="pill">Part 2 of the standard</span><span class="pill">version ${VERSION}</span><a class="pill" href="#tests">revised after field tests</a><a class="pill" href="#agents">agents at work</a></div>
+        <h1>Tandem</h1><p class="lede">A working method for small teams and their agents. It says who answers for what, how much attention each change gets, what is watched while nothing is changing, and what the team measures. This is version ${VERSION}. <a href="#method/version-history">What each version changed, and how far each was tested.</a></p></header>
       <section class="block"><h2><small>Why a new method</small>What changed underneath the old ones</h2>
         <div class="prose" style="max-width:760px"><p>Scrum, Kanban and the rest were designed when writing code was the slow, expensive step. They ration building. With agents, building takes minutes. The slow steps are now on either side of it: deciding what is worth building, and proving that what came back is right and safe.</p>
         <p>Tandem rations those two instead. It keeps a person at the points where a decision or a judgment is needed, and gets everyone out of the way everywhere else.</p></div></section>
@@ -287,7 +297,9 @@
         <p class="next" id="std-score" aria-live="polite"><span class="eyebrow">Conformance</span><b>${done} of ${RULES.length} rules kept</b><span>Start with the lowest-numbered core rule you cannot tick.</span></p></section>
       <section class="block"><h2><small>Where it comes from</small>What Tandem takes, and what it changes</h2>
         <div class="tablewrap"><table class="plan"><tr><th>From</th><th>It keeps</th><th>It changes, for agents</th></tr>${SOURCES.map(a => `<tr><td><b>${esc(a[0])}</b></td><td>${esc(a[1])}</td><td>${esc(a[2])}</td></tr>`).join('')}</table></div>
-        <p class="src" style="max-width:760px">Tandem is this standard's own proposal. Version 2 was written from tests of version 1 on paper against real cases and from one small live experiment. Version 2.1 was written from a review of version 2 and from published practice, and has not been tested at all. Neither has been used by a real team. See <a href="#tests">the field tests</a> for what was found and <a href="#agents" data-goto="a-weak">the weak points</a> for what is still open.</p></section>
+        <p class="src" style="max-width:760px">Tandem is this standard's own proposal. No version of it has been used by a real team. See <a href="#tests">the field tests</a> for what was found and <a href="#agents" data-goto="a-weak">the weak points</a> for what is still open.</p></section>
+      <section class="block" id="version-history"><h2><small>Versions</small>Version history</h2>
+        <div class="tablewrap"><table class="plan"><tr><th>Version</th><th>What it was</th><th>How it was checked</th></tr>${HISTORY.map(h => `<tr><td class="num"><b>${h[0]}${h[0] === VERSION ? ' · current' : ''}</b></td><td>${esc(h[1])}</td><td>${esc(h[2])}</td></tr>`).join('')}</table></div></section>
       <nav class="pager"><a href="#map">← The standard</a><a href="#agents">Agents at work →</a></nav></div>`;
     }
   };

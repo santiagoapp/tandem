@@ -121,7 +121,7 @@
       const cell = ch => `<td class="au ${ch === '?' ? 'unk' : ch}">${{ K: 'keeps', P: 'partly', B: 'breaks', '?': 'unknown' }[ch]}</td>`;
       return `<div class="col wide" style="--line:var(--signal)">
       <header class="st-head"><div class="meta"><span class="pill solid">Field tests</span><span class="pill">of version 1.0</span><span class="pill">December 2026</span></div>
-        <h1>What happened when the standard met real cases</h1><p class="lede">Version 1.0 was tested four ways: against documented incidents, against how successful projects really work, against settings it was not written for, and in a live experiment where agents built the same feature with and without the cycle. It did badly in useful ways. Version 2 is the result.</p></header>
+        <h1>What happened when the standard met real cases</h1><p class="lede">Version 1.0 was tested four ways: against documented incidents, against how successful projects really work, against settings it was not written for, and in a live experiment where agents built the same feature with and without the cycle. It did badly in useful ways. Version 2.0 is the result, and later versions build on it.</p></header>
       <section class="block"><div class="cards four"><div class="fact"><span class="n">${n('C')} of ${CASES.length}</span><p>real incidents that version 1.0 would cleanly have caught. ${n('L')} more it would have limited. ${n('M')} it would have missed.</p></div>
         <div class="fact"><span class="n">1 of 13</span><p>rules kept by all six successful projects audited: a named person answers for every change.</p></div>
         <div class="fact"><span class="n">0 of 9</span><p>real settings where version 1.0 could be adopted as written.</p></div>
@@ -140,11 +140,11 @@
       <section class="block"><h2><small>Test 4</small>A live experiment: the same feature, built ${esc(String(L.builds || ''))} times</h2>${L.html || ''}</section>
       <section class="block"><h2><small>The result</small>What changed in version 2</h2>
         <div class="tablewrap"><table class="plan"><tr><th>Change</th><th>The evidence for it</th></tr>${CHANGES.map(c => `<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td></tr>`).join('')}</table></div>
-        <a class="next" href="#method"><span class="eyebrow">Part 2 of the standard</span><b>Read Tandem, version 2.1</b><span>Twenty-one core rules, four defaults, six profiles and the watch.</span></a></section>
+        <a class="next" href="#method"><span class="eyebrow">Part 2 of the standard</span><b>Read Tandem, version ${(window.TANDEM || {}).version || ''}</b><span>Twenty-one core rules, four defaults, six profiles and the watch.</span></a></section>
       <section class="block" style="max-width:760px"><h2><small>Honest limits</small>What these tests can and cannot show</h2><div class="prose">
         <ul><li><strong>Hindsight flatters and punishes.</strong> Judging whether a rule "would have" stopped a past incident is an opinion. The reviewers were told to be sceptical, and the cases were chosen partly because they looked hard for the standard.</li>
         <li><strong>The tests were run by AI agents,</strong> not by engineers who lived through these events. Facts were checked against public sources, and items that could not be confirmed were flagged; several primary documents could not be opened.</li>
-        <li><strong>Version 2 has not been tested.</strong> It was written from these findings. Whether it would do better on a fresh set of cases is unknown.</li>
+        <li><strong>No later version has been tested this way.</strong> Version 2.0 was written from these findings, and 2.1 and 2.2 build on it. Whether it would do better on a fresh set of cases is unknown.</li>
         <li><strong>No real team has used either version.</strong> Whether the method helps people ship a product is still an open question.</li>
         <li><strong>The live experiment is small:</strong> one feature, one kind of task, one family of models, and the "person" steps were played by an AI.</li></ul></div></section>
       <nav class="pager"><a href="#method">← The method</a><a href="#path">The core path →</a></nav></div>`;

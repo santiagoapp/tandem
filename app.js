@@ -38,6 +38,7 @@
   function merge(s) {
     if (!s || typeof s !== 'object') return;
     ['done', 'quiz', 'skill'].forEach(k => { if (s[k] && typeof s[k] === 'object') Object.assign(state[k], s[k]); });
+    if (s.track === 'core' || s.track === 'all') state.track = s.track;
   }
   function loadLocal() { try { merge(JSON.parse(localStorage.getItem(KEY))); } catch (e) { /* storage unavailable */ } }
   function setSync(t) { const el = $('#sync'); if (el) el.textContent = t; }
@@ -125,7 +126,7 @@
       <h1>Glossary</h1><p class="lede">The words this standard uses, in plain language, with the chapter where each is taught.</p>
       <div class="ctl"><label for="gl-q">Filter <input type="text" id="gl-q" placeholder="type a word" autocomplete="off"></label></div></header>
       <dl class="gloss">${G.map(g => { const st = stages.find(x => x.id === g[2]); return `<div data-t="${esc((g[0] + ' ' + g[1]).toLowerCase())}"><dt>${esc(g[0])}</dt><dd>${esc(g[1])} ${st ? `<a href="#${st.id}">Chapter ${stages.indexOf(st)}</a>` : ''}</dd></div>`; }).join('')}</dl>
-      <nav class="pager"><a href="#map">← Route map</a></nav></div>`;
+      <nav class="pager"><a href="#map">← Overview</a></nav></div>`;
   }
   const nLessons = () => stages.reduce((a, x) => a + x.lessons.length, 0);
   const loopBar = on => `<ol class="loopbar" aria-label="The ten stages of the loop">${T.LOOP.map((n, k) => `<li class="${on.includes(k) ? 'on' : ''}">${esc(n)}${on.includes(k) ? '<span class="vh"> (trained here)</span>' : ''}</li>`).join('')}</ol>`;
@@ -133,7 +134,37 @@
   const RANK = { core: ['Core', 'The standard depends on it'], depth: ['Depth', 'Sharpens your judgment'], ref: ['Reference', 'Open it when the need arises'] };
   const byKey = k => { const [sid, lid] = k.split('/'), st = stages.find(x => x.id === sid), l = st && st.lessons.find(x => x.id === lid); return l ? { st, l, i: stages.indexOf(st), k } : null; };
   const labDone = k => !!state.done['lab/' + k];
-  const coreKeys = () => T.coreKeys || [];
+  const ALL = stages.flatMap((st, i) => st.lessons.map(l => ({ st, l, i, k: st.id + '/' + l.id })));
+  const CORE_ORDER = (() => { const set = new Set(T.coreKeys || []), ks = ALL.filter(x => set.has(x.k)).map(x => x.k); ks.forEach((k, n) => { const x = byKey(k); if (x) x.l.coreAt = n; }); return ks; })();
+  const coreKeys = () => CORE_ORDER;
+  const STD_ORDER = ['map', 'method', 'agents', 'estimate', 'tests'];
+  // where a page sits in its sequence, and what comes before and after it
+  function seqInfo(st, les) {
+    const lk = x => ({ href: '#' + x.k, title: x.l.title, sub: x.l.q || '', where: 'Lesson ' + x.i + '.' + (x.st.lessons.indexOf(x.l) + 1) });
+    if (st && les) { const key = st.id + '/' + les.id, i = stages.indexOf(st), k = st.lessons.indexOf(les), core = state.track === 'core';
+      const fin = { href: '#' + st.id + '/finish', title: 'Finish Chapter ' + i + ': project and self-check', sub: stages[i + 1] ? 'Then Chapter ' + (i + 1) + ' · ' + stages[i + 1].title : '', where: 'End of the chapter' };
+      if (core) { const keys = coreKeys(), at = keys.indexOf(key), p = ALL.findIndex(x => x.k === key), pos = k2 => ALL.findIndex(x => x.k === k2);
+        const prevK = at >= 0 ? keys[at - 1] : keys.filter(k2 => pos(k2) < p).pop(), nextK = at >= 0 ? keys[at + 1] : keys.find(k2 => pos(k2) > p);
+        return { crumbs: [['#' + st.id, 'Chapter ' + i + ' · ' + st.short], [null, i + '.' + (k + 1) + ' ' + les.title]], pos: at >= 0 ? 'Core lesson ' + (at + 1) + ' of ' + keys.length : 'Not a core lesson', frac: at >= 0 ? (at + 1) / keys.length : 0,
+          prev: prevK ? lk(byKey(prevK)) : { href: '#path', title: 'The core path', where: 'Back to' }, next: nextK ? lk(byKey(nextK)) : { href: '#path', title: 'Core path complete', sub: 'Take the depth lessons next', where: 'Done' }, track: true }; }
+      return { crumbs: [['#' + st.id, 'Chapter ' + i + ' · ' + st.short], [null, i + '.' + (k + 1) + ' ' + les.title]], pos: 'Lesson ' + (k + 1) + ' of ' + st.lessons.length, frac: (k + 1) / st.lessons.length,
+        prev: k > 0 ? lk(ALL.find(x => x.k === st.id + '/' + st.lessons[k - 1].id)) : { href: '#' + st.id, title: 'Chapter ' + i + ' · ' + st.title, where: 'Back to' }, next: k < st.lessons.length - 1 ? lk(ALL.find(x => x.k === st.id + '/' + st.lessons[k + 1].id)) : fin, track: true }; }
+    if (st) { const i = stages.indexOf(st), a = stages[i - 1], b = stages[i + 1], first = st.lessons[0];
+      return { crumbs: [['#map/s-route', 'Curriculum'], [null, 'Chapter ' + i + ' · ' + st.title]], pos: 'Chapter ' + i + ' of ' + (stages.length - 1), frac: (i + 1) / stages.length,
+        prev: a ? { href: '#' + a.id, title: a.title, where: 'Chapter ' + (i - 1) } : { href: '#map', title: 'Overview', where: 'Back to' },
+        next: first ? { href: '#' + st.id + '/' + first.id, title: first.title, sub: first.q || '', where: 'First lesson' } : b ? { href: '#' + b.id, title: b.title, where: 'Chapter ' + (i + 1) } : null }; }
+    const n = STD_ORDER.indexOf(current); if (n < 0) return { crumbs: [['#map', 'Tandem'], [null, PAGE_NAMES[current] || '']], pos: '', frac: 0, prev: { href: '#map', title: 'Overview', where: 'Back to' }, next: null };
+    const pg = k => k ? { href: '#' + k, title: PAGE_NAMES[k], where: 'The standard' } : null;
+    return { crumbs: [['#map', 'The standard'], [null, PAGE_NAMES[current]]], pos: 'Part ' + (n + 1) + ' of ' + STD_ORDER.length, frac: (n + 1) / STD_ORDER.length, prev: pg(STD_ORDER[n - 1]), next: pg(STD_ORDER[n + 1]) || { href: '#path', title: 'The core path', where: 'Then learn it' } };
+  }
+  function locBar(q) {
+    return `<nav class="locbar" aria-label="Where you are"><div class="lb-where">${q.crumbs.map(c => c[0] ? `<a href="${c[0]}">${esc(c[1])}</a><span aria-hidden="true">›</span>` : `<b>${esc(c[1])}</b>`).join('')}</div>
+      ${q.track ? `<div class="lb-track" role="group" aria-label="Which lessons Next moves through"><button data-track="all" aria-pressed="${state.track !== 'core'}">All lessons</button><button data-track="core" aria-pressed="${state.track === 'core'}">Core only</button></div>` : ''}
+      <span class="lb-pos">${esc(q.pos)}</span>
+      ${q.prev ? `<a class="lb-btn" href="${q.prev.href}" title="${esc(q.prev.title)}" aria-label="Previous: ${esc(q.prev.title)}">‹</a>` : '<span class="lb-btn off" aria-hidden="true">‹</span>'}${q.next ? `<a class="lb-btn fw" href="${q.next.href}" title="${esc(q.next.title)}">Next ›</a>` : '<span class="lb-btn off fw" aria-hidden="true">Next ›</span>'}
+      <i class="lb-bar" style="width:${Math.round(q.frac * 100)}%"></i></nav>`;
+  }
+  const seqPager = q => `<nav class="pager lp">${q.prev ? `<a href="${q.prev.href}"><small>← ${esc(q.prev.where || 'Previous')}</small><b>${esc(q.prev.title)}</b></a>` : '<span></span>'}${q.next ? `<a class="fw" href="${q.next.href}"><small>Next: ${esc(q.next.where || '')} →</small><b>${esc(q.next.title)}</b>${q.next.sub ? `<span>${esc(q.next.sub)}</span>` : ''}</a>` : ''}</nav>`;
   const nextCore = () => { const k = coreKeys().find(x => !labDone(x)); return k ? byKey(k) : null; };
   const rankCount = r => stages.reduce((a, st) => a + st.lessons.filter(l => l.rank === r).length, 0);
   const tag = l => l.rank ? `<span class="rk ${l.rank}" title="${RANK[l.rank][1]}">${RANK[l.rank][0]}</span>` : '';
@@ -145,23 +176,22 @@
     const keys = coreKeys(), done = keys.filter(labDone).length, nx = nextCore(); let n = 0;
     return `<div class="col" style="--line:var(--signal)">
       <header class="st-head"><div class="meta"><span class="pill solid">The walk-through</span><span class="pill">${keys.length} core lessons</span><span class="pill">${done} done</span></div>
-        <h1>The core path</h1><p class="lede">The shortest route to working to the standard. It follows the cycle stage by stage, taking from every chapter only the lessons the standard cannot do without.</p></header>
+        <h1>The core path</h1><p class="lede">The shortest way to working to the standard: ${keys.length} lessons, in chapter order, taking from each chapter only what the standard cannot do without. Each says which stage of the cycle it serves.</p></header>
       <section class="block"><h2><small>How to walk it</small>Three passes, in this order</h2>${passes()}
         <div class="prose"><p><strong>On each lesson, the same five moves:</strong> read the idea, operate every picture until you can predict it, see where it lives in the neobank, do the lab with your assistant, and run the check. A lesson counts as done when its lab check passes, not when you reach the bottom of the page.</p></div>
         ${nx ? `<a class="next" href="#${nx.k}"><span class="eyebrow">${done ? 'Continue the core path' : 'Start here'} · step ${keys.indexOf(nx.k) + 1} of ${keys.length}</span><b>${esc(nx.l.title)}</b><span>${esc(nx.l.q || '')}</span></a>` : '<div class="next"><span class="eyebrow">Core path complete</span><b>You have done every core lab.</b><span>Take the second pass: the depth lessons at each chapter.</span></div>'}</section>
       <section class="block"><h2><small>Before you start</small>Read the two normative parts</h2>
         <ol class="path"><li><a href="#map" data-goto="s-loop"><i>·</i><span><b>The cycle</b><small>Ten stages, who does each, and the security duty at every one. Play it round once.</small></span><em></em></a></li>
         <li><a href="#method"><i>·</i><span><b>Tandem, the method</b><small>How people, teams and agents work together: roles, risk tiers, the watch, the manager agent and twenty-five rules.</small></span><em></em></a></li></ol></section>
-      ${(T.CORE || []).map(g => `<section class="part"><h3>${esc(g[0])}</h3><p>${esc(g[2])}</p>${g[1].length ? loopBar(g[1]) : ''}
-        <ol class="path">${g[3].map(k => { const x = byKey(k); n++; return x ? `<li class="${labDone(k) ? 'done' : ''}"><a href="#${k}"><i>${n}</i><span><b>${esc(x.l.title)}</b><small>${esc(x.l.q || '')}</small><small class="from">Chapter ${x.i} · ${esc(x.st.short)}</small></span><em>${labDone(k) ? 'lab done' : ''}</em></a></li>` : ''; }).join('')}</ol></section>`).join('')}
-      <section class="block"><h2><small>After the core</small>The second pass, stop by stop</h2>
+      ${stages.map((st, i) => { const ls = keys.map(byKey).filter(x => x.st === st); return ls.length ? `<section class="part"><h3><span>Chapter ${i}</span>${esc(st.title)}</h3><ol class="path">${ls.map(x => `<li class="${labDone(x.k) ? 'done' : ''}"><a href="#${x.k}" data-settrack="core"><i>${x.l.coreAt + 1}</i><span><b>${esc(x.l.title)}</b><small>${esc(x.l.q || '')}</small><small class="from">Serves: ${esc(x.l.serves || '')}</small></span><em>${labDone(x.k) ? 'lab done' : ''}</em></a></li>`).join('')}</ol></section>` : ''; }).join('')}
+      <section class="block"><h2><small>After the core</small>The second pass, chapter by chapter</h2>
         <div class="tablewrap"><table class="plan"><tr><th>Chapter</th><th>Depth lessons</th><th>Reference</th></tr>${stages.map((st, i) => `<tr><td><a href="#${st.id}"><b>${i} · ${esc(st.short)}</b></a></td><td>${st.lessons.filter(l => l.rank === 'depth').map(l => `<a href="#${st.id}/${l.id}">${esc(l.title)}</a>`).join('; ') || '—'}</td><td>${st.lessons.filter(l => l.rank === 'ref').map(l => `<a href="#${st.id}/${l.id}">${esc(l.title)}</a>`).join('; ') || '—'}</td></tr>`).join('')}</table></div></section>
       <nav class="pager"><a href="#map">← The standard</a><a href="#method">The method →</a></nav></div>`;
   }
   function renderOverview() {
     const o = overview, nx = nextStep();
     return `<div class="col wide" style="--line:var(--signal)">
-      <header class="hero"><span class="eyebrow">An open standard for software engineers · version 2.1 · December 2026 · revised after field tests and an adversarial review</span>
+      <header class="hero"><span class="eyebrow">An open standard for software engineers · version ${window.TANDEM.version} · ${window.TANDEM.date}</span>
         <h1>AI writes the code. <em>You</em> answer for it.</h1>
         <p class="lede">Agents made producing code cheap. What is paid for now is everything around the code: choosing the right approach, proving the result is right, keeping it secure, and deciding what is worth building. This is a standard for doing that work, for a new generation of engineers and the teams they join. It has four parts, and each is something you can operate, not only read.</p>
         <div class="three four4">
@@ -181,7 +211,7 @@
         <figure class="demo" data-demo="threeLoops"></figure>
         <a class="next" href="#method"><span class="eyebrow">Part 2 of the standard</span><b>Read the whole method</b><span>Six profiles, four roles, four risk tiers, the watch, and twenty-five rules to check your team against.</span></a>
         <a class="next alt" href="#agents"><span class="eyebrow">New in version 2.1</span><b>Agents at work</b><span>Where feedback enters at every stage, how work is cut to fit an agent's context, the manager agent, the nine triggers that send a decision to a person, and the standard's known weak points.</span></a>
-        <a class="next alt" href="#tests"><span class="eyebrow">How we know</span><b>The field tests</b><span>Version 1.0 was tested against real incidents, real projects and a live build experiment. It cleanly caught very few. Version 2 is what came out.</span></a></section>
+        <a class="next alt" href="#tests"><span class="eyebrow">How we know</span><b>The field tests</b><span>Version 1.0 was tested against real incidents, real projects and a live build experiment. It cleanly caught very few. Every version since was written from what that showed.</span></a></section>
       <section class="block" id="s-product"><h2><small>3 · The reference product</small>One product, built to the standard</h2>
         <figure class="demo" data-demo="anatomy"></figure>
         <p style="max-width:760px">The bottom row of that map is where a bank's headcount used to go. Each of those jobs was mostly reading, matching and drafting, and that is now agent work. What stays with the five people is every decision that can hurt a customer.</p>
@@ -275,21 +305,15 @@
     const i = stages.indexOf(st), k = st.lessons.indexOf(l), prev = st.lessons[k - 1], next = st.lessons[k + 1], nextSt = stages[i + 1];
     const parts = partsOf(st), pk = parts.findIndex(p => p[2].includes(l.id)), part = parts[pk];
     return `<div class="col" style="--line:var(--l-${st.line})">
-      <header class="st-head lh"><nav class="crumbs" aria-label="Where you are"><a href="#map">The standard</a><span>›</span><a href="#${st.id}">Chapter ${i} · ${esc(st.title)}</a>${part ? `<span>›</span><span>Part ${pk + 1} · ${esc(part[0])}</span>` : ''}</nav>
-        <div class="meta"><span class="pill solid">Lesson ${i}.${k + 1}</span><span class="pill">${k + 1} of ${st.lessons.length} in this chapter</span>${tag(l)}${l.rank === 'core' ? `<a class="pill" href="#path">Core path ${l.coreAt + 1} of ${coreKeys().length} · ${esc(l.serves)}</a>` : ''}</div>
+      <header class="st-head lh">
+        <div class="meta"><span class="pill solid">Lesson ${i}.${k + 1}</span>${part ? `<span class="pill">Part ${pk + 1} · ${esc(part[0])}</span>` : ''}${tag(l)}${l.rank === 'core' ? `<a class="pill" href="#path">Core lesson ${l.coreAt + 1} of ${coreKeys().length} · serves ${esc(l.serves)}</a>` : ''}</div>
         <h1>${esc(l.title)}</h1>${l.q ? `<p class="lede q">${esc(l.q)}</p>` : ''}
         <ol class="five" aria-label="How to read this page"><li>Read the idea</li><li>Operate the pictures</li><li>Place it in the product</li><li>Do the lab with AI</li><li>Run the check</li></ol></header>
       <article class="lesson" id="l-${l.id}">${lessonBody(st, l)}
         ${l.app ? `<aside class="incase"><h2>In the neobank</h2><p>${esc(l.app)}</p><a href="#map" data-goto="s-product">See the whole product →</a></aside>` : ''}
         ${renderLab(st, l)}</article>
       ${tutorHtml()}
-      ${(() => { const nc = l.rank === 'core' ? byKey(coreKeys()[l.coreAt + 1] || '') : null, pc = l.rank === 'core' && l.coreAt > 0 ? byKey(coreKeys()[l.coreAt - 1]) : null;
-        const stopNext = next ? `<a href="#${st.id}/${next.id}"><small>Next in this chapter →</small><b>${esc(next.title)}</b></a>` : `<a href="#${st.id}" data-goto="finish"><small>End of the chapter →</small><b>Project, skills and self-check</b></a>`;
-        if (l.rank === 'core') return `<nav class="pager lp">${pc ? `<a href="#${pc.k}"><small>← Previous on the core path</small><b>${esc(pc.l.title)}</b></a>` : `<a href="#path"><small>← Back to</small><b>The core path</b></a>`}
-          ${nc ? `<a class="fw" href="#${nc.k}"><small>Next on the core path · ${l.coreAt + 2} of ${coreKeys().length} →</small><b>${esc(nc.l.title)}</b><span>${esc(nc.l.q || '')}${nc.st !== st ? ` · Chapter ${nc.i}, ${esc(nc.st.short)}` : ''}</span></a>` : `<a class="fw" href="#path"><small>Core path complete →</small><b>Take the second pass: depth lessons</b></a>`}</nav>
-          <nav class="pager alt">${stopNext}</nav>`;
-        return `<nav class="pager lp">${prev ? `<a href="#${st.id}/${prev.id}"><small>← Previous</small><b>${esc(prev.title)}</b></a>` : `<a href="#${st.id}"><small>← Back to</small><b>Chapter ${i} · ${esc(st.title)}</b></a>`}
-        ${next ? `<a class="fw" href="#${st.id}/${next.id}"><small>Next lesson →</small><b>${esc(next.title)}</b>${next.q ? `<span>${esc(next.q)}</span>` : ''}</a>` : `<a class="fw" href="#${st.id}" data-goto="finish"><small>Last lesson of the chapter →</small><b>Finish Chapter ${i}: project, skills and self-check</b>${nextSt ? `<span>Then Chapter ${i + 1} · ${esc(nextSt.title)}</span>` : ''}</a>`}</nav>`; })()}
+      ${seqPager(seqInfo(st, l))}
     </div>`;
   }
   function renderLab(st, l) {
@@ -380,6 +404,24 @@
     const prev = NAV.title[navIdx - 1], b = $('#nav-back'); b.hidden = !(navIdx > 0 && prev); if (prev) { $('span', b).textContent = prev; b.setAttribute('aria-label', 'Back to ' + prev); }
     const w = $('#top-where'); if (w) w.textContent = title;
   }
+  // ---- cross-references: a link inside the text that leaves this page shows where it goes before it takes you there
+  const NAVBOX = '.pager, .locbar, a.next, .three, ol.path, .routemap, table.spine, .passes, .crumbs, .tutor, #peek';
+  function xref(a) {
+    if (a.closest(NAVBOX)) return null;
+    let h = (a.getAttribute('href') || '').slice(1); if (a.dataset.goto) h = (h || 'map') + '/' + a.dataset.goto; if (!h || a.dataset.jump) return null;
+    const seg = h.split('/'), st = stages.find(x => x.id === seg[0]), les = st && seg[1] ? st.lessons.find(l => l.id === seg[1]) : null;
+    const key = (st ? st.id : PAGE_NAMES[seg[0]] ? seg[0] : null); if (!key || key + '/' + (les ? les.id : '') === renderedKey) return null;
+    const i = st ? stages.indexOf(st) : -1;
+    return les ? { href: '#' + h, kind: 'Lesson ' + i + '.' + (st.lessons.indexOf(les) + 1) + ' · Chapter ' + i + ' · ' + st.short, title: les.title, text: les.q || '', rank: les.rank }
+      : st ? { href: '#' + h, kind: 'Chapter ' + i, title: st.title, text: st.tagline || '' }
+      : { href: '#' + h, kind: 'The standard', title: PAGE_NAMES[seg[0]], text: seg[1] ? 'Opens at one section of that page.' : '' };
+  }
+  function openPeek(x) {
+    let p = $('#peek'); if (!p) { document.body.insertAdjacentHTML('beforeend', '<div class="peek" id="peek" role="dialog" aria-label="Where this link goes" hidden></div>'); p = $('#peek'); }
+    p.innerHTML = `<small>This link leaves the page you are reading</small><span class="pk-kind">${esc(x.kind)}${x.rank ? ' · ' + esc(RANK[x.rank][0]) : ''}</span><b>${esc(x.title)}</b>${x.text ? `<p>${esc(x.text)}</p>` : ''}<div class="pk-act"><a class="btn primary" href="${x.href}">Open it</a><button class="btn" data-peek-close>Keep reading</button></div><span class="pk-note">You can come back with the Back button at the bottom left.</span>`;
+    p.hidden = false; const b = p.querySelector('a'); if (b) b.focus({ preventScroll: true });
+  }
+  function closePeek() { const p = $('#peek'); if (p) p.hidden = true; }
   function route(keepScroll, soft) {
     const segs = (location.hash || '').slice(1).split('/'), raw = segs.join('/'), id = segs[0], st = stages.find(s => s.id === id), les = st && segs[1] ? st.lessons.find(l => l.id === segs[1]) : null;
     const sec = les ? segs[2] : segs[1];
@@ -413,10 +455,13 @@
     harden(main);
     paintRail();
     renderedKey = key0; nameSections(main); buildOutline(st, st ? stages.indexOf(st) : 0);
+    if (current !== 'glossary' || true) { const q = seqInfo(st, les); main.insertAdjacentHTML('afterbegin', locBar(q)); const pg = main.querySelector(':scope > div > nav.pager:not(.lp)'); if (pg && !les) pg.outerHTML = seqPager(q); }
+    closePeek();
     { const t = (sec && document.getElementById(sec)) || (pendingJump && document.getElementById(pendingJump)); pendingJump = null;
       if (wasPop) window.scrollTo({ top: savedPos, behavior: 'instant' }); else if (t) t.scrollIntoView({ behavior: 'instant' }); else if (!keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
       const title = les ? les.title : st ? st.title : PAGE_NAMES[current] || 'Overview';
       NAV.title[navIdx] = title + (t && !wasPop ? ': ' + secLabel(t) : ''); Object.keys(NAV.title).forEach(k => { if (+k > navIdx + 40) delete NAV.title[k]; }); navSave(); navChrome(title); spy(); }
+{ const fv = $('#foot-v'); if (fv && window.TANDEM) fv.textContent = window.TANDEM.version; }
     if (st) initTutor(st);
   }
 
@@ -427,6 +472,12 @@
   document.addEventListener('click', e => {
     const j = e.target.closest('[data-jump]');
     if (e.target.closest('#nav-back')) { history.back(); return; }
+    { const tb = e.target.closest('[data-track]'); if (tb) { state.track = tb.dataset.track; save(); renderedKey = null; route(true); return; }
+      const stk = e.target.closest('[data-settrack]'); if (stk) { state.track = stk.dataset.settrack; save(); }
+      if (e.target.closest('[data-peek-close]')) { closePeek(); return; }
+      const a = e.target.closest('#view a[href^="#"]'), x = a && !e.metaKey && !e.ctrlKey && xref(a);
+      if (x) { e.preventDefault(); openPeek(x); return; }
+      if (!e.target.closest('#peek')) closePeek(); }
     if (e.target.closest('#nav-top')) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (j) { e.preventDefault(); const t = document.getElementById(j.dataset.jump);
       if (t) { const h = '#' + current + (curLesson ? '/' + curLesson : '') + '/' + j.dataset.jump; if (location.hash === h) t.scrollIntoView({ behavior: 'smooth' }); else location.hash = h; } else if (j.dataset.jump.startsWith('l-') && current && current !== 'map') location.hash = '#' + current + '/' + j.dataset.jump.slice(2);
@@ -466,7 +517,7 @@
   // the sidebar: search, and the phone menu
   const navOpen = on => { document.body.classList.toggle('nav-open', on); const b = $('#menu-btn'); if (b) b.setAttribute('aria-expanded', on); };
   document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#menu-btn, #rail-close, #scrim, .rail a'); if (!t) return; navOpen(t.id === 'menu-btn' && !document.body.classList.contains('nav-open')); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') navOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { navOpen(false); closePeek(); } });
   document.addEventListener('input', e => {
     if (e.target.id !== 'rail-q') return;
     INDEX = INDEX || buildIndex();

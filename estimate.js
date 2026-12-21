@@ -147,7 +147,7 @@
     html() {
       const row = (t) => { const p = per(t); return `<tr><td><b>${t.name}</b> · ${t.label}<br><span class="src">${esc(t.eg)}</span></td><td class="num">${dur(p.m)}</td><td class="num">${dur(p.a)}</td><td class="num">${dur(p.w)}</td><td class="num">${dur(p.m + p.a + p.w)}</td><td class="num">$${t.model}</td></tr>`; };
       return `<div class="col wide" style="--line:var(--signal)">
-      <header class="st-head"><div class="meta"><span class="pill solid">Estimate a project</span><span class="pill">Part 2 of the standard</span><span class="pill">planning assumptions, not measurements</span></div>
+      <header class="st-head"><div class="meta"><span class="pill solid">Estimate a project</span><span class="pill">Part 2 of the standard</span><span class="pill">new in version 2.2</span><span class="pill">planning assumptions, not measurements</span></div>
         <h1>How long, how much, and what you need</h1><p class="lede">Agents made building fast, so a project is no longer sized by how much code it needs. It is sized by how many decisions and reviews people must make, and how risky the changes are. This page turns a count of changes into time, cost and a list of what must be in place.</p></header>
       <section class="block"><h2><small>The unit</small>Count slices, not lines or story points</h2>
         <div class="prose" style="max-width:760px"><p>A <strong>slice</strong> is one checkable change that reaches users: one spec, one set of approved tests, one to three packets of agent work. To count them, list what the product must do as statements someone could check, and give each its own slice unless two are trivially the same change. Then sort them by what they touch.</p></div>
