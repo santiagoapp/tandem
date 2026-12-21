@@ -1,5 +1,5 @@
 // The spine. Three things hold the guide together: one loop, one product, one route.
-// This file ties every stop to the loop and every lesson to the running product (the neobank),
+// This file ties every chapter to the loop and every lesson to the running product (the neobank),
 // groups lessons into parts, and gives each lesson the question it answers.
 (function () {
   const P = window.PATH, byId = Object.fromEntries(P.stages.map(s => [s.id, s]));
@@ -10,8 +10,8 @@
   const STOPS = {
     orientation: {
       arrive: 'Start here. Nothing is assumed.',
-      loop: [], role: 'This stop is about you, not the product: the habits that make the other nine stops stick, and a first look at the loop they train.',
-      app: "The neobank is five people and their agents, serving freelancers who are paid from abroad. It does not exist yet. You meet it on the route map, and every lesson from here on points back to it.",
+      loop: [], role: 'This chapter is about you, not the product: the habits that make the other nine chapters stick, and a first look at the loop they train.',
+      app: "The neobank is five people and their agents, serving freelancers who are paid from abroad. It does not exist yet. You meet it on the home page, and every lesson from here on points back to it.",
       parts: [['How learning works', 'Why the obvious way to study, and the obvious way to use AI, both fail.', ['illusion', 'ai-learning']],
         ['Your setup', 'A way of working with AI, and the tools to do it.', ['protocol', 'tools']],
         ['What you are training for', 'The development cycle, and where a person is required in it.', ['cycle']]]
@@ -96,11 +96,11 @@
 
   // ---- lessons: [the question it answers, where the idea lives in the neobank]
   const L = {
-    'orientation/illusion': ['Why does rereading feel like learning when almost nothing sticks?', "You will meet the neobank's double-spend bug at Stop 3, and again at Stops 4 and 5. That return is deliberate: spaced out, recalled from memory, harder each time."],
+    'orientation/illusion': ['Why does rereading feel like learning when almost nothing sticks?', "You will meet the neobank's double-spend bug at Chapter 3, and again at Chapters 4 and 5. That return is deliberate: spaced out, recalled from memory, harder each time."],
     'orientation/ai-learning': ['Does learning with an assistant make you better, or only faster today?', "An agent can generate most of the neobank in an afternoon. The engineer who can explain how one balance was spent twice is the one trusted with other people's money."],
     'orientation/protocol': ['How do you use AI every day without letting it do your learning for you?', "The same four modes appear in real work on the neobank: Coach when the domain is new, Sparring partner on a design, Builder for a specified slice, Adversary before a release."],
     'orientation/tools': ['What needs to be installed and configured before the first lesson?', "The neobank's repository has the three things you set up here: an instruction file the agent reads, a test command it can run, and permissions that start narrow. Its agent has never seen a real key."],
-    'orientation/cycle': ['If an agent writes the code, what is the engineer\'s job at each stage?', "Every feature of the neobank, from payment links to cash-out, goes round this loop. The route map follows one of them from a complaint to a measured result."],
+    'orientation/cycle': ['If an agent writes the code, what is the engineer\'s job at each stage?', "Every feature of the neobank, from payment links to cash-out, goes round this loop. The home page follows one of them from a complaint to a measured result."],
 
     'foundations/language': ['How much of a programming language do you need, when an agent types it for you?', "The neobank's backend is one language, used plainly. Everyone on the team can read any file, which is what lets them review what agents write."],
     'foundations/reading': ['How do you understand code you did not write, quickly and correctly?', "Most of the neobank was written by agents or by people who have left. Tracing \"what happens when a client pays an invoice\" through unfamiliar files is the daily skill."],
@@ -125,7 +125,7 @@
     'algorithms/patterns': ['How do you solve a problem made of smaller copies of itself?', "A cash-out can be split across payout partners with different fee tiers. The cheapest split is dynamic programming. You need to recognise it and bound its cost, not derive it at a whiteboard."],
     'algorithms/aitdd': ['How do you know a generated algorithm is right, when it looks right?', "The fee calculation an agent wrote passed its own tests and was a cent out on amounts that needed rounding. The rounding test written first is what caught it."],
 
-    'building/web': ['What happens between tapping a button and seeing the page?', "A client opens a payment link. The request crosses DNS, TLS, a load balancer, the API and the database, and comes back. Every later stop improves one hop of this trip."],
+    'building/web': ['What happens between tapping a button and seeing the page?', "A client opens a payment link. The request crosses DNS, TLS, a load balancer, the API and the database, and comes back. Every later chapter improves one hop of this trip."],
     'building/api': ['How do two programs agree on what to ask and what comes back?', "POST /payouts is the contract between the phone, the web app and, later, the assistant. It takes an idempotency key, and its error cases were designed before its happy path."],
     'building/data': ['How do you store facts so that they stay true and stay fast?', "A balance is never a number someone edits. Every movement is a pair of ledger entries that cancel out, and the database refuses any change that would take an account below zero."],
     'building/concurrency': ['What breaks when two things happen at the same moment?', "Two cash-outs of $80 arrive in the same instant against a balance of $100. Both checks pass and $160 leaves. It is the neobank's most famous bug, and you will see it fixed three ways."],
@@ -244,7 +244,7 @@
     g.body = `<p>A <strong>graph</strong> is items (nodes) and the connections between them (edges): routes between places, dependencies between tasks, payments between addresses, calls between services, links between pages. A <strong>tree</strong> is the special case with one parent each and no loops: folders, an HTML document, a database index. You handled a tree and a heap in the previous lesson. This one is about walking a graph.</p>
       <p>Two walks answer most graph questions, and the only difference between them is the container that holds "where to go next". <strong>Breadth-first</strong> uses a queue and spreads out in rings, so it reaches everything by the fewest steps. <strong>Depth-first</strong> uses a stack and follows one path to its end before backing up, which is what finds loops and orders dependencies. Run both below on the same graph and watch the order differ.</p>
       <p>Half of using graphs well is noticing that a problem is one. "Which services break if this one is down?", "can this user reach that document through any group?" and "in what order do these jobs run?" are each a walk over a graph.</p>` +
-      card('Breadth-first search', 'Visits everything reachable, nearest first.', 'O(nodes + edges) · holds one ring in memory', 'The fewest steps matter: the shortest route when every step costs the same, degrees of separation, "what is affected within two hops".', 'Steps have different costs (see Finding routes, later in this stop), or the graph is too wide to hold a ring in memory.') +
+      card('Breadth-first search', 'Visits everything reachable, nearest first.', 'O(nodes + edges) · holds one ring in memory', 'The fewest steps matter: the shortest route when every step costs the same, degrees of separation, "what is affected within two hops".', 'Steps have different costs (see Finding routes, later in this chapter), or the graph is too wide to hold a ring in memory.') +
       card('Depth-first search', 'Follows one path to its end, then backs up and tries the next.', 'O(nodes + edges) · holds one path in memory', 'You need to know whether a loop exists, to order dependencies, or to explore every possibility.', 'You need the shortest route. The first path it finds is rarely the best.'); }
   const add = (k, html) => { const l = al(k); if (l) l.body += html; };
   add('hash', card('Hash table', 'Stores a value under a key and finds any key directly, without searching.', 'O(1) on average to insert, find and delete · no order · extra memory', '"Have I seen this?", counting, grouping, joining two lists by an id, caching.', 'You need sorted order or ranges ("all payments between two dates"). Use a sorted structure or a database index.'));
@@ -304,7 +304,7 @@
       svg.innerHTML = o;
       const p = PARTS.find(x => x[0] === sel);
       cap.innerHTML = `<b>${esc(p[1])}</b>${esc(p[5])}<span class="evi"><span class="pill">How it fails</span> ${esc(p[6])}</span>
-        <ul class="lessonlinks">${p[7].map(les).filter(Boolean).map(x => `<li><a href="#${x.st.id}/${x.l.id}"><span class="pill" style="--line:var(--l-${x.st.line})">Stop ${x.i}</span> ${esc(x.l.title)}</a></li>`).join('')}</ul>`;
+        <ul class="lessonlinks">${p[7].map(les).filter(Boolean).map(x => `<li><a href="#${x.st.id}/${x.l.id}"><span class="pill" style="--line:var(--l-${x.st.line})">Chapter ${x.i}</span> ${esc(x.l.title)}</a></li>`).join('')}</ul>`;
     }
     const pick = e => { const n = e.target.closest && e.target.closest('.nd'); if (!n) return; if (e.type === 'keydown') { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); } sel = n.dataset.k; draw(); const f = svg.querySelector(`.nd[data-k="${sel}"]`); if (e.type === 'keydown' && f && f.focus) f.focus(); };
     svg.addEventListener('click', pick); svg.addEventListener('keydown', pick);

@@ -72,11 +72,11 @@
       const [d, t] = stageProgress(st); D += d; T += t;
       const a = $(`.stop[data-id="${st.id}"]`); if (!a) return;
       const r = $('.roundel', a); r.style.setProperty('--p', Math.round(d / t * 100)); r.classList.toggle('full', d === t);
-      $('small', a).textContent = `${d} of ${t} done`;
+      $('small', a).textContent = `${d}/${t}`; a.setAttribute('aria-label', `Chapter ${i}: ${st.title}. ${d} of ${t} skills checked.`);
       a.toggleAttribute('aria-current', false); if (current === st.id) a.setAttribute('aria-current', 'page');
     });
-    { const cp = $('.stop[data-id="path"] small'); if (cp) cp.textContent = `${coreKeys().filter(labDone).length} of ${coreKeys().length} done`; }
-    ['map', 'method', 'agents', 'path', 'tests'].forEach(x => { const h = $(`.stop[data-id="${x}"]`); if (h) { h.removeAttribute('aria-current'); if (current === x) h.setAttribute('aria-current', 'page'); } });
+    { const cp = $('.stop[data-id="path"] small'); if (cp) cp.textContent = `${coreKeys().filter(labDone).length}/${coreKeys().length}`; }
+    ['map', 'method', 'agents', 'path', 'tests', 'glossary'].forEach(x => { const h = $(`.stop[data-id="${x}"]`); if (h) { h.removeAttribute('aria-current'); if (current === x) h.setAttribute('aria-current', 'page'); } });
     const sc = $('#std-score'), M = window.PATH_METHOD;
     if (sc && M) { const n = M.RULES.filter((r, k) => state.done['std2/r' + (k + 1)]).length; $('b', sc).textContent = `${n} of ${M.RULES.length} rules kept`; }
     $('#overall-bar').style.width = (T ? D / T * 100 : 0) + '%';
@@ -84,9 +84,12 @@
     const labKeys = Object.keys(LABS), labsDone = labKeys.filter(k => state.done['lab/' + k]).length;
     $('#labs-text').textContent = `${labsDone} of ${labKeys.length} AI labs done`;
   }
+  const RAIL_IC = {"map":"<circle cx=\"10\" cy=\"10\" r=\"6.5\"/><circle cx=\"10\" cy=\"10\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/>","method":"<circle cx=\"7.5\" cy=\"10\" r=\"4.5\"/><circle cx=\"12.5\" cy=\"10\" r=\"4.5\"/>","agents":"<circle cx=\"10\" cy=\"4.5\" r=\"2\"/><circle cx=\"4.5\" cy=\"15\" r=\"2\"/><circle cx=\"15.5\" cy=\"15\" r=\"2\"/><path d=\"M9 6.3L5.5 13.2M11 6.3l3.5 6.9M6.5 15h7\"/>","path":"<path d=\"M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5\"/>","tests":"<path d=\"M4 10.5l4 4 8-9\"/>","glossary":"<path d=\"M4 15l3.5-10L11 15M5.2 11.8h4.6\"/><circle cx=\"14.5\" cy=\"12.5\" r=\"2.5\"/><path d=\"M17 10v5\"/>"};
+  const RAIL_STD = [['map', 'Overview', '#1D1D1F'], ['method', 'The method', '#D93F24'], ['agents', 'Agents at work', '#7B4BD6'], ['tests', 'Field tests', '#1E7F5C'], ['path', 'The core path', '#1F5FBF'], ['glossary', 'Glossary', '#8E8E93']];
   function buildRail() {
-    $('#stops').innerHTML = `<li><a class="stop" data-id="map" href="#map" style="--line:var(--l-start)"><span class="roundel"><b>◎</b></span><span class="t"><b>The standard</b><small>start here</small></span></a></li><li><a class="stop" data-id="method" href="#method" style="--line:var(--signal)"><span class="roundel"><b>∞</b></span><span class="t"><b>The method</b><small>how teams work</small></span></a></li><li><a class="stop" data-id="agents" href="#agents" style="--line:var(--signal)"><span class="roundel"><b>⇄</b></span><span class="t"><b>Agents at work</b><small>sizing, the manager agent</small></span></a></li><li><a class="stop" data-id="path" href="#path" style="--line:var(--signal)"><span class="roundel"><b>→</b></span><span class="t"><b>The core path</b><small></small></span></a></li><li><a class="stop" data-id="tests" href="#tests" style="--line:var(--signal)"><span class="roundel"><b>✓</b></span><span class="t"><b>Field tests</b><small>what broke, what changed</small></span></a></li>` +
-      stages.map((st, i) => `<li><a class="stop" data-id="${st.id}" href="#${st.id}" style="--line:var(--l-${st.line})" title="Stop ${i}: ${esc(st.title)}"><span class="roundel"><b>${i}</b></span><span class="t"><b>${esc(st.title)}</b><small></small></span></a></li>`).join('');
+    const row = ([id, label, col]) => `<li><a class="stop" data-id="${id}" href="#${id}"><span class="ic" style="background:${col}"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RAIL_IC[id]}</svg></span><b>${label}</b><small></small></a></li>`;
+    $('#stops').innerHTML = `<li class="rail-h">The standard</li>` + RAIL_STD.slice(0, 4).map(row).join('') + `<li class="rail-h">Learn it</li>` + RAIL_STD.slice(4).map(row).join('') + `<li class="rail-h">Curriculum</li>` +
+      stages.map((st, i) => `<li><a class="stop" data-id="${st.id}" href="#${st.id}" style="--line:var(--l-${st.line})" title="Chapter ${i}: ${esc(st.title)}"><span class="roundel"><b>${i}</b></span><b>${esc(st.short || st.title)}</b><small></small></a></li>`).join('');
   }
 
   // ------------------------------------------------------------- overview
@@ -102,12 +105,12 @@
     }
     stages.forEach((st, i) => {
       const [x, y] = pos[i], [d, t] = stageProgress(st), full = d === t;
-      h += `<a href="#${st.id}" aria-label="Stop ${i}: ${esc(st.title)}, ${d} of ${t} done"><circle cx="${x}" cy="${y}" r="17" fill="${full ? `var(--l-${st.line})` : 'var(--surface)'}" stroke="var(--l-${st.line})" stroke-width="5"/>
+      h += `<a href="#${st.id}" aria-label="Chapter ${i}: ${esc(st.title)}, ${d} of ${t} done"><circle cx="${x}" cy="${y}" r="17" fill="${full ? `var(--l-${st.line})` : 'var(--surface)'}" stroke="var(--l-${st.line})" stroke-width="5"/>
         <text class="code" x="${x}" y="${y + 4}" text-anchor="middle" ${full ? 'style="fill:var(--surface)"' : ''}>${i}</text>
         <text x="${x}" y="${y + 42}" text-anchor="middle" font-size="13.5" font-weight="600">${esc(st.short)}</text>
         <text x="${x}" y="${y + 59}" text-anchor="middle" font-size="11" style="fill:var(--muted)">${esc(st.time.split(',')[0])}</text></a>`;
     });
-    return `<svg viewBox="0 0 ${W} 290" role="img" aria-label="Route map with ${n} stops from learning how to learn to the capstone">${h}</svg>`;
+    return `<svg viewBox="0 0 ${W} 290" role="img" aria-label="Curriculum map with ${n} chapters from learning how to learn to the capstone">${h}</svg>`;
   }
   function nextStep() {
     for (let i = 0; i < stages.length; i++) {
@@ -119,9 +122,9 @@
   function renderGlossary() {
     const G = window.PATH_GLOSSARY || [];
     return `<div class="col" style="--line:var(--signal)"><header class="st-head"><div class="meta"><span class="pill solid">Reference</span><span class="pill">${G.length} terms</span></div>
-      <h1>Glossary</h1><p class="lede">The words this route uses, in plain language, with the stop where each is taught.</p>
+      <h1>Glossary</h1><p class="lede">The words this standard uses, in plain language, with the chapter where each is taught.</p>
       <div class="ctl"><label for="gl-q">Filter <input type="text" id="gl-q" placeholder="type a word" autocomplete="off"></label></div></header>
-      <dl class="gloss">${G.map(g => { const st = stages.find(x => x.id === g[2]); return `<div data-t="${esc((g[0] + ' ' + g[1]).toLowerCase())}"><dt>${esc(g[0])}</dt><dd>${esc(g[1])} ${st ? `<a href="#${st.id}">Stop ${stages.indexOf(st)}</a>` : ''}</dd></div>`; }).join('')}</dl>
+      <dl class="gloss">${G.map(g => { const st = stages.find(x => x.id === g[2]); return `<div data-t="${esc((g[0] + ' ' + g[1]).toLowerCase())}"><dt>${esc(g[0])}</dt><dd>${esc(g[1])} ${st ? `<a href="#${st.id}">Chapter ${stages.indexOf(st)}</a>` : ''}</dd></div>`; }).join('')}</dl>
       <nav class="pager"><a href="#map">← Route map</a></nav></div>`;
   }
   const nLessons = () => stages.reduce((a, x) => a + x.lessons.length, 0);
@@ -136,23 +139,23 @@
   const tag = l => l.rank ? `<span class="rk ${l.rank}" title="${RANK[l.rank][1]}">${RANK[l.rank][0]}</span>` : '';
   const passes = () => `<ol class="passes">
       <li class="core"><span class="eyebrow">First pass</span><b>The core path</b><span>${rankCount('core')} lessons, read in the order of the cycle. Enough to work to the standard on a real team. About 35 hours with the labs.</span><a href="#path">Walk the core path →</a></li>
-      <li class="depth"><span class="eyebrow">Second pass</span><b>Depth</b><span>${rankCount('depth')} lessons that sharpen the judgment the core asks of you: how the web, data, architecture, models and money work underneath. Take each stop's depth lessons after its core ones.</span></li>
+      <li class="depth"><span class="eyebrow">Second pass</span><b>Depth</b><span>${rankCount('depth')} lessons that sharpen the judgment the core asks of you: how the web, data, architecture, models and money work underneath. Take each chapter's depth lessons after its core ones.</span></li>
       <li class="ref"><span class="eyebrow">When you need it</span><b>Reference</b><span>${rankCount('ref')} lessons to open when the need arises: specialised algorithms, the evidence on learning, and career material. Know they exist; read them on demand.</span></li></ol>`;
   function renderPath() {
     const keys = coreKeys(), done = keys.filter(labDone).length, nx = nextCore(); let n = 0;
     return `<div class="col" style="--line:var(--signal)">
       <header class="st-head"><div class="meta"><span class="pill solid">The walk-through</span><span class="pill">${keys.length} core lessons</span><span class="pill">${done} done</span></div>
-        <h1>The core path</h1><p class="lede">The shortest route to working to the standard. It follows the cycle stage by stage, taking from every stop only the lessons the standard cannot do without.</p></header>
+        <h1>The core path</h1><p class="lede">The shortest route to working to the standard. It follows the cycle stage by stage, taking from every chapter only the lessons the standard cannot do without.</p></header>
       <section class="block"><h2><small>How to walk it</small>Three passes, in this order</h2>${passes()}
         <div class="prose"><p><strong>On each lesson, the same five moves:</strong> read the idea, operate every picture until you can predict it, see where it lives in the neobank, do the lab with your assistant, and run the check. A lesson counts as done when its lab check passes, not when you reach the bottom of the page.</p></div>
-        ${nx ? `<a class="next" href="#${nx.k}"><span class="eyebrow">${done ? 'Continue the core path' : 'Start here'} · step ${keys.indexOf(nx.k) + 1} of ${keys.length}</span><b>${esc(nx.l.title)}</b><span>${esc(nx.l.q || '')}</span></a>` : '<div class="next"><span class="eyebrow">Core path complete</span><b>You have done every core lab.</b><span>Take the second pass: the depth lessons at each stop.</span></div>'}</section>
+        ${nx ? `<a class="next" href="#${nx.k}"><span class="eyebrow">${done ? 'Continue the core path' : 'Start here'} · step ${keys.indexOf(nx.k) + 1} of ${keys.length}</span><b>${esc(nx.l.title)}</b><span>${esc(nx.l.q || '')}</span></a>` : '<div class="next"><span class="eyebrow">Core path complete</span><b>You have done every core lab.</b><span>Take the second pass: the depth lessons at each chapter.</span></div>'}</section>
       <section class="block"><h2><small>Before you start</small>Read the two normative parts</h2>
         <ol class="path"><li><a href="#map" data-goto="s-loop"><i>·</i><span><b>The cycle</b><small>Ten stages, who does each, and the security duty at every one. Play it round once.</small></span><em></em></a></li>
         <li><a href="#method"><i>·</i><span><b>Tandem, the method</b><small>How people, teams and agents work together: roles, risk tiers, the watch, the manager agent and twenty-five rules.</small></span><em></em></a></li></ol></section>
       ${(T.CORE || []).map(g => `<section class="part"><h3>${esc(g[0])}</h3><p>${esc(g[2])}</p>${g[1].length ? loopBar(g[1]) : ''}
-        <ol class="path">${g[3].map(k => { const x = byKey(k); n++; return x ? `<li class="${labDone(k) ? 'done' : ''}"><a href="#${k}"><i>${n}</i><span><b>${esc(x.l.title)}</b><small>${esc(x.l.q || '')}</small><small class="from">Stop ${x.i} · ${esc(x.st.short)}</small></span><em>${labDone(k) ? 'lab done' : ''}</em></a></li>` : ''; }).join('')}</ol></section>`).join('')}
+        <ol class="path">${g[3].map(k => { const x = byKey(k); n++; return x ? `<li class="${labDone(k) ? 'done' : ''}"><a href="#${k}"><i>${n}</i><span><b>${esc(x.l.title)}</b><small>${esc(x.l.q || '')}</small><small class="from">Chapter ${x.i} · ${esc(x.st.short)}</small></span><em>${labDone(k) ? 'lab done' : ''}</em></a></li>` : ''; }).join('')}</ol></section>`).join('')}
       <section class="block"><h2><small>After the core</small>The second pass, stop by stop</h2>
-        <div class="tablewrap"><table class="plan"><tr><th>Stop</th><th>Depth lessons</th><th>Reference</th></tr>${stages.map((st, i) => `<tr><td><a href="#${st.id}"><b>${i} · ${esc(st.short)}</b></a></td><td>${st.lessons.filter(l => l.rank === 'depth').map(l => `<a href="#${st.id}/${l.id}">${esc(l.title)}</a>`).join('; ') || '—'}</td><td>${st.lessons.filter(l => l.rank === 'ref').map(l => `<a href="#${st.id}/${l.id}">${esc(l.title)}</a>`).join('; ') || '—'}</td></tr>`).join('')}</table></div></section>
+        <div class="tablewrap"><table class="plan"><tr><th>Chapter</th><th>Depth lessons</th><th>Reference</th></tr>${stages.map((st, i) => `<tr><td><a href="#${st.id}"><b>${i} · ${esc(st.short)}</b></a></td><td>${st.lessons.filter(l => l.rank === 'depth').map(l => `<a href="#${st.id}/${l.id}">${esc(l.title)}</a>`).join('; ') || '—'}</td><td>${st.lessons.filter(l => l.rank === 'ref').map(l => `<a href="#${st.id}/${l.id}">${esc(l.title)}</a>`).join('; ') || '—'}</td></tr>`).join('')}</table></div></section>
       <nav class="pager"><a href="#map">← The standard</a><a href="#method">The method →</a></nav></div>`;
   }
   function renderOverview() {
@@ -165,10 +168,10 @@
           <a href="#" data-jump="s-loop"><span class="eyebrow">1 · The cycle</span><b>DevSecOps with AI in it</b><span>Ten stages in a circle. Security and evidence at every one. A person is required at three and reviews by risk at a fourth.</span></a>
           <a href="#method"><span class="eyebrow">2 · The method</span><b>Tandem</b><span>How people, teams and agents work together: roles, risk tiers, the watch over what is running, a manager agent that knows when to ask a person, and twenty-five rules to check a team against.</span></a>
           <a href="#" data-jump="s-product"><span class="eyebrow">3 · The reference product</span><b>A small neobank, run with agents</b><span>Five people and their agents run a bank for freelancers paid from abroad, on stablecoin rails. Agents do the mechanical work that used to fill whole departments. Every lesson says where its idea lives in it.</span></a>
-          <a href="#" data-jump="s-route"><span class="eyebrow">4 · The curriculum</span><b>${stages.length} stops, ${nLessons()} lessons</b><span>What an engineer has to know to work this way, in the order that makes handing work to agents safe.</span></a>
+          <a href="#" data-jump="s-route"><span class="eyebrow">4 · The curriculum</span><b>${stages.length} chapters, ${nLessons()} lessons</b><span>What an engineer has to know to work this way, in the order that makes handing work to agents safe.</span></a>
         </div></header>
       <section class="block" id="s-loop"><h2><small>1 · The cycle</small>Development, security and operations, as one cycle</h2>
-        <p style="max-width:760px">Generating code is no longer the slow part, so the work is organised around proof. Each stage has an owner, a security duty and a piece of evidence, and the last stage feeds the first: whatever went wrong becomes a test or a rule for the next turn. Every stop of the curriculum says which stages it trains.</p>
+        <p style="max-width:760px">Generating code is no longer the slow part, so the work is organised around proof. Each stage has an owner, a security duty and a piece of evidence, and the last stage feeds the first: whatever went wrong becomes a test or a rule for the next turn. Every chapter of the curriculum says which stages it trains.</p>
         <figure class="demo" data-demo="aiCycle"></figure></section>
       <section class="block" id="s-method"><h2><small>2 · The method</small>Tandem: how people and agents work together</h2>
         <p style="max-width:760px">The cycle says what happens to one change. The method says how a team runs many of them towards a result: who answers for what, how much attention each change gets, and what the team looks at every week. It is assembled from the parts of Shape Up, Kanban, Extreme Programming, continuous discovery, DevSecOps and site reliability engineering that still hold when a model writes most of the code.</p>
@@ -182,24 +185,24 @@
         <figure class="demo" data-demo="opsDesk"></figure>
         <p style="max-width:760px">That is the product standing still. Below is the same product changing: one feature, payment links, taken round the cycle from a freelancer's complaint to a measured result, with the prompt used at each step.</p>
         <figure class="demo" data-demo="journey"></figure></section>
-      <section class="block" id="s-route"><h2><small>4 · The curriculum</small>Ten stops, in the order that makes handing over safe</h2>
-        <p style="max-width:760px">The stops hold everything an engineer needs, grouped by subject and ordered by one principle: <strong>hand over more as your ability to check the result grows.</strong> You do not have to read them front to back. Every lesson is ranked, and the core path below cuts across the stops in the order of the cycle.</p>
+      <section class="block" id="s-route"><h2><small>4 · The curriculum</small>Ten chapters, in the order that makes handing over safe</h2>
+        <p style="max-width:760px">The chapters hold everything an engineer needs, grouped by subject and ordered by one principle: <strong>hand over more as your ability to check the result grows.</strong> You do not have to read them front to back. Every lesson is ranked, and the core path below cuts across the chapters in the order of the cycle.</p>
         <div class="routemap">${routeMapSvg()}</div>
         <h3 class="h3">How to walk it: ranked by what the standard depends on</h3>${passes()}
-        ${(() => { const c = nextCore(), keys = coreKeys(); return c ? `<a class="next" href="#${c.k}"><span class="eyebrow">${keys.some(labDone) ? 'Continue the core path' : 'Your first step'} · ${keys.indexOf(c.k) + 1} of ${keys.length}</span><b>${esc(c.l.title)}</b><span>${esc(c.l.q || '')}</span></a>` : '<a class="next" href="#path"><span class="eyebrow">Core path complete</span><b>Take the second pass</b><span>The depth lessons, stop by stop.</span></a>'; })()}
-        <div class="tablewrap"><table class="plan spine"><tr><th>Stop</th><th>You learn to</th><th>Stages of the cycle it trains</th><th>What the neobank gains</th></tr>
+        ${(() => { const c = nextCore(), keys = coreKeys(); return c ? `<a class="next" href="#${c.k}"><span class="eyebrow">${keys.some(labDone) ? 'Continue the core path' : 'Your first step'} · ${keys.indexOf(c.k) + 1} of ${keys.length}</span><b>${esc(c.l.title)}</b><span>${esc(c.l.q || '')}</span></a>` : '<a class="next" href="#path"><span class="eyebrow">Core path complete</span><b>Take the second pass</b><span>The depth lessons, chapter by chapter.</span></a>'; })()}
+        <div class="tablewrap"><table class="plan spine"><tr><th>Chapter</th><th>You learn to</th><th>Stages of the cycle it trains</th><th>What the neobank gains</th></tr>
         ${stages.map((st, i) => { const t = T.STOPS[st.id] || { loop: [], app: '' }; return `<tr><td><a href="#${st.id}"><b>${i} · ${esc(st.short)}</b></a><br><span class="src">${esc(st.time)}</span></td><td>${esc(st.tagline)}</td><td>${t.loop.length === T.LOOP.length ? 'All ten' : t.loop.length ? t.loop.map(k => esc(T.LOOP[k])).join(', ') : 'Introduces the cycle'}</td><td>${esc(t.app)}</td></tr>`; }).join('')}</table></div></section>
       <section class="block"><h2><small>How every lesson works</small>The same five moves, ${nLessons()} times</h2>
         <ol class="moves"><li><b>A question</b><span>The problem the lesson exists to answer, in plain words.</span></li><li><b>A picture you operate</b><span>An animation or diagram to step through until you can predict it.</span></li><li><b>In the neobank</b><span>Where the idea lives in a real product, and what went wrong without it.</span></li><li><b>An AI lab</b><span>A task you do with an assistant or coding agent, with a prompt to adapt.</span></li><li><b>A check you run</b><span>Something you verify yourself. The lab is not done until it passes.</span></li></ol>
-        <p style="max-width:760px">You use AI in every lab, from the first day. What changes along the route is who does the thinking. Each lab is marked with one of four modes, moving from mostly Coach at the start to mostly Builder at the end.</p>
+        <p style="max-width:760px">You use AI in every lab, from the first day. What changes along the way is who does the thinking. Each lab is marked with one of four modes, moving from mostly Coach at the start to mostly Builder at the end.</p>
         <div class="cards four">${o.modes.map(m => `<div class="fact"><span class="eyebrow">${m[2]}</span><span class="n" style="font-size:26px">${m[1]}</span><p>${m[3]}</p></div>`).join('')}</div></section>
       <section class="block" style="max-width:760px"><h2><small>Start here</small>Three steps for today</h2>
         <ol class="rules">${o.start.map(s => `<li><div><b>${s[0]}.</b> ${s[1]}</div></li>`).join('')}</ol></section>
-      <section class="block"><h2><small>Find your stop</small>Rate yourself, unaided</h2><figure class="demo" data-demo="radar"></figure></section>
+      <section class="block"><h2><small>Find your chapter</small>Rate yourself, unaided</h2><figure class="demo" data-demo="radar"></figure></section>
       <section class="block" style="max-width:760px"><h2><small>Looking for something?</small>Find a lesson</h2>
         <div class="ctl"><label for="find-q" style="flex:1">Search ${nLessons()} lessons <input type="text" id="find-q" placeholder="for example: index, prompt injection, retention" autocomplete="off" style="flex:1;min-width:0"></label></div>
         <ul class="res" id="find-out" aria-live="polite"></ul>
-        <p class="src">Stuck on a word? The <a href="#glossary">glossary</a> explains the route's terms in plain language.</p></section>
+        <p class="src">Stuck on a word? The <a href="#glossary">glossary</a> explains the standard's terms in plain language.</p></section>
       <section class="block" style="max-width:760px"><h2><small>How to travel</small>Six rules for learning with AI</h2>
         <ol class="rules">${o.rules.map(s => `<li><div><b>${s[0]}</b> ${s[1]}</div></li>`).join('')}</ol></section>
       <details class="fold big"><summary><small>Your pace</small>Plan the weeks: a planner, a normal week, and the timetable</summary>
@@ -208,14 +211,14 @@
         <div class="tablewrap"><table class="plan"><tr><th>Block</th><th>Hours</th><th>What you do</th></tr>
         <tr><td>Lessons and pictures</td><td class="num">3</td><td>Two or three lessons. Operate each picture until you can predict what it will do.</td></tr>
         <tr><td>AI labs</td><td class="num">4</td><td>One lab per lesson, with your assistant or coding agent. Run the check at the end of each.</td></tr>
-        <tr><td>Milestone project</td><td class="num">5</td><td>Build the stop's project. This is where most of the learning happens.</td></tr>
+        <tr><td>Milestone project</td><td class="num">5</td><td>Build the chapter's project. This is where most of the learning happens.</td></tr>
         <tr><td>Unaided block</td><td class="num">2</td><td>Assistant closed. Rebuild something from earlier in the week, or debug by hand.</td></tr>
         <tr><td>Review and write</td><td class="num">1</td><td>Spaced self-quiz on older material, update your wrong log, write one short note in public.</td></tr></table></div></section>
         <section class="block"><h3>The route at a glance</h3>
-        <div class="tablewrap"><table class="plan"><tr><th>Stop</th><th>Time</th><th>How to use AI here</th><th>You leave when</th></tr>
+        <div class="tablewrap"><table class="plan"><tr><th>Chapter</th><th>Time</th><th>How to use AI here</th><th>You leave when</th></tr>
         ${stages.map((st, i) => `<tr><td><a href="#${st.id}"><b>${i} · ${esc(st.title)}</b></a></td><td class="num">${esc(st.time)}</td><td>${esc(st.ai)}</td><td>${esc(st.exit)}</td></tr>`).join('')}</table></div>
-        <p class="src">Durations are estimates scaled from established self-study curricula (OSSU, Teach Yourself CS). Stops overlap in practice: security and product habits start early and deepen later.</p></section></details>
-      <details class="fold big"><summary><small>Why the route exists</small>The evidence: what changed in the market, and what it can't tell you yet</summary>
+        <p class="src">Durations are estimates scaled from established self-study curricula (OSSU, Teach Yourself CS). Chapters overlap in practice: security and product habits start early and deepen later.</p></section></details>
+      <details class="fold big"><summary><small>Why the standard exists</small>The evidence: what changed in the market, and what it can't tell you yet</summary>
         <section class="block"><div class="cards">${o.facts.map(f => `<div class="fact"><span class="n">${f[0]}</span><p>${f[1]}</p><small>${f[2]}</small></div>`).join('')}</div>
         <div class="prose" style="max-width:760px">${o.marketNote}</div></section>
         <section class="block" style="max-width:760px"><h3>Skills, ranked by how much they now set you apart</h3>
@@ -224,7 +227,7 @@
         <section class="block"><h3>How the daily work changed</h3>
         <div class="tablewrap"><table class="plan"><tr><th></th><th>The older way</th><th>How it is done now</th></tr>
         ${o.shift.map(r => `<tr><td><b>${r[0]}</b></td><td style="color:var(--muted)">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div>
-        <p class="src" style="max-width:760px">The left column still matters as a foundation: you can't review what you could never have understood. The route teaches both, in the order that makes the right column safe.</p></section>
+        <p class="src" style="max-width:760px">The left column still matters as a foundation: you can't review what you could never have understood. The curriculum teaches both, in the order that makes the right column safe.</p></section>
         <section class="block" style="max-width:760px"><h3>What the evidence can't tell you yet</h3><div class="prose">${o.limits}</div></section></details>
     </div>`;
   }
@@ -238,25 +241,25 @@
     const body = l.body.replace(/<!--fig:(\w+)-->/g, (m, n) => { const f = figs.find(x => !x.used && x.name === n); if (!f) return ''; f.used = true; return f.html; });
     return `<div class="prose">${body}</div>${figs.filter(f => !f.used).map(f => f.html).join('')}`;
   }
-  const tutorHtml = () => `<section class="tutor" hidden><h3>Ask the tutor about this stop</h3><p class="src">Answers come from Claude and follow the attempt-first rule: expect a question back before an answer.</p><div class="log" aria-live="polite"></div>
-        <div class="ctl"><button class="btn" data-ask="Quiz me on this stop. Ask one question at a time and wait for my answer.">Quiz me</button><button class="btn" data-ask="Give me one practice exercise for this stop that I should solve without AI. Do not include the solution.">Give me an exercise</button><button class="btn" data-ask="Show me a short, flawed piece of AI-written code or design related to this stop and ask me to find the flaw. Do not reveal it yet.">Find the flaw</button></div>
+  const tutorHtml = () => `<section class="tutor" hidden><h3>Ask the tutor about this chapter</h3><p class="src">Answers come from Claude and follow the attempt-first rule: expect a question back before an answer.</p><div class="log" aria-live="polite"></div>
+        <div class="ctl"><button class="btn" data-ask="Quiz me on this chapter. Ask one question at a time and wait for my answer.">Quiz me</button><button class="btn" data-ask="Give me one practice exercise for this chapter that I should solve without AI. Do not include the solution.">Give me an exercise</button><button class="btn" data-ask="Show me a short, flawed piece of AI-written code or design related to this chapter and ask me to find the flaw. Do not reveal it yet.">Find the flaw</button></div>
         <form><label for="tutor-q" class="src" style="flex-basis:100%">Your question or answer</label><textarea id="tutor-q" placeholder="Explain what you tried, or answer the tutor's question"></textarea><button class="btn primary">Send</button></form></section>`;
   const partsOf = st => (T.STOPS[st.id] && T.STOPS[st.id].parts) || [['Lessons', '', st.lessons.map(l => l.id)]];
   function renderStage(st) {
     const i = stages.indexOf(st), prev = stages[i - 1], next = stages[i + 1], t = T.STOPS[st.id], parts = partsOf(st);
     const labsDone = st.lessons.filter(l => state.done['lab/' + st.id + '/' + l.id]).length;
     return `<div class="col" style="--line:var(--l-${st.line})">
-      <header class="st-head"><div class="meta"><span class="pill solid">Stop ${i}</span><span class="pill">${esc(st.lineName)}</span><span class="pill">${esc(st.time)}</span></div>
+      <header class="st-head"><div class="meta"><span class="pill solid">Chapter ${i}</span><span class="pill">${esc(st.lineName)}</span><span class="pill">${esc(st.time)}</span></div>
         <h1>${esc(st.title)}</h1><p class="lede">${esc(st.tagline)}</p></header>
       ${t ? `<section class="spine"><p class="arrive">${esc(t.arrive)}</p>
         <div class="sp"><h2>In the cycle</h2>${loopBar(t.loop)}<p>${esc(t.role)}</p></div>
         <div class="sp"><h2>In the neobank</h2><p>${esc(t.app)}</p></div>
         <div class="sp"><h2>How you use AI here</h2><p>${esc(st.ai)}</p></div></section>` : ''}
-      <section class="block"><h2><small>Why this stop</small>Why it matters now</h2><div class="prose">${st.why}</div></section>
+      <section class="block"><h2><small>Why this chapter</small>Why it matters now</h2><div class="prose">${st.why}</div></section>
       <section class="block"><h2><small>The lessons · ${labsDone} of ${st.lessons.length} labs done</small>${st.lessons.length} lessons in ${parts.length} parts</h2>
         <p class="src">${st.lessons.filter(l => l.rank === 'core').length} core, ${st.lessons.filter(l => l.rank === 'depth').length} depth, ${st.lessons.filter(l => l.rank === 'ref').length} reference. Core lessons are on <a href="#path">the core path</a>; take the depth lessons on your second pass.</p>
         ${parts.map((p, pk) => `<div class="part"><h3><span>Part ${pk + 1}</span>${esc(p[0])}</h3>${p[1] ? `<p>${esc(p[1])}</p>` : ''}<ol class="path">${p[2].map(id => { const l = st.lessons.find(x => x.id === id), k = st.lessons.indexOf(l), done = state.done['lab/' + st.id + '/' + id]; return l ? `<li class="${done ? 'done' : ''}"><a href="#${st.id}/${l.id}"><i>${i}.${k + 1}</i><span><b>${esc(l.title)} ${tag(l)}</b>${l.q ? `<small>${esc(l.q)}</small>` : ''}</span><em>${done ? 'lab done' : ''}</em></a></li>` : ''; }).join('')}</ol></div>`).join('')}</section>
-      <aside class="callout"><h3>Using AI at this stop: ${esc(st.ai)}</h3><div class="cols"><div class="do"><h4>Do</h4><ul>${st.aiDo.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="dont"><h4>Avoid</h4><ul>${st.aiDont.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div></aside>
+      <aside class="callout"><h3>Using AI in this chapter: ${esc(st.ai)}</h3><div class="cols"><div class="do"><h4>Do</h4><ul>${st.aiDo.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="dont"><h4>Avoid</h4><ul>${st.aiDont.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div></aside>
       <section class="project" id="finish"><span class="eyebrow">Milestone project</span><h3>${esc(st.project.title)}</h3><p>${esc(st.project.brief)}</p><ul>${st.project.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p><b>Exit check, unaided:</b> ${esc(st.exit)}</p></section>
       <section class="block"><h2><small>Track it</small>Can you do this without an assistant?</h2><ul class="checks">${st.checklist.map(c => `<li><label><input type="checkbox" id="ck-${st.id}-${c[0]}" data-ck="${key(st, c[0])}" ${state.done[key(st, c[0])] ? 'checked' : ''}><span>${esc(c[1])}</span></label></li>`).join('')}</ul></section>
       <section class="block"><h2><small>Retrieve it</small>Self-check</h2><div class="quiz">${st.quiz.map(q => renderQ(st, q)).join('')}</div></section>
@@ -269,8 +272,8 @@
     const i = stages.indexOf(st), k = st.lessons.indexOf(l), prev = st.lessons[k - 1], next = st.lessons[k + 1], nextSt = stages[i + 1];
     const parts = partsOf(st), pk = parts.findIndex(p => p[2].includes(l.id)), part = parts[pk];
     return `<div class="col" style="--line:var(--l-${st.line})">
-      <header class="st-head lh"><nav class="crumbs" aria-label="Where you are"><a href="#map">The standard</a><span>›</span><a href="#${st.id}">Stop ${i} · ${esc(st.title)}</a>${part ? `<span>›</span><span>Part ${pk + 1} · ${esc(part[0])}</span>` : ''}</nav>
-        <div class="meta"><span class="pill solid">Lesson ${i}.${k + 1}</span><span class="pill">${k + 1} of ${st.lessons.length} at this stop</span>${tag(l)}${l.rank === 'core' ? `<a class="pill" href="#path">Core path ${l.coreAt + 1} of ${coreKeys().length} · ${esc(l.serves)}</a>` : ''}</div>
+      <header class="st-head lh"><nav class="crumbs" aria-label="Where you are"><a href="#map">The standard</a><span>›</span><a href="#${st.id}">Chapter ${i} · ${esc(st.title)}</a>${part ? `<span>›</span><span>Part ${pk + 1} · ${esc(part[0])}</span>` : ''}</nav>
+        <div class="meta"><span class="pill solid">Lesson ${i}.${k + 1}</span><span class="pill">${k + 1} of ${st.lessons.length} in this chapter</span>${tag(l)}${l.rank === 'core' ? `<a class="pill" href="#path">Core path ${l.coreAt + 1} of ${coreKeys().length} · ${esc(l.serves)}</a>` : ''}</div>
         <h1>${esc(l.title)}</h1>${l.q ? `<p class="lede q">${esc(l.q)}</p>` : ''}
         <ol class="five" aria-label="How to read this page"><li>Read the idea</li><li>Operate the pictures</li><li>Place it in the product</li><li>Do the lab with AI</li><li>Run the check</li></ol></header>
       <article class="lesson" id="l-${l.id}">${lessonBody(st, l)}
@@ -278,12 +281,12 @@
         ${renderLab(st, l)}</article>
       ${tutorHtml()}
       ${(() => { const nc = l.rank === 'core' ? byKey(coreKeys()[l.coreAt + 1] || '') : null, pc = l.rank === 'core' && l.coreAt > 0 ? byKey(coreKeys()[l.coreAt - 1]) : null;
-        const stopNext = next ? `<a href="#${st.id}/${next.id}"><small>Next in this stop →</small><b>${esc(next.title)}</b></a>` : `<a href="#${st.id}" data-goto="finish"><small>End of the stop →</small><b>Project, skills and self-check</b></a>`;
+        const stopNext = next ? `<a href="#${st.id}/${next.id}"><small>Next in this chapter →</small><b>${esc(next.title)}</b></a>` : `<a href="#${st.id}" data-goto="finish"><small>End of the chapter →</small><b>Project, skills and self-check</b></a>`;
         if (l.rank === 'core') return `<nav class="pager lp">${pc ? `<a href="#${pc.k}"><small>← Previous on the core path</small><b>${esc(pc.l.title)}</b></a>` : `<a href="#path"><small>← Back to</small><b>The core path</b></a>`}
-          ${nc ? `<a class="fw" href="#${nc.k}"><small>Next on the core path · ${l.coreAt + 2} of ${coreKeys().length} →</small><b>${esc(nc.l.title)}</b><span>${esc(nc.l.q || '')}${nc.st !== st ? ` · Stop ${nc.i}, ${esc(nc.st.short)}` : ''}</span></a>` : `<a class="fw" href="#path"><small>Core path complete →</small><b>Take the second pass: depth lessons</b></a>`}</nav>
+          ${nc ? `<a class="fw" href="#${nc.k}"><small>Next on the core path · ${l.coreAt + 2} of ${coreKeys().length} →</small><b>${esc(nc.l.title)}</b><span>${esc(nc.l.q || '')}${nc.st !== st ? ` · Chapter ${nc.i}, ${esc(nc.st.short)}` : ''}</span></a>` : `<a class="fw" href="#path"><small>Core path complete →</small><b>Take the second pass: depth lessons</b></a>`}</nav>
           <nav class="pager alt">${stopNext}</nav>`;
-        return `<nav class="pager lp">${prev ? `<a href="#${st.id}/${prev.id}"><small>← Previous</small><b>${esc(prev.title)}</b></a>` : `<a href="#${st.id}"><small>← Back to</small><b>Stop ${i} · ${esc(st.title)}</b></a>`}
-        ${next ? `<a class="fw" href="#${st.id}/${next.id}"><small>Next lesson →</small><b>${esc(next.title)}</b>${next.q ? `<span>${esc(next.q)}</span>` : ''}</a>` : `<a class="fw" href="#${st.id}" data-goto="finish"><small>Last lesson of the stop →</small><b>Finish Stop ${i}: project, skills and self-check</b>${nextSt ? `<span>Then Stop ${i + 1} · ${esc(nextSt.title)}</span>` : ''}</a>`}</nav>`; })()}
+        return `<nav class="pager lp">${prev ? `<a href="#${st.id}/${prev.id}"><small>← Previous</small><b>${esc(prev.title)}</b></a>` : `<a href="#${st.id}"><small>← Back to</small><b>Chapter ${i} · ${esc(st.title)}</b></a>`}
+        ${next ? `<a class="fw" href="#${st.id}/${next.id}"><small>Next lesson →</small><b>${esc(next.title)}</b>${next.q ? `<span>${esc(next.q)}</span>` : ''}</a>` : `<a class="fw" href="#${st.id}" data-goto="finish"><small>Last lesson of the chapter →</small><b>Finish Chapter ${i}: project, skills and self-check</b>${nextSt ? `<span>Then Chapter ${i + 1} · ${esc(nextSt.title)}</span>` : ''}</a>`}</nav>`; })()}
     </div>`;
   }
   function renderLab(st, l) {
@@ -315,7 +318,7 @@
     const log = $('.log', box), ta = $('textarea', box), msgs = []; let busy = false, ctl = null;
     cleanups.push(() => ctl && ctl.abort());
     const add = (role, text) => { const d = document.createElement('div'); d.className = 'msg ' + (role === 'user' ? 'u' : 'a'); d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
-    const sys = `You are a tutor inside a learning guide for software engineers in the AI era. Current stop: "${st.title}". Topics covered: ${st.lessons.map(l => l.title).join('; ')}. Teach for skill formation: if the learner has not shown an attempt, ask what they tried or ask them to predict first; give one hint at a time before any full answer; never write complete solutions to exercises; when they answer a quiz question, say whether it is right and why. Be concrete and brief, under 180 words. Plain text only, no Markdown symbols.`;
+    const sys = `You are a tutor inside a learning guide for software engineers in the AI era. Current chapter: "${st.title}". Topics covered: ${st.lessons.map(l => l.title).join('; ')}. Teach for skill formation: if the learner has not shown an attempt, ask what they tried or ask them to predict first; give one hint at a time before any full answer; never write complete solutions to exercises; when they answer a quiz question, say whether it is right and why. Be concrete and brief, under 180 words. Plain text only, no Markdown symbols.`;
     async function send(text) {
       if (busy || !text.trim()) return; busy = true;
       add('user', text); msgs.push({ role: 'user', content: text });
@@ -354,7 +357,7 @@
     if (!st && id === 'tests' && window.PATH_FIELD) current = 'tests';
     if (!st && id === 'agents' && window.PATH_AGENTS) current = 'agents';
     main.innerHTML = les ? renderLesson(st, les) : st ? renderStage(st) : current === 'glossary' ? renderGlossary() : current === 'method' ? window.PATH_METHOD.html(state, stages) : current === 'path' ? renderPath() : current === 'tests' ? window.PATH_FIELD.html() : current === 'agents' ? window.PATH_AGENTS.html() : renderOverview();
-    document.title = (les ? les.title + ' · ' : current === 'method' ? 'Tandem, the method · ' : current === 'path' ? 'The core path · ' : current === 'tests' ? 'Field tests · ' : current === 'agents' ? 'Agents at work · ' : '') + (st ? st.title + ' · The engineer\'s route' : 'The engineer\'s route');
+    document.title = (les ? les.title + ' · ' : current === 'method' ? 'Tandem, the method · ' : current === 'path' ? 'The core path · ' : current === 'tests' ? 'Field tests · ' : current === 'agents' ? 'Agents at work · ' : '') + (st ? st.title + ' · Tandem' : 'Tandem');
     main.querySelectorAll('[data-demo]').forEach(el => {
       const fn = DEMOS[el.dataset.demo]; if (!fn) { el.remove(); return; }
       try {
@@ -397,24 +400,38 @@
     box.outerHTML = renderQ(st, q);
   });
   let INDEX = null;
+  const buildIndex = () => stages.flatMap((st, i) => st.lessons.map((l, k) => ({ st, i, l, k, text: (l.title + ' ' + (l.q || '') + ' ' + l.body.replace(/<[^>]+>/g, ' ') + ' ' + ((LABS[st.id + '/' + l.id] || {}).title || '')).toLowerCase() })));
   document.addEventListener('input', e => {
     if (e.target.id !== 'find-q') return;
-    INDEX = INDEX || stages.flatMap((st, i) => st.lessons.map((l, k) => ({ st, i, l, k, text: (l.title + ' ' + l.body.replace(/<[^>]+>/g, ' ') + ' ' + ((LABS[st.id + '/' + l.id] || {}).title || '')).toLowerCase() })));
+    INDEX = INDEX || buildIndex();
     const q = e.target.value.trim().toLowerCase(), out = $('#find-out');
     if (q.length < 2) { out.innerHTML = ''; return; }
     const hits = INDEX.filter(x => x.text.includes(q)).sort((a, b) => (b.l.title.toLowerCase().includes(q) ? 1 : 0) - (a.l.title.toLowerCase().includes(q) ? 1 : 0)).slice(0, 10);
-    out.innerHTML = hits.length ? hits.map(x => `<li><div><a href="#${x.st.id}/${x.l.id}"><b>${esc(x.l.title)}</b></a></div><span>Stop ${x.i} · ${esc(x.st.title)} · lesson ${x.i}.${x.k + 1}${x.l.q ? ' · ' + esc(x.l.q) : ''}</span></li>`).join('') : '<li><span>No lesson mentions that. Try the <a href="#glossary">glossary</a>.</span></li>';
+    out.innerHTML = hits.length ? hits.map(x => `<li><div><a href="#${x.st.id}/${x.l.id}"><b>${esc(x.l.title)}</b></a></div><span>Chapter ${x.i} · ${esc(x.st.title)} · lesson ${x.i}.${x.k + 1}${x.l.q ? ' · ' + esc(x.l.q) : ''}</span></li>`).join('') : '<li><span>No lesson mentions that. Try the <a href="#glossary">glossary</a>.</span></li>';
   });
   document.addEventListener('input', e => {
     if (e.target.id !== 'gl-q') return;
     const q = e.target.value.trim().toLowerCase();
     document.querySelectorAll('.gloss > div').forEach(d => { d.hidden = !!q && !d.dataset.t.includes(q); });
   });
-  window.addEventListener('hashchange', () => route(false));
+  // the sidebar: search, and the phone menu
+  const navOpen = on => { document.body.classList.toggle('nav-open', on); const b = $('#menu-btn'); if (b) b.setAttribute('aria-expanded', on); };
+  document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#menu-btn, #rail-close, #scrim, .rail a'); if (!t) return; navOpen(t.id === 'menu-btn' && !document.body.classList.contains('nav-open')); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') navOpen(false); });
+  document.addEventListener('input', e => {
+    if (e.target.id !== 'rail-q') return;
+    INDEX = INDEX || buildIndex();
+    const q = e.target.value.trim().toLowerCase(), out = $('#rail-hits');
+    document.body.classList.toggle('searching', q.length >= 2);
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    const hits = INDEX.filter(x => x.text.includes(q)).sort((a, b) => (b.l.title.toLowerCase().includes(q) ? 1 : 0) - (a.l.title.toLowerCase().includes(q) ? 1 : 0)).slice(0, 8);
+    out.innerHTML = hits.length ? hits.map(x => `<li><a href="#${x.st.id}/${x.l.id}"><b>${esc(x.l.title)}</b><small>Chapter ${x.i} · ${esc(x.st.short || x.st.title)}</small></a></li>`).join('') : '<li class="none">No lesson mentions that.</li>';
+  });
+  window.addEventListener('hashchange', () => { route(false); const q = $('#rail-q'); if (q && q.value) { q.value = ''; $('#rail-hits').innerHTML = ''; document.body.classList.remove('searching'); } });
 
   // Markdown export gets the checklist with the viewer's ticks.
   addEventListener('claude:export', e => {
-    try { e.detail.setRows('.checks', stages.flatMap((st, i) => st.checklist.map(c => ({ Stop: i + ' · ' + st.title, Skill: c[1], Done: state.done[key(st, c[0])] ? 'yes' : 'no' })))); } catch (err) { /* optional */ }
+    try { e.detail.setRows('.checks', stages.flatMap((st, i) => st.checklist.map(c => ({ Chapter: i + ' · ' + st.title, Skill: c[1], Done: state.done[key(st, c[0])] ? 'yes' : 'no' })))); } catch (err) { /* optional */ }
   });
 
   function start(d) {

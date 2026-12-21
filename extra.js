@@ -24,7 +24,7 @@
     <tr><td><b>Risk review</b></td><td>You</td><td>Required for sign-in, money, personal data and anything irreversible. Sampled for the rest.</td></tr>
     <tr><td><b>Release, observe</b></td><td>Pipeline</td><td>Not needed minute to minute. You set the thresholds in advance.</td></tr>
     <tr><td><b>Decide</b></td><td>You</td><td>Required. Keep, change or remove, and what rule to add so the same mistake cannot recur.</td></tr></table></div>
-    <p>The rest of this route is training for the three human stages and for building the automated ones: the foundations and algorithms stops make you able to write a contract, the delivery stop builds the gates and the release path, and the security, AI and product stops sharpen the review and the decision.</p>` });
+    <p>The rest of this route is training for the three human stages and for building the automated ones: the foundations and algorithms chapters make you able to write a contract, the delivery stop builds the gates and the release path, and the security, AI and product chapters sharpen the review and the decision.</p>` });
   lab('orientation/cycle', 'build', 'Run the whole loop once on something tiny',
     ['Pick a ten-line function, for example "format a duration in seconds as 1h 05m".', 'Write the spec yourself: four checkable statements and one thing out of scope.', 'Use the prompt. Approve the tests before any implementation exists.', 'Afterwards, list which evidence you ended up with for each stage.'],
     `Here is my spec: [paste]. Work in this order and stop after each step for my approval.
@@ -92,7 +92,7 @@ Tests first, using these cases: [paste your cases]. Show them failing. Then impl
     'For each variant you wrote a test that fails, and you can say in one sentence what the bug was.');
   more('algorithms', 'patterns', [['kit', 'coins']]);
   put('algorithms', 'patterns', { id: 'aitdd', title: 'Make the model prove it: algorithms test-first', demo: 'vTddAi', more: [['kit', 'lru']], body: `
-    <p>A model will write any algorithm in this stop in seconds, in any language, and it will look right. Looking right is the problem. Every kit on this page shows a first attempt that reads well and fails a test: a loop that stops one step early, a sort that reorders equal items, a "shortest path" that is not the shortest, a cache that evicts the wrong entry. None of them would be caught by trying one example by hand.</p>
+    <p>A model will write any algorithm in this chapter in seconds, in any language, and it will look right. Looking right is the problem. Every kit on this page shows a first attempt that reads well and fails a test: a loop that stops one step early, a sort that reorders equal items, a "shortest path" that is not the shortest, a cache that evicts the wrong entry. None of them would be caught by trying one example by hand.</p>
     <p>So the method for algorithmic code is fixed, and it is the same in every language:</p>
     <ol><li><strong>You list the cases.</strong> Empty, one item, duplicates, already sorted, the maximum size, and the trap that belongs to this algorithm. Knowing the trap is what studying the algorithm bought you.</li>
     <li><strong>The model writes the tests first and they fail.</strong> Include a property test: compare the fast version against a slow, obvious one on hundreds of random inputs.</li>

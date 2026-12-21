@@ -946,7 +946,7 @@ ${mine ? '{ "id": 1042, "customer": "Ana",  "total": 180.00 }' : check ? '{ "err
     el.innerHTML = `<div class="hd">How long will the rest of the route take you?</div>
       <div class="sliders"><label for="pl-h">Hours you can give each week<output></output><input type="range" id="pl-h" min="4" max="40" step="1" value="${h0}"></label></div>
       <div class="stats"></div><div class="planrows"></div>
-      <figcaption>An estimate, scaled from 17 hours a week and reduced by the skills you have already ticked. Product runs alongside the AI stop, so it adds only three weeks. The last stop counts four weeks for a first capstone; specialising continues after it.</figcaption>`;
+      <figcaption>An estimate, scaled from 17 hours a week and reduced by the skills you have already ticked. Product runs alongside the AI chapter, so it adds only three weeks. The last chapter counts four weeks for a first capstone; specialising continues after it.</figcaption>`;
     const stats = el.querySelector('.stats'), rows = el.querySelector('.planrows');
     function draw() {
       const h = +el.querySelector('#pl-h').value; el.querySelector('output').textContent = h + ' h';
@@ -966,13 +966,13 @@ ${mine ? '{ "id": 1042, "customer": "Ana",  "total": 180.00 }' : check ? '{ "err
     const top = Math.max(...rows.map(r => r.p)), leaders = rows.filter(r => r.p === top), any = top > 0;
     const W = 720, colW = W / rows.length, H = 250;
     el.innerHTML = `<div class="hd">Your breadth so far, from the skills you have ticked</div>
-      <div class="scroll"><svg class="dg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar per stop showing the share of its skills you have ticked">
+      <div class="scroll"><svg class="dg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar per chapter showing the share of its skills you have ticked">
       <line class="edge" x1="0" y1="40" x2="${W}" y2="40"/>
       ${rows.map((r, k) => `<a href="#${r.st.id}"><rect x="${k * colW + 12}" y="40" width="${colW - 24}" height="${Math.max(4, r.p * 170)}" rx="4" fill="var(--l-${r.st.line})" opacity="${r.p ? 1 : 0.25}"/>
         <text x="${k * colW + colW / 2}" y="30" text-anchor="middle" style="font-weight:600">${esc(r.st.short)}</text>
         <text class="sub" x="${k * colW + colW / 2}" y="${58 + Math.max(4, r.p * 170)}" text-anchor="middle">${Math.round(r.p * 100)}%</text></a>`).join('')}</svg></div>
-      <div class="verdict" aria-live="polite">${!any ? 'Nothing ticked yet. As you check off skills at each stop, its column grows.' : leaders.length === 1 ? `You are furthest along in <a href="#${leaders[0].st.id}"><b>${esc(leaders[0].st.title)}</b></a>. That is a clue, not a verdict: a good stem is the area you kept returning to because you enjoyed it.` : `${leaders.length} areas are level at ${Math.round(top * 100)}%. The chart can't choose your stem for you. Ask which of them you would read about on a free evening.`}</div>
-      <figcaption>Each column is the share of that stop's skills you have ticked. Together they are the bar of your T: working knowledge everywhere. The stem is what you go on to build in one area, beyond what any checklist here measures. Each column links to its stop.</figcaption>`;
+      <div class="verdict" aria-live="polite">${!any ? 'Nothing ticked yet. As you check off skills at each chapter, its column grows.' : leaders.length === 1 ? `You are furthest along in <a href="#${leaders[0].st.id}"><b>${esc(leaders[0].st.title)}</b></a>. That is a clue, not a verdict: a good stem is the area you kept returning to because you enjoyed it.` : `${leaders.length} areas are level at ${Math.round(top * 100)}%. The chart can't choose your stem for you. Ask which of them you would read about on a free evening.`}</div>
+      <figcaption>Each column is the share of that chapter's skills you have ticked. Together they are the bar of your T: working knowledge everywhere. The stem is what you go on to build in one area, beyond what any checklist here measures. Each column links to its stop.</figcaption>`;
   };
 
   // ---- review the agent's work ----------------------------------------------
