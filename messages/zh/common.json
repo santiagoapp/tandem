@@ -6,61 +6,27 @@
   "language": "语言",
   "sections": "栏目",
   "onThisPage": "本页内容",
-  "whereYouAre": "当前位置",
-  "previous": "上一页",
-  "next": "下一页",
-  "part": "第 {n} / {m} 部分",
-  "rulesKept": "已做到 {n} / {m} 条规则",
   "groups": {
     "standard": "本标准",
-    "learn": "学习"
+    "learn": "学习",
+    "curriculum": "课程"
   },
   "nav": {
-    "home": "概览",
     "method": "方法",
     "agents": "工作中的代理",
     "estimate": "估算项目",
     "tests": "实地检验",
-    "curriculum": "课程"
+    "map": "概览",
+    "path": "核心路径",
+    "glossary": "术语表"
   },
-  "preview": "这是新站点的预览。课程、核心路径和术语表仍在现有站点上。",
   "dedication": "献给我挚爱的 Leidy 和我的儿子 Joaquín。",
   "versionLine": "Tandem，版本 {version}",
   "content": "内容",
   "code": "代码",
   "contribute": "参与贡献",
   "source": "GitHub 源码",
-  "home": {
-    "eyebrow": "面向软件工程师的开放标准 · 版本 {version} · {date}",
-    "title": "AI 写代码，<em>你</em>为它负责。",
-    "lede": "代理让产出代码变得廉价。现在值钱的是代码周围的一切：选对方案，证明结果正确，保证安全，以及决定什么值得构建。这是一份关于如何做这些工作的标准，面向新一代工程师和他们加入的团队。",
-    "cards": {
-      "method": {
-        "title": "Tandem",
-        "text": "人、团队和代理如何协作：角色、风险等级、对运行中系统的值守，以及用来检验团队的二十五条规则。"
-      },
-      "agents": {
-        "title": "代理如何组织",
-        "text": "每个阶段的反馈、按代理的容量切分工作、协调代理，以及它必须停下来问人的时刻。"
-      },
-      "estimate": {
-        "title": "多久，多少钱",
-        "text": "按风险等级统计变更，描述团队，得到时间、成本和必须具备的条件。"
-      },
-      "tests": {
-        "title": "哪里失效，改了什么",
-        "text": "1.0 版曾对照真实事故、真实项目和一次现场构建实验进行检验。"
-      }
-    },
-    "cycle": {
-      "small": "周期",
-      "title": "开发、安全与运维，合为一个周期",
-      "text": "生成代码不再是慢的环节，所以工作围绕证明来组织。每个阶段都有负责人、安全职责和一份证据，最后一个阶段又回到第一个。"
-    },
-    "curriculum": {
-      "small": "尚未迁移",
-      "title": "课程：十章，八十课",
-      "text": "课程、图示、AI 实验和核心路径仍在现有站点上。此链接会打开它。"
-    }
-  }
+  "search": "搜索课程",
+  "progress": "你的进度",
+  "saved": "保存在此浏览器中"
 }

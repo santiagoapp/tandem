@@ -1,23 +1,13 @@
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
-import { PAGES, type Locale } from '@/i18n/routing';
-import { NEEDS, catalogs, version } from '@/lib/legacy';
-import LegacyPage from '@/components/LegacyPage';
-import LocBar from '@/components/LocBar';
+import { setRequestLocale } from 'next-intl/server';
+import { type Locale } from '@/i18n/routing';
+import { renderPage, site } from '@/lib/legacy';
+import { STD } from '@/lib/runtime';
+import LegacyView from '@/components/LegacyView';
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params; setRequestLocale(locale);
-  const t = await getTranslations('common'), v = await version(locale as Locale);
-  const oldSite = `https://santiagoapp.github.io/tandem/${locale === 'en' ? '' : locale + '/'}`;
-  return <><LocBar page="home" />
-    <div className="col wide" style={{ ['--line' as string]: 'var(--signal)' }}>
-      <header className="hero"><span className="eyebrow">{t('home.eyebrow', { version: v.version, date: v.date })}</span>
-        <h1>{t.rich('home.title', { em: c => <em>{c}</em> })}</h1>
-        <p className="lede">{t('home.lede')}</p>
-        <div className="three four4">{PAGES.map((p, k) => <Link key={p} href={`/${p}`}><span className="eyebrow">{k + 1} · {t(`nav.${p}`)}</span><b>{t(`home.cards.${p}.title`)}</b><span>{t(`home.cards.${p}.text`)}</span></Link>)}</div></header>
-      <section className="block"><h2><small>{t('home.cycle.small')}</small>{t('home.cycle.title')}</h2>
-        <p style={{ maxWidth: 760 }}>{t('home.cycle.text')}</p>
-        <LegacyPage html={'<figure class="demo" data-demo="aiCycle"></figure><figure class="demo" data-demo="cycleTime"></figure>'} catalogs={await catalogs(locale as Locale, NEEDS.home)} /></section>
-      <section className="block"><a className="next alt" href={oldSite}><span className="eyebrow">{t('home.curriculum.small')}</span><b>{t('home.curriculum.title')}</b><span>{t('home.curriculum.text')}</span></a></section>
-    </div></>;
+  const s = await site(locale as Locale), lessons = Object.fromEntries(s.chapters.map(c => [c.id, c.lessons.map(l => l.id)]));
+  // Links to the old site looked like "#chapter/lesson" on this page. Send them to the new address.
+  const old = `(function(){var h=location.hash.slice(1);if(!h)return;var p=h.split('/'),a=p[0],b=p[1],L=${JSON.stringify(lessons)},S=${JSON.stringify(STD)},base=location.pathname.replace(/[^/]*$/,'');if(a==='map'){if(b)location.replace(base+'#'+b);return}if(S.indexOf(a)>=0){location.replace(base+a+'/'+(b?'#'+b:''));return}if(L[a]){location.replace(base+a+'/'+(b&&L[a].indexOf(b)>=0?b+'/':b?'#'+b:''))}})()`;
+  return <><script dangerouslySetInnerHTML={{ __html: old }} /><LegacyView key="map" html={await renderPage(locale as Locale, 'map')} locale={locale} id="map" /></>;
 }

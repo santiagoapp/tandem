@@ -4,10 +4,10 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "extract": "node scripts/extract.mjs",
     "dev": "next dev",
-    "build": "next build",
-    "check": "node scripts/check-messages.mjs"
+    "build": "node scripts/catalogs.mjs && next build",
+    "check": "node scripts/check-messages.mjs",
+    "catalogs": "node scripts/catalogs.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -19,7 +19,6 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "acorn": "^8",
     "typescript": "^5"
   }
 }
