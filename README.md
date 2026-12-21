@@ -1,16 +1,31 @@
-# The engineer's route
+# Tandem
 
-An interactive learning path for software engineers in the AI era: ten stops from learning how to learn through foundations, algorithms, building, architecture, quality, security, AI engineering and product, to a capstone.
+A standard for building software with AI agents.
 
 Live: https://santiagoapp.github.io/engineer-route/
 
-Every lesson has an AI lab (a concrete task to do with an assistant or coding agent, a prompt to adapt, and a check you run yourself). Stops also have interactive demos, "review the agent's work" exercises, a milestone project, a skills checklist and a self-check quiz.
+Tandem has four parts, each interactive:
 
-Plain HTML, CSS and JavaScript with no build step. Progress is stored in the browser's local storage.
+- **The cycle:** DevSecOps with AI in it, as ten stages with a security duty and a piece of evidence at every one.
+- **The method:** how people, teams and agents work together. Roles, risk tiers, the watch over what is running, a manager agent that knows when to ask a person, and twenty-five rules to check a team against.
+- **The reference product:** a small neobank run by five people and their agents.
+- **The curriculum:** ten chapters and eighty lessons, each with diagrams or animations, an AI lab and a check.
 
-- `content.js` stops, lessons, checklists, quizzes, resources
-- `ailabs.js` one AI lab per lesson
-- `flaws.js` flawed AI-written code to review
-- `glossary.js` plain-language glossary
-- `demos.js` interactive demos
-- `app.js` routing, rendering and progress
+Version 2.1. It was revised after field tests against real incidents and projects, and has not yet been used by a real team. The site lists its known weak points.
+
+## Licence
+
+- Content (the standard, text, diagrams, lessons): [CC BY 4.0](LICENSE-CONTENT.md). Share and adapt it with credit.
+- Code (the site's JavaScript, CSS and HTML): [MIT](LICENSE).
+
+## Running it
+
+Plain HTML, CSS and JavaScript with no build step. Open `index.html`, or serve the folder with any static server. Progress is stored in the browser's local storage.
+
+- `method.js` the cycle and the method
+- `agents.js` how agents are organised, and the weak points
+- `fieldtests.js`, `live.js` the field tests
+- `thread.js` the reference product and how lessons connect to it
+- `content.js`, `ailabs.js`, `flaws.js`, `glossary.js` the curriculum
+- `demos.js`, `visuals.js`, `algos.js`, `algos2.js` diagrams and animations
+- `app.js`, `styles.css` routing, rendering and styles
