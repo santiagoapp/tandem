@@ -18,7 +18,11 @@
     "tests": "Field tests",
     "route": "The engineer's route",
     "path": "The core path",
-    "glossary": "Glossary"
+    "glossary": "Glossary",
+    "scope": "Scope and conformance",
+    "project": "Running a project",
+    "costs": "Budget and cost control",
+    "compare": "Other methods"
   },
   "dedication": "Dedicated to my beloved Leidy and my son Joaquín.",
   "versionLine": "Tandem, version {version}",

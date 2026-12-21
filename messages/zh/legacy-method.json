@@ -459,5 +459,7 @@
  "457": " 条，共 ",
  "458": " 条规则</b><span>从你无法勾选的、编号最小的核心规则开始。</span></p></section>\n      <section class=\"block\"><h2><small>它从哪里来</small>Tandem 取了什么，改了什么</h2>\n        <div class=\"tablewrap\"><table class=\"plan\"><tr><th>来源</th><th>保留了什么</th><th>为代理改了什么</th></tr>",
  "459": "</table></div>\n        <p class=\"src\" style=\"max-width:760px\">Tandem 是本标准自己提出的方案。它的任何版本都没有被真实团队使用过。发现了什么，见<a href=\"#tests\">实地检验</a>；还有什么悬而未决，见<a href=\"#agents\" data-goto=\"a-weak\">薄弱点</a>。</p></section>\n      <section class=\"block\" id=\"version-history\"><h2><small>版本</small>版本历史</h2>\n        <div class=\"tablewrap\"><table class=\"plan\"><tr><th>版本</th><th>内容</th><th>如何检查</th></tr>",
- "460": "</table></div></section>\n      <nav class=\"pager\"><a href=\"#map\">← 本标准</a><a href=\"#agents\">工作中的代理 →</a></nav></div>"
+ "460": "</table></div></section>\n      <nav class=\"pager\"><a href=\"#map\">← 本标准</a><a href=\"#agents\">工作中的代理 →</a></nav></div>",
+ "461": "范围与符合性、从启动到退役的项目生命周期、项目风险、汇报、验收与移交、供应商，以及预算与成本控制。",
+ "462": "通过把本标准与十种成熟方法逐项对照写成。未经检验。"
 }

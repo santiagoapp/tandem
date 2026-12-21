@@ -1,0 +1,386 @@
+{
+ "title": "Running a project",
+ "pills": [
+  "The standard",
+  "new in version 2.3",
+  "not yet field-tested"
+ ],
+ "lede": "The cycle describes one change, and a bet describes a few weeks. Waterfall, PRINCE2 and the PMBOK Guide describe something Tandem left out: a whole project, from the decision to start it to the day it is switched off. This part adds that layer, and keeps it as light as the rest.",
+ "sections": [
+  {
+   "id": "lifecycle",
+   "small": "Lifecycle",
+   "title": "Six phases, from start to retirement",
+   "blocks": [
+    {
+     "p": "Phases here are not a queue of departments. The first two happen once, and so does the last. Delivery, acceptance and operation overlap from the first bet onwards, because a slice reaches real users within days."
+    },
+    {
+     "demo": "lifecycle"
+    }
+   ]
+  },
+  {
+   "id": "risks",
+   "small": "Risk",
+   "title": "Project risks, which the tiers do not cover",
+   "blocks": [
+    {
+     "p": "A risk tier describes one change. A project also carries risks that belong to no single change. They are kept in a short register, each with an owner, and read every week beside the numbers."
+    },
+    {
+     "table": {
+      "head": [
+       "Risk",
+       "How you see it coming",
+       "What to do before it happens"
+      ],
+      "rows": [
+       [
+        "<strong>Review becomes the bottleneck</strong>",
+        "The review queue and \"waiting for a person\" grow week on week.",
+        "Plan from review hours. A second Verifier, smaller packets, or fewer sensitive slices per bet."
+       ],
+       [
+        "<strong>One person holds a role alone</strong>",
+        "Only one person can approve tests, deploy or reach the keys.",
+        "Name a deputy for every hat. Rehearse a week without each person."
+       ],
+       [
+        "<strong>The model changes under you</strong>",
+        "A provider updates, deprecates or reprices a model.",
+        "Pin versions. Keep a set of past failures to re-run. Have a second provider approved."
+       ],
+       [
+        "<strong>Spend runs ahead of the estimate</strong>",
+        "Cost per shipped slice rises; packets hit their budgets.",
+        "See <a href=\"/costs/\">Budget and cost control</a>."
+       ],
+       [
+        "<strong>Another team's work is late</strong>",
+        "A declared dependency slips.",
+        "Declare dependencies in the bet. Build against a tested interface, not against their code."
+       ],
+       [
+        "<strong>The rules change</strong>",
+        "A regulator, a partner bank or an app store changes its terms.",
+        "Name an owner for each outside rule. Keep the evidence trail in a form an auditor can read."
+       ],
+       [
+        "<strong>Nobody uses it</strong>",
+        "The bet's number does not move after release.",
+        "A written reason to stop in every bet, and the will to use it."
+       ],
+       [
+        "<strong>The team loses the skill to check</strong>",
+        "People approve what they could no longer write or explain.",
+        "Unaided practice on sensitive areas during cool-down. Rotate who verifies."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "reporting",
+   "small": "Stakeholders",
+   "title": "Who needs to know what",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Who",
+       "What they need",
+       "How often",
+       "Form"
+      ],
+      "rows": [
+       [
+        "<strong>Whoever pays</strong>",
+        "The bet's number, what was spent against the estimate, and the decision: keep, change or stop.",
+        "Each bet",
+        "One page. A demo of running software."
+       ],
+       [
+        "<strong>Users and customers</strong>",
+        "What changed for them. What went wrong and what was done about it.",
+        "Each release; each incident",
+        "Release notes in plain words. A notice to anyone harmed."
+       ],
+       [
+        "<strong>Other teams</strong>",
+        "What you need from them and by when; what you changed that they depend on.",
+        "When a bet is placed; when an interface changes",
+        "Declared dependencies and interface tests."
+       ],
+       [
+        "<strong>Auditors and regulators</strong>",
+        "That a named person approved each sensitive change, and how it was proven.",
+        "On request",
+        "The evidence trail, kept as a record."
+       ],
+       [
+        "<strong>The pod itself</strong>",
+        "What reached production, what is in flight, what is blocked.",
+        "Daily",
+        "Three written lines each."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "<strong>The weekly report is seven lines:</strong> the bet's number; slices shipped by tier; lead time; time spent waiting for a person; spend against estimate; findings that escaped the stage that should have caught them; and the top three risks. It is written from the tools, not assembled by hand, and it contains no percentage complete."
+    }
+   ]
+  },
+  {
+   "id": "change",
+   "small": "Scope",
+   "title": "Changing what the project will do",
+   "blocks": [
+    {
+     "p": "Traditional methods fix the scope and control changes to it. Tandem fixes the time and lets scope vary, so change control is a different question: not \"may we add this?\" but \"what gives way?\""
+    },
+    {
+     "table": {
+      "head": [
+       "Request",
+       "Who decides",
+       "What happens"
+      ],
+      "rows": [
+       [
+        "Cut a slice from the current bet",
+        "Outcome owner",
+        "Recorded in the bet. Never below what users already have."
+       ],
+       [
+        "Add a slice to the current bet",
+        "Outcome owner, with the Builder",
+        "Another slice of the same tier leaves, or the request waits for the next bet."
+       ],
+       [
+        "Change what a slice means",
+        "Outcome owner",
+        "The spec is rewritten and the tests are approved again. Work built on the old reading is redone."
+       ],
+       [
+        "Move a fixed date",
+        "Whoever owns the date, outside the pod",
+        "The order is always: the checks, then the minimum scope, then the date."
+       ],
+       [
+        "Start something new",
+        "Whoever places bets",
+        "It becomes a bet, shaped and placed with the others. There is no backlog to add it to."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "acceptance",
+   "small": "Acceptance",
+   "title": "Accepting the work, and handing it over",
+   "blocks": [
+    {
+     "p": "A slice is <strong>proven</strong> when its tests, gates and reviews pass. It is <strong>accepted</strong> when the Outcome owner, or the customer where there is one, confirms it does what was asked. The two are different people answering different questions, and a project needs both."
+    },
+    {
+     "ul": [
+      "<strong>Acceptance is against the spec's checks and the bet's number,</strong> not against a demonstration that went well.",
+      "<strong>It is recorded:</strong> who accepted, what, when, and any condition attached.",
+      "<strong>A customer who will accept the work is named at the start,</strong> and sees running software at least every week."
+     ]
+    },
+    {
+     "p": "When a product passes to another team, to a client or into steady operation, the handover is a package, not a meeting:"
+    },
+    {
+     "table": {
+      "head": [
+       "In the handover package",
+       "Why the next owner needs it"
+      ],
+      "rows": [
+       [
+        "The registers: what is running, who holds which access and keys, which dependencies and vendors",
+        "You cannot keep the watch over what you cannot list."
+       ],
+       [
+        "The runbook, rehearsed once with the new owner",
+        "How to pause, inspect and recover."
+       ],
+       [
+        "The evidence trail and the decision records",
+        "Why it was built this way, and proof that it was checked."
+       ],
+       [
+        "The agents' rules file, the set of past failures, and the model versions in use",
+        "So the next team's agents start where yours ended."
+       ],
+       [
+        "Open findings, known weak points and unfinished obligations",
+        "Nothing is handed over as finished when it is not."
+       ],
+       [
+        "The caps, the pause, and who may use them",
+        "The limits on loss must not lapse on the day of the handover."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "vendors",
+   "small": "Vendors",
+   "title": "Model providers, auditors and other suppliers",
+   "blocks": [
+    {
+     "p": "An agent-run team depends on suppliers that older methods never met. Treat a model provider as a critical vendor, and settle these points before the first bet."
+    },
+    {
+     "table": {
+      "head": [
+       "Agree or decide",
+       "Why"
+      ],
+      "rows": [
+       [
+        "What the provider may do with what you send, and how long it keeps it",
+        "Code, customer data and prompts all leave your systems."
+       ],
+       [
+        "Which data is never sent to any model",
+        "Decided in advance and enforced by access, not by an instruction."
+       ],
+       [
+        "Notice of model changes and withdrawals",
+        "A changed model is a changed team member. You need time to re-run your checks."
+       ],
+       [
+        "A spending limit you can set and a way to see spend per run",
+        "See <a href=\"/costs/\">Budget and cost control</a>."
+       ],
+       [
+        "An exit: a second approved provider, and prompts that do not depend on one vendor's features",
+        "A provider outage or price change should slow you, not stop you."
+       ],
+       [
+        "For audits and penetration tests: booked at the start, against a named commit",
+        "They take weeks and cannot be hurried at the end."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "legal",
+   "small": "Legal and records",
+   "title": "Questions to settle with a lawyer, once",
+   "blocks": [
+    {
+     "p": "The standard does not give legal advice. It lists what a team building with agents should have answered in writing before it ships."
+    },
+    {
+     "ul": [
+      "<strong>Who owns code and text a model produced,</strong> under your provider's terms and your country's law, and what you may promise a client about it.",
+      "<strong>Whether generated code reproduces licensed code,</strong> and what scanning you do for it.",
+      "<strong>What personal data the product holds, on what basis, and for how long,</strong> including anything sent to a model.",
+      "<strong>How long the evidence trail must be kept,</strong> and who may read it.",
+      "<strong>What an AI feature is allowed to tell a customer,</strong> since a company is bound by what its assistant says.",
+      "<strong>Who is the named person</strong> when a regulator, a client or a court asks who approved a change."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "closing",
+   "small": "Closing",
+   "title": "Ending a project properly",
+   "blocks": [
+    {
+     "ul": [
+      "<strong>Decide in writing</strong> that it ends: the bet's number, what was spent, what was learned.",
+      "<strong>Review the project and the method:</strong> which stage kept missing things, which rule cost more than it saved.",
+      "<strong>Hand over or retire.</strong> There is no third state. A system nobody owns is switched off.",
+      "<strong>On retirement:</strong> delete or return data, revoke keys and access, cancel vendor accounts, remove it from the registers, and tell its users.",
+      "<strong>Archive</strong> the evidence trail and the decision records for as long as the law or your clients require."
+     ]
+    }
+   ]
+  }
+ ],
+ "lifecycle": {
+  "heading": "A project under Tandem",
+  "goal": "Select a phase to see who answers for it, what it produces and what must be true before the next one. Older methods have a name for each.",
+  "labels": {
+   "who": "Who answers",
+   "produces": "It produces",
+   "exit": "Done when",
+   "elsewhere": "Elsewhere this is",
+   "once": "once",
+   "repeats": "every bet",
+   "always": "continuous"
+  },
+  "phases": [
+   {
+    "name": "Start",
+    "when": "once",
+    "text": "Decide whether to start at all. State the problem and its evidence, shape the first bet, name the pod and its four hats, and estimate the whole from a count of slices by tier.",
+    "who": "Outcome owner, countersigned by whoever pays",
+    "produces": "The first bet. An estimate with a range. A named person for each hat. The list of project risks.",
+    "exit": "The bet is countersigned, the estimate has a range, and the risks have owners.",
+    "elsewhere": "Initiation; the business case; \"starting up a project\""
+   },
+   {
+    "name": "Foundations",
+    "when": "once",
+    "text": "Before any feature: a pipeline that can fail, environments, the registers, separate credentials for each agent, caps and a pause. Then one trivial slice taken all the way to production to prove the road works.",
+    "who": "Steward",
+    "produces": "A green pipeline on a real change. The registers. The rules file. Vendor terms agreed.",
+    "exit": "A change no user would notice has gone round the whole cycle and can be rolled back.",
+    "elsewhere": "Design and setup; \"sprint zero\"; the walking skeleton"
+   },
+   {
+    "name": "Deliver",
+    "when": "every bet",
+    "text": "Bets of two or four weeks. Each slice goes round the cycle and reaches users within hours or days. Scope varies; the date and the checks do not.",
+    "who": "Builder for each slice; Outcome owner for the bet",
+    "produces": "Changes in production, each with its evidence trail. The weekly report.",
+    "exit": "The time is up, or the reason to stop is met.",
+    "elsewhere": "Implementation and verification; sprints; build and test"
+   },
+   {
+    "name": "Accept",
+    "when": "every bet",
+    "text": "The Outcome owner, or the customer, confirms that what shipped does what was asked and looks at whether the number moved. Then decides: keep, change or stop.",
+    "who": "Outcome owner",
+    "produces": "A record of acceptance. A decision. The next bet, or none.",
+    "exit": "The decision is written down and someone outside the pod has seen the number.",
+    "elsewhere": "User acceptance; the stage boundary; the sprint review"
+   },
+   {
+    "name": "Operate",
+    "when": "continuous",
+    "text": "From the first release, what is running is kept under the watch: access, configuration, dependencies, caps, recovery and warnings. It continues after the last bet.",
+    "who": "Steward for the system; Outcome owner for the number",
+    "produces": "Dashboards, alerts, rehearsals, patched systems, incident reviews.",
+    "exit": "It never is. It ends only by handover or retirement.",
+    "elsewhere": "Maintenance; service operation; run"
+   },
+   {
+    "name": "Retire",
+    "when": "once",
+    "text": "Hand the product to another owner with a full package, or switch it off: data deleted or returned, keys revoked, vendors cancelled, users told.",
+    "who": "Steward, with the Outcome owner",
+    "produces": "The handover package, or a closed register and a notice to users.",
+    "exit": "Every system, key and dataset has a new owner or no longer exists.",
+    "elsewhere": "Closure; decommissioning; \"closing a project\""
+   }
+  ]
+ }
+}

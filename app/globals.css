@@ -742,3 +742,17 @@ section.absorbed > h2 { font-size: 26px; }
 /* a section reached by a link stops below the sticky bar, not under it */
 section.block, section.absorbed, .project, [id^="l-"], [id^="s-"] { scroll-margin-top: 72px; }
 @media (max-width: 880px) { section.block, section.absorbed, .project, [id^="l-"], [id^="s-"] { scroll-margin-top: 124px; } }
+
+/* ---------- chapters written as structured text; the comparison table ---------- */
+.docbody { max-width: none; display: flex; flex-direction: column; gap: 14px; }
+.docbody > p, .docbody > ul { max-width: 760px; margin: 0; }
+.docbody > ul { padding-left: 22px; display: flex; flex-direction: column; gap: 7px; }
+.docbody .tablewrap { font-size: 15px; }
+table.matrix th { text-align: center; padding: 8px 2px; vertical-align: bottom; } table.matrix th:first-child { text-align: left; padding-left: 14px; }
+table.matrix th span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-size: 12px; }
+table.matrix td.dot { text-align: center; padding: 8px 2px; width: 30px; }
+table.matrix tr { cursor: pointer; } table.matrix tbody tr:hover { background: var(--sunk); } table.matrix tr.on { background: color-mix(in srgb, var(--signal) 8%, #fff); }
+table.matrix .rowbtn { all: unset; cursor: pointer; font-weight: 500; } table.matrix .rowbtn:focus-visible { outline: 3px solid color-mix(in srgb, #007AFF 55%, transparent); outline-offset: 2px; }
+.mx { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: middle; }
+.mx.d2 { background: var(--ink); } .mx.d1 { border: 2px solid var(--ink); } .mx.d0 { border: 1.5px dashed #C7C7CC; opacity: .7; }
+.vd.stC { background: var(--good); color: #fff; } .vd.stN { background: var(--signal); color: #fff; } .vd.stP { background: #E8E8ED; color: var(--ink); } .vd.stO { background: none; border: 1.5px solid #C7C7CC; color: var(--muted); }

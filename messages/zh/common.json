@@ -18,7 +18,11 @@
     "tests": "实地检验",
     "route": "工程师之路",
     "path": "核心路径",
-    "glossary": "术语表"
+    "glossary": "术语表",
+    "scope": "范围与符合性",
+    "project": "项目运作",
+    "costs": "预算与成本控制",
+    "compare": "其他方法"
   },
   "dedication": "献给我挚爱的 Leidy 和我的儿子 Joaquín。",
   "versionLine": "Tandem，版本 {version}",

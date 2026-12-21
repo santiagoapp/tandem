@@ -31,7 +31,7 @@ export function hrefFor(target: string, locale: string, idx: Index): string | nu
   const [a, b, c] = target.split('/');
   if (a === 'curriculum' || (a === 'map' && b === 's-route')) return there;
   if (!a || a === 'map') return here + (b ? '#' + b : '');
-  if ((PAGES as readonly string[]).includes(a)) return here + a + '/' + (b ? '#' + b : '');
+  if ((PAGES as readonly string[]).includes(a) || ['scope', 'project', 'costs', 'compare'].includes(a)) return here + a + '/' + (b ? '#' + b : '');
   if (a === 'path' || a === 'glossary') return there + a + '/';
   const ch = idx.chapters.find(x => x.id === a); if (!ch) return null;
   if (b && ch.lessons.some(l => l.id === b)) return there + a + '/' + b + '/' + (c ? '#' + c : '');

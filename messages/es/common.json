@@ -18,7 +18,11 @@
     "tests": "Pruebas de campo",
     "route": "La ruta del ingeniero",
     "path": "La ruta esencial",
-    "glossary": "Glosario"
+    "glossary": "Glosario",
+    "scope": "Alcance y conformidad",
+    "project": "Dirigir un proyecto",
+    "costs": "Presupuesto y control de costos",
+    "compare": "Otros métodos"
   },
   "dedication": "Dedicado a mi amada Leidy y a mi hijo Joaquín.",
   "versionLine": "Tandem, versión {version}",

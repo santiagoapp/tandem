@@ -459,5 +459,7 @@
  "457": " of ",
  "458": " rules kept</b><span>Start with the lowest-numbered core rule you cannot tick.</span></p></section>\n      <section class=\"block\"><h2><small>Where it comes from</small>What Tandem takes, and what it changes</h2>\n        <div class=\"tablewrap\"><table class=\"plan\"><tr><th>From</th><th>It keeps</th><th>It changes, for agents</th></tr>",
  "459": "</table></div>\n        <p class=\"src\" style=\"max-width:760px\">Tandem is this standard's own proposal. No version of it has been used by a real team. See <a href=\"#tests\">the field tests</a> for what was found and <a href=\"#agents\" data-goto=\"a-weak\">the weak points</a> for what is still open.</p></section>\n      <section class=\"block\" id=\"version-history\"><h2><small>Versions</small>Version history</h2>\n        <div class=\"tablewrap\"><table class=\"plan\"><tr><th>Version</th><th>What it was</th><th>How it was checked</th></tr>",
- "460": "</table></div></section>\n      <nav class=\"pager\"><a href=\"#map\">← The standard</a><a href=\"#agents\">Agents at work →</a></nav></div>"
+ "460": "</table></div></section>\n      <nav class=\"pager\"><a href=\"#map\">← The standard</a><a href=\"#agents\">Agents at work →</a></nav></div>",
+ "461": "Scope and conformance, a project lifecycle from start to retirement, project risks, reporting, acceptance and handover, vendors, and budget and cost control.",
+ "462": "Written by comparing the standard with ten established methods. Not tested."
 }

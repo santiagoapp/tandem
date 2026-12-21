@@ -1,0 +1,785 @@
+{
+ "title": "What other methods contain",
+ "pills": [
+  "Background",
+  "new in version 2.3",
+  "our reading of each method"
+ ],
+ "lede": "To find what Tandem was missing, we listed the parts that established methods define, from waterfall to site reliability engineering, and checked each against the standard. Ten parts were missing and are added in version 2.3. Two more are only partly covered, and two are left out on purpose.",
+ "sections": [
+  {
+   "id": "matrix",
+   "small": "The comparison",
+   "title": "Thirty-two parts, ten methods",
+   "blocks": [
+    {
+     "demo": "matrix"
+    }
+   ]
+  },
+  {
+   "id": "found",
+   "small": "Findings",
+   "title": "What the comparison showed",
+   "blocks": [
+    {
+     "ul": [
+      "<strong>Tandem had the delivery parts and lacked the frame around them.</strong> The methods written for managing projects, PRINCE2 and the PMBOK Guide above all, start by saying what they are for, who they apply to, and how a project begins and ends. Tandem started in the middle.",
+      "<strong>Cost was the largest gap.</strong> Every project-management method treats budget as a first-class subject. Tandem had an estimator and nothing on setting or controlling a budget.",
+      "<strong>The agile methods share Tandem's blind spots.</strong> Scrum, Kanban, Extreme Programming and Shape Up say little about scope statements, budgets, vendors or closure. They assume an organisation around them supplies those. A small team using agents often has no such organisation.",
+      "<strong>Service-management practice covers what delivery methods ignore.</strong> ITIL and site reliability engineering are where operations, incidents and vendors are treated seriously. The watch drew on them; the vendor section now does too.",
+      "<strong>Nothing older covers agents.</strong> No method written before 2023 says how to size work for a model, check its report, or decide when it must stop and ask."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "added",
+   "small": "Version 2.3",
+   "title": "What was added, and what was not",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Added in 2.3",
+       "Where",
+       "Taken mostly from"
+      ],
+      "rows": [
+       [
+        "Scope, applicability and what is out of scope",
+        "<a href=\"/scope/\">Scope and conformance</a>",
+        "PRINCE2, the PMBOK Guide, ISO-style standards"
+       ],
+       [
+        "Defined terms and normative words",
+        "<a href=\"/scope/\">Scope and conformance</a>",
+        "ISO-style standards, the Scrum Guide"
+       ],
+       [
+        "How to claim conformance",
+        "<a href=\"/scope/#conformance\">Scope and conformance</a>",
+        "ISO-style standards, PRINCE2"
+       ],
+       [
+        "A lifecycle from start to retirement",
+        "<a href=\"/project/\">Running a project</a>",
+        "Waterfall, PRINCE2"
+       ],
+       [
+        "Project risks",
+        "<a href=\"/project/#risks\">Running a project</a>",
+        "PRINCE2, the PMBOK Guide"
+       ],
+       [
+        "Stakeholders and reporting",
+        "<a href=\"/project/#reporting\">Running a project</a>",
+        "The PMBOK Guide"
+       ],
+       [
+        "Control of changes to scope",
+        "<a href=\"/project/#change\">Running a project</a>",
+        "PRINCE2, turned round for fixed time and variable scope"
+       ],
+       [
+        "Acceptance, handover and closure",
+        "<a href=\"/project/#acceptance\">Running a project</a>",
+        "Waterfall, PRINCE2, ITIL"
+       ],
+       [
+        "Vendors and model providers",
+        "<a href=\"/project/#vendors\">Running a project</a>",
+        "ITIL, the PMBOK Guide"
+       ],
+       [
+        "Budget and cost control",
+        "<a href=\"/costs/\">Budget and cost control</a>",
+        "The PMBOK Guide, PRINCE2"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Not added",
+       "Why"
+      ],
+      "rows": [
+       [
+        "Skills, training and staffing",
+        "The curriculum covers skills. Hiring, pay and careers differ too much between organisations to standardise."
+       ],
+       [
+        "Portfolio and strategy",
+        "Choosing between products is a different decision from building one. SAFe and the PMBOK Guide cover it."
+       ],
+       [
+        "Detailed scaling across many teams",
+        "Tandem has a short layer above the pod. It has not been tested, and a large organisation should use a scaling framework around it."
+       ],
+       [
+        "Phase gates with formal sign-off between stages",
+        "Replaced by evidence at every stage and review set by risk. A regulated team keeps its gates and uses Tandem inside them."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "small": "Honest limits",
+   "title": "How far to trust this table",
+   "blocks": [
+    {
+     "ul": [
+      "<strong>It is our reading.</strong> The marks come from each method's primary text as we understand it. Practitioners of any of them will disagree with some.",
+      "<strong>Methods are practised differently from how they are written.</strong> Many Scrum teams keep budgets and risk registers. The table records what the method defines, not what its users do.",
+      "<strong>\"Covered\" means the standard addresses it,</strong> not that the answer has been shown to work. Everything added in 2.3 is untested.",
+      "<strong>Waterfall has no single text.</strong> We used Royce's 1970 paper and the V-model as it is commonly taught."
+     ]
+    },
+    {
+     "table": {
+      "head": [
+       "Method",
+       "Text used"
+      ],
+      "rows": [
+       [
+        "Waterfall / V-model",
+        "Royce, \"Managing the Development of Large Software Systems\", 1970; the V-model as commonly taught"
+       ],
+       [
+        "PMBOK Guide",
+        "Project Management Institute, sixth and seventh editions"
+       ],
+       [
+        "PRINCE2",
+        "Seventh edition, 2023"
+       ],
+       [
+        "Scrum",
+        "The Scrum Guide, 2020"
+       ],
+       [
+        "Kanban",
+        "Anderson, \"Kanban\", 2010"
+       ],
+       [
+        "Extreme Programming",
+        "Beck, \"Extreme Programming Explained\", second edition"
+       ],
+       [
+        "Shape Up",
+        "Singer, 2019"
+       ],
+       [
+        "SAFe",
+        "Version 6"
+       ],
+       [
+        "ITIL 4",
+        "Foundation edition, 2019"
+       ],
+       [
+        "DevOps / SRE",
+        "Google's \"Site Reliability Engineering\", 2016; the DORA research programme"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "matrix": {
+  "heading": "Which methods define which parts",
+  "goal": "Each row is something a method can define. A filled dot means it is central to that method, a ring means it is present, and a blank means the method leaves it to others. The last column says what Tandem does. Filter by that, or select a row.",
+  "methods": [
+   "Waterfall / V-model",
+   "PMBOK Guide",
+   "PRINCE2",
+   "Scrum",
+   "Kanban",
+   "Extreme Programming",
+   "Shape Up",
+   "SAFe",
+   "ITIL 4",
+   "DevOps / SRE"
+  ],
+  "short": [
+   "Waterfall",
+   "PMBOK",
+   "PRINCE2",
+   "Scrum",
+   "Kanban",
+   "XP",
+   "Shape Up",
+   "SAFe",
+   "ITIL",
+   "DevOps"
+  ],
+  "status": {
+   "C": "covered",
+   "N": "added in 2.3",
+   "P": "partly",
+   "O": "left out"
+  },
+  "all": "All",
+  "part": "Part",
+  "tandem": "Tandem",
+  "central": "central",
+  "present": "present",
+  "absent": "not defined",
+  "count": "{n} of {m} shown",
+  "definedBy": "Defined by",
+  "nobody": "none of the ten",
+  "rows": [
+   {
+    "name": "A statement of scope and who it is for",
+    "v": [
+     1,
+     2,
+     2,
+     1,
+     0,
+     0,
+     1,
+     1,
+     2,
+     0
+    ],
+    "s": "N",
+    "t": "Added: <a href=\"/scope/\">Scope and conformance</a>."
+   },
+   {
+    "name": "Defined terms",
+    "v": [
+     1,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1
+    ],
+    "s": "N",
+    "t": "Added: thirteen terms with a fixed meaning."
+   },
+   {
+    "name": "How to claim you follow it",
+    "v": [
+     0,
+     1,
+     2,
+     1,
+     0,
+     0,
+     0,
+     2,
+     2,
+     0
+    ],
+    "s": "N",
+    "t": "Added: three claims, each with the evidence it needs. There is no certifying body."
+   },
+   {
+    "name": "A lifecycle from start to close",
+    "v": [
+     2,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     0
+    ],
+    "s": "N",
+    "t": "Added: six phases in <a href=\"/project/\">Running a project</a>."
+   },
+   {
+    "name": "A business case or justification",
+    "v": [
+     1,
+     2,
+     2,
+     0,
+     0,
+     0,
+     2,
+     2,
+     1,
+     0
+    ],
+    "s": "C",
+    "t": "The bet: one number, guard numbers, and a written reason to stop."
+   },
+   {
+    "name": "Requirements and acceptance criteria",
+    "v": [
+     2,
+     2,
+     2,
+     1,
+     0,
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    "s": "C",
+    "t": "The spec, with checks that can be run."
+   },
+   {
+    "name": "Architecture and design decisions",
+    "v": [
+     2,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     2,
+     1,
+     1
+    ],
+    "s": "C",
+    "t": "Decision records. The curriculum teaches the design itself."
+   },
+   {
+    "name": "Roles and responsibilities",
+    "v": [
+     1,
+     2,
+     2,
+     2,
+     0,
+     1,
+     1,
+     2,
+     2,
+     1
+    ],
+    "s": "C",
+    "t": "Four roles, and a table of who answers for each stage."
+   },
+   {
+    "name": "Governance and escalation",
+    "v": [
+     1,
+     2,
+     2,
+     0,
+     0,
+     0,
+     1,
+     2,
+     2,
+     0
+    ],
+    "s": "C",
+    "t": "Nine triggers that send a decision to a person; the layer above the pod."
+   },
+   {
+    "name": "Planning and scheduling",
+    "v": [
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     0
+    ],
+    "s": "C",
+    "t": "Bets of fixed length with variable scope."
+   },
+   {
+    "name": "Estimation",
+    "v": [
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     2,
+     0,
+     0
+    ],
+    "s": "C",
+    "t": "<a href=\"/estimate/\">Estimate a project</a>: slices by risk tier."
+   },
+   {
+    "name": "Budget and cost control",
+    "v": [
+     1,
+     2,
+     2,
+     0,
+     0,
+     0,
+     1,
+     2,
+     1,
+     0
+    ],
+    "s": "N",
+    "t": "Added: <a href=\"/costs/\">Budget and cost control</a>."
+   },
+   {
+    "name": "Project risk management",
+    "v": [
+     1,
+     2,
+     2,
+     0,
+     0,
+     0,
+     1,
+     1,
+     2,
+     1
+    ],
+    "s": "N",
+    "t": "Added: a short register of project risks. Risk tiers already covered the risk of a single change."
+   },
+   {
+    "name": "Quality management and a definition of done",
+    "v": [
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     0,
+     1,
+     1,
+     1
+    ],
+    "s": "C",
+    "t": "The contract: tests approved and locked by a person."
+   },
+   {
+    "name": "Verification and testing",
+    "v": [
+     2,
+     1,
+     1,
+     1,
+     0,
+     2,
+     0,
+     1,
+     0,
+     2
+    ],
+    "s": "C",
+    "t": "Gates, a cold review by a second model, review by risk."
+   },
+   {
+    "name": "Control of changes to scope",
+    "v": [
+     2,
+     2,
+     2,
+     1,
+     0,
+     1,
+     2,
+     1,
+     2,
+     0
+    ],
+    "s": "N",
+    "t": "Added: a table of who decides what gives way."
+   },
+   {
+    "name": "Release and configuration management",
+    "v": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     2,
+     0,
+     2,
+     2,
+     2
+    ],
+    "s": "C",
+    "t": "Staged, reversible releases; what cannot be reversed is rehearsed and capped."
+   },
+   {
+    "name": "Security built into the work",
+    "v": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "s": "C",
+    "t": "A security duty at every stage of the cycle, and the watch."
+   },
+   {
+    "name": "Operations, incidents and service levels",
+    "v": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     2
+    ],
+    "s": "C",
+    "t": "The watch: targets, alerts with a named person, caps, rehearsed recovery."
+   },
+   {
+    "name": "Vendors and procurement",
+    "v": [
+     1,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     0
+    ],
+    "s": "N",
+    "t": "Added: what to agree with a model provider and an auditor."
+   },
+   {
+    "name": "Stakeholders and communication",
+    "v": [
+     1,
+     2,
+     2,
+     1,
+     0,
+     1,
+     1,
+     2,
+     2,
+     0
+    ],
+    "s": "N",
+    "t": "Added: who needs to know what, and a seven-line weekly report."
+   },
+   {
+    "name": "Documents and records",
+    "v": [
+     2,
+     2,
+     2,
+     1,
+     0,
+     0,
+     1,
+     1,
+     2,
+     0
+    ],
+    "s": "C",
+    "t": "Twelve things that get written down, and the evidence trail."
+   },
+   {
+    "name": "Measures of progress",
+    "v": [
+     1,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    "s": "C",
+    "t": "Twelve numbers. None is \"percentage complete\"."
+   },
+   {
+    "name": "A team rhythm of regular meetings",
+    "v": [
+     0,
+     0,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     0,
+     0
+    ],
+    "s": "C",
+    "t": "A daily written check-in, a weekly demo, the bet."
+   },
+   {
+    "name": "Looking back and improving the method",
+    "v": [
+     1,
+     1,
+     2,
+     2,
+     2,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    "s": "C",
+    "t": "Every finding is filed against the stage that should have caught it; the pod reviews the method each bet."
+   },
+   {
+    "name": "Working across several teams",
+    "v": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     2,
+     1,
+     1
+    ],
+    "s": "P",
+    "t": "A short layer above the pod. Not tested, and far thinner than SAFe."
+   },
+   {
+    "name": "Guidance on tailoring it",
+    "v": [
+     0,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     0
+    ],
+    "s": "C",
+    "t": "Six profiles."
+   },
+   {
+    "name": "Acceptance, handover and closure",
+    "v": [
+     2,
+     2,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0
+    ],
+    "s": "N",
+    "t": "Added: acceptance as a recorded decision, a handover package, and retirement."
+   },
+   {
+    "name": "Legal and compliance matters",
+    "v": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    "s": "P",
+    "t": "Added as a list of questions to settle with a lawyer. The standard gives no legal advice."
+   },
+   {
+    "name": "Skills, training and staffing",
+    "v": [
+     0,
+     2,
+     1,
+     0,
+     0,
+     1,
+     0,
+     2,
+     2,
+     1
+    ],
+    "s": "O",
+    "t": "Left out on purpose. The curriculum, on its own site, teaches the skills. Hiring and pay are not covered."
+   },
+   {
+    "name": "Portfolio and strategy",
+    "v": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     2,
+     0
+    ],
+    "s": "O",
+    "t": "Left out on purpose. Tandem starts at a bet."
+   },
+   {
+    "name": "Delegating work to AI agents, and when a person must decide",
+    "v": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "s": "C",
+    "t": "<a href=\"/agents/\">Agents at work</a>. None of the older methods has this; it is the reason Tandem exists."
+   }
+  ]
+ }
+}

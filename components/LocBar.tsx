@@ -1,11 +1,11 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { PAGES, type Page } from '@/lib/runtime';
+import { ORDER } from '@/i18n/routing';
 
 // Where you are in the standard, with previous and next.
-export default async function LocBar({ page }: { page: Page | 'home' }) {
+export default async function LocBar({ page }: { page: (typeof ORDER)[number] }) {
   const t = await getTranslations('common');
-  const order = ['home', ...PAGES] as const, n = order.indexOf(page), prev = order[n - 1], next = order[n + 1];
+  const order = ORDER, n = order.indexOf(page), prev = order[n - 1], next = order[n + 1];
   const href = (p: string) => (p === 'home' ? '/' : `/${p}`);
   return <nav className="locbar" aria-label={t('whereYouAre')}>
     <div className="lb-where"><Link href="/">{t('groups.standard')}</Link><span aria-hidden="true">›</span><b>{t(`nav.${page}`)}</b></div>

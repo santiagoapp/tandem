@@ -459,5 +459,7 @@
  "457": " de ",
  "458": " reglas cumplidas</b><span>Empieza por la regla esencial de número más bajo que no puedas marcar.</span></p></section>\n      <section class=\"block\"><h2><small>De dónde viene</small>Qué toma Tandem, y qué cambia</h2>\n        <div class=\"tablewrap\"><table class=\"plan\"><tr><th>De</th><th>Conserva</th><th>Cambia, para los agentes</th></tr>",
  "459": "</table></div>\n        <p class=\"src\" style=\"max-width:760px\">Tandem es la propuesta propia de este estándar. Ningún equipo real ha usado ninguna de sus versiones. Consulta <a href=\"#tests\">las pruebas de campo</a> para ver qué se encontró y <a href=\"#agents\" data-goto=\"a-weak\">los puntos débiles</a> para ver qué sigue abierto.</p></section>\n      <section class=\"block\" id=\"version-history\"><h2><small>Versiones</small>Historial de versiones</h2>\n        <div class=\"tablewrap\"><table class=\"plan\"><tr><th>Versión</th><th>Qué era</th><th>Cómo se comprobó</th></tr>",
- "460": "</table></div></section>\n      <nav class=\"pager\"><a href=\"#map\">← El estándar</a><a href=\"#agents\">Los agentes en acción →</a></nav></div>"
+ "460": "</table></div></section>\n      <nav class=\"pager\"><a href=\"#map\">← El estándar</a><a href=\"#agents\">Los agentes en acción →</a></nav></div>",
+ "461": "Alcance y conformidad, un ciclo de vida del proyecto desde el inicio hasta el retiro, riesgos del proyecto, reportes, aceptación y traspaso, proveedores, y presupuesto y control de costos.",
+ "462": "Escrita comparando el estándar con diez métodos establecidos. Sin probar."
 }

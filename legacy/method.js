@@ -8,13 +8,14 @@ export default function install(window, __) {
 // then after an adversarial review (agents.js holds the part about how agents are organised).
 (function () {
   // The one place the version is set. Every page reads it from here.
-  const VERSION = '2.2', VDATE = __(0);
+  const VERSION = '2.3', VDATE = __(0);
   // [version, what it was, how it was checked]
   const HISTORY = [
     ['1.0', __(1), __(2)],
     ['2.0', __(3), __(4)],
     ['2.1', __(5), __(6)],
-    ['2.2', __(7), __(8)]
+    ['2.2', __(7), __(8)],
+    ['2.3', __(461), __(462)]
   ];
   window.TANDEM = { version: VERSION, date: VDATE, HISTORY };
   const D = window.PATH_DEMOS || (window.PATH_DEMOS = {});
