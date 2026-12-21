@@ -62,13 +62,13 @@
       <li>No long-term study of AI-assisted skill formation in software engineers exists yet. The results cited here span hours to one semester and mostly test chat assistants, not agents.</li>
       <li>Portfolio advice rests on practitioner opinion. Nobody has measured which signals get people hired.</li>
       <li>Vendor numbers (Faros, CodeRabbit, GitClear, Veracode) come from companies that sell related tools. They are marked as vendor data where they appear.</li>
-      <li>Model names, prices and tool rankings go stale within months, so this guide teaches the concepts and leaves the current line-up to vendor pages.</li></ul>`
+      <li>Model names, prices and tool rankings go stale within months, so this standard teaches the concepts and leaves the current line-up to vendor pages.</li></ul>`
   };
 
   const stages = [
     // ------------------------------------------------------------------ S0
     {
-      id: 'orientation', line: 'start', lineName: 'Departure', title: 'Learn how to learn', short: 'Learning',
+      id: 'orientation', line: 'start', lineName: 'Start here', title: 'Learn how to learn', short: 'Learning',
       tagline: 'A few hours of setup that decide how much of everything after it sticks.',
       time: '1 to 2 weeks', ai: 'Set up your coach and your coding agent',
       why: `<p>The study habits most people default to, rereading and highlighting, rank lowest in the research on learning. An AI assistant adds a second trap: it produces fluent, correct-looking answers on demand, and fluent exposure feels exactly like understanding. Before any technical topic, build the system that keeps you honest about what you can do.</p>`,
@@ -78,7 +78,7 @@
           <p>For a beginner, worked examples come before open problems. Difficulty helps only when you have enough working memory left to think. So within each topic the order is: study a worked example, complete a partly solved one, then solve one unaided.</p>` },
         { id: 'ai-learning', title: 'What AI assistance does to skill formation', body: `<p>The best-controlled studies agree. AI that hands over answers raises performance during the task and lowers what people can do afterwards. AI constrained to tutor matches or beats ordinary instruction.</p>
           <p>In a field experiment with nearly a thousand high school students, an unrestricted chatbot lifted practice scores 48% and left students 17% worse than the control group on the later exam without it. A version prompted to give hints instead of answers lifted practice 127% and did no harm (Bastani and colleagues).</p>${overview.patterns}
-          <p>Self-assessment fails for everyone. Struggling novices using LLMs left one study believing they had done better than they had, and METR's experienced developers misjudged even the direction of AI's effect on their speed. This is why every chapter on this route ends with a check you do unaided.</p>` },
+          <p>Self-assessment fails for everyone. Struggling novices using LLMs left one study believing they had done better than they had, and METR's experienced developers misjudged even the direction of AI's effect on their speed. This is why every chapter in this standard ends with a check you do unaided.</p>` },
         { id: 'protocol', title: 'The attempt-first protocol', demo: 'modePicker', body: `<p>These six rules are a synthesis of the evidence above. They are consistent with it, though the protocol as a whole has not been tested as an intervention.</p>
           <ol><li><strong>Attempt before you ask for the answer.</strong> Twenty to thirty minutes is a good default. A hint or a question back is fine at any time.</li><li><strong>Ask for hints and concepts</strong>, not code, while the material is new to you.</li><li><strong>Debug it yourself first:</strong> hypothesis, then test, then ask.</li><li><strong>Explain back</strong> every line you accept.</li><li><strong>Rebuild from memory</strong> a day or more later.</li><li><strong>Hand over more as your checks improve</strong>, and keep one unaided block a week so you always know what you can do alone.</li></ol>
           <p>Give your assistant a standing instruction so you don't have to resist the shortcut each time. Most assistants also have a built-in study or learning mode that does this.</p>
@@ -104,7 +104,7 @@
 - Never edit files under migrations/ that are already merged.
 - Say what you did not verify.</pre>
           <p class="src">New words here: <em>lint</em> checks style and common mistakes, <em>types</em> check that values fit together, <em>tests</em> check behaviour, and a <em>migration</em> is a recorded change to a database. You meet each properly in the next chapters.</p>
-          <p><strong>Cost and care.</strong> Most assistants and agents have a free or student tier that is enough for this route. Never paste an employer's code, customer data, passwords or keys into a tool your employer has not approved.</p>
+          <p><strong>Cost and care.</strong> Most assistants and agents have a free or student tier that is enough for this curriculum. Never paste an employer's code, customer data, passwords or keys into a tool your employer has not approved.</p>
           <p>Underneath sit three older tools. Learn enough of each to read what the agent is doing with them.</p>
           <ul><li><strong>The shell:</strong> move around the file system, run programs, read their output, pipe one into another. Coding agents work through the same shell, so reading a command before it runs is a safety skill.</li><li><strong>An editor</strong> you can navigate without the mouse: open by name, jump to definition, search across files.</li><li><strong>Git basics:</strong> commit, diff, branch, undo. A diff is how you will read most of the code you ever review.</li></ul>
           <p>Start a <strong>wrong log</strong>: a plain file where you note each time an AI answer turned out to be wrong and how you found out. It trains the judgment that agents can't supply, and it becomes your personal list of what to double-check.</p>` }
@@ -128,7 +128,7 @@
     },
     // ------------------------------------------------------------------ S1
     {
-      id: 'foundations', line: 'core', lineName: 'Core line', title: 'Programs and machines', short: 'Foundations',
+      id: 'foundations', line: 'core', lineName: 'Foundations', title: 'Programs and machines', short: 'Foundations',
       tagline: 'One language in depth, a model of memory, and debugging as a method.',
       time: '6 to 8 weeks', ai: 'Coach and adversary: AI explains, quizzes and plants bugs. You write the code.',
       why: `<p>Andrew Ng's summary of the shift: memorising syntax is becoming obsolete, while developers who understand how software works vastly outperform those who generate code without understanding. You can't ask for a trade-off, or check one, if you don't know it exists. This chapter builds the mental model of what a program does when it runs. You write the code yourself here, with AI as your coach and as the adversary that tests you, because unfamiliar material is exactly where handing the work over was found to cost comprehension without buying significant speed.</p>`,
@@ -150,7 +150,7 @@
           <pre>def test_total_applies_discount_once():
     cart = Cart(items_cents=[1000, 2000], discount_percent=10)
     assert cart.total() == 2700</pre>
-          <p>Write the test before or right after the function, cover the ordinary case, the edges (empty, one, huge) and the failure case. Later on this route, a passing test suite is the check you hand to an agent so it can verify its own work. An engineer who can't write the test can't delegate the task.</p>` }
+          <p>Write the test before or right after the function, cover the ordinary case, the edges (empty, one, huge) and the failure case. Later in this standard, a passing test suite is the check you hand to an agent so it can verify its own work. An engineer who can't write the test can't delegate the task.</p>` }
       ],
       aiDo: ['Ask for a hint after 20 minutes stuck', 'Ask it to explain an error message you have already read', 'Ask it to review code you wrote and question its feedback'],
       aiDont: ['Paste the exercise and ask for the solution', 'Let it fix the bugs it finds. Finding can be shared; fixing is your practice', 'Accept a completion you could not explain line by line'],
@@ -173,7 +173,7 @@
     },
     // ------------------------------------------------------------------ S2
     {
-      id: 'algorithms', line: 'core', lineName: 'Core line', title: 'Algorithms and data structures', short: 'Algorithms',
+      id: 'algorithms', line: 'core', lineName: 'Foundations', title: 'Algorithms and data structures', short: 'Algorithms',
       tagline: 'Recognise the options, predict the cost, spot the wrong answer.',
       time: '8 to 10 weeks', ai: 'AI generates variants and benchmarks. You predict, judge and build each structure once.',
       why: `<p>An agent can produce any textbook algorithm in seconds, so memorised implementations are worth less. Three abilities are worth more: recognising which structure fits a problem, predicting how code behaves at a thousand times the data, and noticing when generated code is subtly wrong. No study ranks algorithm topics by job impact, so the tiers below come from what respected curricula and practitioners agree on. Interviews at large companies still include classic timed algorithm rounds alongside newer AI-assisted ones.</p>`,
@@ -216,7 +216,7 @@
     },
     // ------------------------------------------------------------------ S3
     {
-      id: 'building', line: 'build', lineName: 'Build line', title: 'Build and ship', short: 'Building',
+      id: 'building', line: 'build', lineName: 'Building', title: 'Build and ship', short: 'Building',
       tagline: 'Put a working product on the internet for one real person.',
       time: '3 to 4 months', ai: 'You write the spec and review every diff. An agent builds slices under your tests.',
       why: `<p>Employers can no longer infer skill from the volume of code, and a generated demo app proves little. A deployed product that a real person uses proves a chain of skills at once: the web, data, testing, deployment and the judgment to scope something finishable. The product thread also starts here, lightly: talk to one user before you build.</p>`,
@@ -236,7 +236,7 @@
           <p class="src">$160 left an account that held $100, and the ledger says $20 remain. Each request was correct on its own. This is the neobank's double spend. The same shape sells the last seat on a flight twice.</p>
           <ul><li><strong>Race condition:</strong> the result depends on timing. The classic shape is check, then act, with a gap between them.</li><li><strong>Let the database do it atomically:</strong> one statement that subtracts only if the balance is still large enough, or a transaction with the right isolation or a row lock.</li><li><strong>Constraints</strong> stop what application checks can't: a rule in the database that no balance may go below zero, and a unique key so the same request cannot be recorded twice.</li><li><strong>Async code</strong> (await, promises) lets one process handle many requests by not waiting idly for the network. It does not make shared data safe.</li><li><strong>Ask of every multi-step change:</strong> what if two of these run at once, and what if it stops halfway?</li></ul>
           <p>Agents write the check-then-act shape constantly, because it is the most common pattern in the code they learned from and single-user tests pass.</p>` },
-        { id: 'ship', title: 'Tests, CI and deployment from the first week', body: `<p>Everything later on this route depends on fast verification, so set it up while the project is small.</p>
+        { id: 'ship', title: 'Tests, CI and deployment from the first week', body: `<p>Everything later in this standard depends on fast verification, so set it up while the project is small.</p>
           <ul><li><strong>Unit tests</strong> for logic, a few <strong>integration tests</strong> that hit a real database and the HTTP layer.</li><li><strong>Continuous integration:</strong> every push runs the linter, type checker and tests automatically.</li><li><strong>One managed platform</strong> end to end. Deploy on day one, then keep deploying small changes. Leave container orchestration for later.</li><li><strong>Configuration and secrets</strong> live in environment variables, never in the repository.</li></ul>
           <p>From this chapter on, a coding agent builds slices inside this repository. The tests are its check and yours. Read every diff it produces.</p>` },
         { id: 'frontend', title: 'The interface: what users actually touch', body: `<p>Agents are very good at producing interfaces that look finished. Whether an interface is usable, accessible and fast is still yours to judge, and you need the vocabulary to direct and review it.</p>
@@ -284,7 +284,7 @@
     },
     // ------------------------------------------------------------------ S4
     {
-      id: 'architecture', line: 'build', lineName: 'Build line', title: 'Architecture and system design', short: 'Architecture',
+      id: 'architecture', line: 'build', lineName: 'Building', title: 'Architecture and system design', short: 'Architecture',
       tagline: 'Draw the boundaries. Add each moving part for a reason you can name.',
       time: '8 to 10 weeks', ai: 'AI attacks your designs and executes your written plans.',
       why: `<p>DORA's 2025 research found that AI amplifies the engineering system it lands in: teams with loosely coupled architecture and fast feedback gain, tightly coupled teams gain little. Architecture is also what makes generated code reviewable. If a module has a narrow interface, a person can verify its behaviour at the boundary without reading every line inside.</p>`,
@@ -352,7 +352,7 @@ Consequences: Welcome emails may arrive up to a minute late. We now operate
     },
     // ------------------------------------------------------------------ S5
     {
-      id: 'quality', line: 'build', lineName: 'Build line', title: 'Quality and delivery', short: 'Quality',
+      id: 'quality', line: 'build', lineName: 'Building', title: 'Quality and delivery', short: 'Quality',
       tagline: 'The practices that make it safe to accept code quickly.',
       time: '6 to 8 weeks', ai: 'Agents write code and tests under your review. You own the checks.',
       why: `<p>AI adoption now goes with higher delivery throughput and still with lower stability, according to DORA's 2025 survey of nearly 5,000 professionals. Vendor data points the same way: one analytics company reports teams with high AI adoption merging 98% more pull requests while review time rose 91% (Faros AI). More code is arriving than people can check by reading. The answer is the set of practices below, which catch problems automatically and early.</p>`,
@@ -427,7 +427,7 @@ second request fail on the updated status. Add a test with two concurrent cancel
     },
     // ------------------------------------------------------------------ SEC
     {
-      id: 'security', line: 'sec', lineName: 'Security line', title: 'Security', short: 'Security',
+      id: 'security', line: 'sec', lineName: 'Security', title: 'Security', short: 'Security',
       tagline: 'Assume something will fail, and make sure one failure is never enough.',
       time: '6 to 8 weeks', ai: 'AI is your red team and second reviewer. You own the threat model.',
       why: `<p>AI has sped up both sides. Verizon's 2026 breach report found exploitation of vulnerabilities to be the top way into organisations for the first time, at 31% of breaches, ahead of stolen credentials. VulnCheck's data for the first half of 2026 shows 23.4% of vulnerabilities known to be exploited were being attacked on or before the day they were publicly catalogued. AI systems now find flaws in bulk: one programme reported more than 23,000 findings in open-source code, with only 75 of roughly 530 disclosed serious ones patched at the time of its update (Anthropic, May 2026). Finding bugs has become cheap; fixing them has become the constraint.</p>
@@ -492,7 +492,7 @@ second request fail on the updated status. Add a test with two concurrent cancel
     },
     // ------------------------------------------------------------------ S6
     {
-      id: 'ai', line: 'ai', lineName: 'AI line', title: 'AI engineering', short: 'AI',
+      id: 'ai', line: 'ai', lineName: 'AI', title: 'AI engineering', short: 'AI',
       tagline: 'Work with agents like an engineer, and build products on models that fail in known ways.',
       time: '8 to 10 weeks', ai: 'Full use. You own the specification, the review and the verification.',
       why: `<p>Surveys report around 90% of professional developers using a coding agent at work weekly (JetBrains 2026, via press coverage). Tool use is the baseline, so the advantage is in how well you direct and check it. By now agents do most of your building, because you have the tests, review habits and architecture to verify what comes back. This chapter has two halves that reinforce each other: using agents to build software, and building software that contains models. A coding agent is itself the best worked example of the second.</p>`,
@@ -501,11 +501,11 @@ second request fail on the updated status. Add a test with two concurrent cancel
           <ul><li><strong>Stateless:</strong> the model remembers nothing between calls. "Memory" is your code resending the conversation each time.</li><li><strong>Context window:</strong> everything the model can see, at once: instructions, history, files, tool results. Finite, billed, and recall gets worse as it fills.</li><li><strong>Predictor:</strong> it produces likely text, which is usually right and sometimes confidently wrong (hallucination). It has no built-in check against reality.</li><li><strong>Sampling:</strong> the same prompt can give different answers. Design for variation.</li><li><strong>Training cutoff:</strong> it doesn't know recent events or your private data unless you put them in context.</li></ul>
           <p>Costs have a durable shape even as prices change: vendors sell tiers of models whose prices differ by well over an order of magnitude, output tokens cost several times more than input, and cached or batched requests are discounted. Choosing the smallest model that passes your evaluation is an engineering decision with a line on the income statement.</p>` },
         { id: 'agentic', title: 'Agentic engineering', demo: 'agentLoop', body: `<p>An agent is a model running tools in a loop to reach a goal. Simon Willison separates two things people blur: <strong>vibe coding</strong>, which is accepting unreviewed code for a throwaway prototype, and <strong>agentic engineering</strong>, which is production-standard work where the human specifies, supplies context, sets up verification and reviews.</p>
-          <p>Anthropic's guidance for its coding agent puts the practice in one sentence, which this guide splits into three rules. Practitioners at Thoughtworks and elsewhere broadly agree with them:</p>
+          <p>Anthropic's guidance for its coding agent puts the practice in one sentence, which this standard splits into three rules. Practitioners at Thoughtworks and elsewhere broadly agree with them:</p>
           <ol><li><strong>Tell it what it can't see.</strong> Conventions, constraints, where things live, what done means. A project instruction file (AGENTS.md or CLAUDE.md) carries the stable parts. Keep it short; bloated instructions get ignored.</li><li><strong>Give it a check to run.</strong> A test command, a type check, a linter. An agent with a pass or fail signal can iterate alone.</li><li><strong>Enforce hard rules mechanically.</strong> Anything that must hold every time belongs in a hook, a permission rule or a sandbox, not in a sentence the model may decide does not apply.</li></ol>
           <div class="tablewrap"><table class="plan"><tr><th>Rung</th><th>How you work</th><th>What you need first</th></tr>
           <tr><td class="num">1</td><td>Chat and autocomplete</td><td>The ability to read and judge code</td></tr><tr><td class="num">2</td><td>One supervised agent in a repository, with an instruction file</td><td>A test suite, small commits</td></tr><tr><td class="num">3</td><td>Plan first, then execute from a written spec</td><td>Specification skill</td></tr><tr><td class="num">4</td><td>Hooks and permission rules for what must never bend</td><td>Known project conventions</td></tr><tr><td class="num">5</td><td>Subagents and parallel worktrees</td><td>Modular architecture, fast CI</td></tr><tr><td class="num">6</td><td>Headless and scheduled runs</td><td>Sandboxing, risk-tiered review</td></tr></table></div>
-          <p>Each rung depends on the verification built on the one below. Autonomy is earned by the quality of the checks, which is the same rule this route applies to your own learning.</p>` },
+          <p>Each rung depends on the verification built on the one below. Autonomy is earned by the quality of the checks, which is the same rule this standard applies to your own learning.</p>` },
         { id: 'context', title: 'Context engineering', demo: 'contextBudget', body: `<p>Prompt engineering asked how to phrase a request. Context engineering asks a bigger question: of everything the model could be shown, what is the smallest set that makes the right answer likely? Anthropic describes context as a finite budget, and notes that a model's recall degrades as the window fills, even when the window is very large.</p>
           <ul><li><strong>Instructions:</strong> short, specific, current. Every line competes with every other line for attention.</li><li><strong>Tools:</strong> each tool definition costs tokens on every call. Offer few, with clear names and descriptions.</li><li><strong>Retrieved knowledge:</strong> fetch what this step needs, when it needs it, instead of loading everything up front.</li><li><strong>History:</strong> the part that grows without limit. Compact it, summarise it, or start a new session with a written hand-off.</li><li><strong>Subagents:</strong> give a side task its own fresh context and take back only its conclusion.</li></ul>
           <p>When an agent starts ignoring an instruction or repeating a mistake late in a session, the usual cause is a crowded context. The fix is a fresh session with a better brief, which works more reliably than a longer prompt.</p>` },
@@ -566,7 +566,7 @@ Reply with exactly one line of JSON:
     },
     // ------------------------------------------------------------------ S7
     {
-      id: 'product', line: 'product', lineName: 'Product line', title: 'Product and business', short: 'Product',
+      id: 'product', line: 'product', lineName: 'Product', title: 'Product and business', short: 'Product',
       tagline: 'Decide what is worth building, and show that it worked.',
       time: '6 to 8 weeks, alongside the AI chapter', ai: 'Full use for prototypes and analysis. Customer evidence comes from customers.',
       why: `<p>Gergely Orosz, who named the "product-minded engineer" in 2019, argues that as AI writes more of the code it becomes more important to specify what to build. The firmer evidence is in ratios: engineers per manager and per product manager both rose between 2022 and 2026 (SignalFire), so engineers are absorbing product and coordination work. The same sources say engineering depth gains value too. Product sense is added to it, never a substitute.</p>`,
@@ -611,7 +611,7 @@ Rollout: behind a flag to 10 accounts, then all. Track event invoice_exported.</
           <tr><td>It acts on the user's behalf</td><td>Preview before anything irreversible. Provide undo. Ask before sending, paying or deleting.</td></tr>
           <tr><td>It fails or is unavailable</td><td>Fall back to a plain path that still completes the task.</td></tr>
           <tr><td>You need to improve it</td><td>Collect feedback where the work happens: accepted, edited, rejected. Those traces feed your evals.</td></tr></table></div>
-          <p>Decide the level of autonomy on purpose: suggest, draft for approval, or act and report. Start lower than you think and raise it when your measurements earn it. That is the same rule this route applies to you and to your coding agents.</p>` },
+          <p>Decide the level of autonomy on purpose: suggest, draft for approval, or act and report. Start lower than you think and raise it when your measurements earn it. That is the same rule this standard applies to you and to your coding agents.</p>` },
         { id: 'measure', title: 'Measure what happened', demo: 'retention', body: `<p>Choose the success metric before you build, instrument it, and look at it after you ship. Otherwise every launch is a success by default.</p>
           <ul><li><strong>The funnel</strong> (often remembered as AARRR): acquisition, activation, retention, referral, revenue. Find the leakiest step.</li><li><strong>Activation:</strong> the moment a new user first gets the value. Define it as an event you can count.</li><li><strong>Retention by cohort:</strong> group users by the week they joined and chart what share is still active each week after. A curve that flattens means some people keep the product. A curve that decays to zero means a leaky bucket, however good the sign-up numbers look.</li><li><strong>Beware cumulative charts.</strong> They only ever go up.</li><li><strong>A/B tests</strong> need traffic. With few users, watching five people use the feature tells you more.</li></ul>
           <p><strong>Where the first users come from.</strong> Start with the people you interviewed: they have the problem and already know you. Add the communities where that problem is discussed, and colleagues or classmates who fit. Ten people who use the product every week teach you more than a thousand sign-ups. Until you have them, practise the analysis on realistic sample events, and label any chart built that way as sample data.</p>` },
@@ -643,7 +643,7 @@ Rollout: behind a flag to 10 accounts, then all. Track event invoice_exported.</
     },
     // ------------------------------------------------------------------ S8
     {
-      id: 'capstone', line: 'cap', lineName: 'Terminus', title: 'Specialise and prove it', short: 'Capstone',
+      id: 'capstone', line: 'cap', lineName: 'Putting it together', title: 'Specialise and prove it', short: 'Capstone',
       tagline: 'One deep stem, and evidence that can\'t be generated.',
       time: 'Ongoing', ai: 'Full use, with a stated policy per project.',
       why: `<p>Everything so far built the wide bar of a T-shaped profile. Now you choose the deep stem and produce proof. What employers can no longer infer from the amount of code you wrote, they infer from explanation, operation and judgment under questioning. This guidance rests on practitioner opinion, since nobody has measured which portfolio signals get people hired.</p>`,

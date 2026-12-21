@@ -55,38 +55,11 @@
     draw(); return stop;
   };
 
-  // ---- where the time goes in one turn of the cycle. Minutes: [machines working, a person's attention, waiting for a person]
-  // Estimates for one slice of the neobank at each tier. They are not measurements.
-  const CT = {
-    'Tier 1 · ordinary': ['A new filter on the invoice list', [[2, 30, 0], [3, 5, 0], [5, 15, 20], [20, 0, 0], [8, 0, 0], [5, 10, 0], [0, 20, 120], [15, 5, 0], [0, 0, 0], [0, 10, 0]]],
-    'Tier 2 · sensitive': ['A higher daily cash-out limit for verified businesses', [[3, 90, 0], [5, 15, 30], [8, 45, 60], [40, 0, 0], [12, 0, 0], [10, 25, 0], [0, 90, 240], [60, 15, 0], [0, 0, 0], [0, 20, 0]]],
-    'Tier 3 · irreversible': ['A new version of the payment contract on the blockchain', [[5, 240, 0], [10, 60, 120], [15, 120, 240], [90, 0, 0], [20, 0, 0], [20, 60, 0], [0, 480, 2880], [240, 120, 1440], [0, 0, 0], [0, 60, 0]]]
-  };
-  const dur = m => m >= 2880 ? Math.round(m / 1440) + ' days' : m >= 1440 ? '1 day' : m >= 90 ? (Math.round(m / 30) / 2) + ' h' : m + ' min';
-  D.cycleTime = el => {
-    const keys = Object.keys(CT); let k = 0;
-    el.innerHTML = `<div class="hd">Where the time goes in one turn of the cycle</div>
-      <p class="goal">Three clocks run on every change: machines working, a person's attention, and time spent waiting for a person. Choose a tier and compare them, stage by stage.</p>
-      <div class="ctl wrap">${keys.map((t, j) => `<button class="btn" data-k="${j}">${esc(t)}</button>`).join('')}</div>
-      <p class="legend"><span><i class="lg t1"></i>machines working</span><span><i class="lg t2"></i>a person's attention</span><span><i class="lg t3"></i>waiting for a person</span></p>
-      <div class="ctime" role="table" aria-label="Minutes per stage"></div><div class="cap" aria-live="polite"></div>`;
-    const rows = el.querySelector('.ctime'), cap = el.querySelector('.cap');
-    function draw() { const [what, d] = CT[keys[k]], tot = [0, 1, 2].map(j => d.reduce((a, r) => a + r[j], 0)), max = Math.max(...d.map(r => r[0] + r[1] + r[2]));
-      rows.innerHTML = d.map((r, j) => { const sum = r[0] + r[1] + r[2];
-        return `<div class="r" role="row"><b>${j + 1} ${esc(CY[j][0])}</b><span class="tr">${r.map((v, q) => v ? `<i class="t${q + 1}" style="width:${Math.max(1.2, v / max * 100).toFixed(1)}%"></i>` : '').join('')}</span><span class="n">${j === 8 ? 'continuous' : sum ? r.map((v, q) => v ? `<em class="t${q + 1}">${dur(v)}</em>` : '').join('') : '—'}</span></div>`; }).join('');
-      const work = tot[0] + tot[1], all = work + tot[2];
-      cap.innerHTML = `<b>${esc(what)}</b>Machines: <strong>${dur(tot[0])}</strong>. People's attention: <strong>${dur(tot[1])}</strong>. Waiting for a person: <strong>${dur(tot[2])}</strong>. People are ${Math.round(tot[1] / work * 100)}% of the work, and people plus waiting are ${Math.round((tot[1] + tot[2]) / all * 100)}% of the elapsed time.
-        <span class="evi">Making the agent twice as fast would save ${dur(Math.round(tot[0] / 2))} of ${dur(all)}. The levers are on the human side: a spec precise enough to need no questions, packets small enough to review quickly, and a short review queue. These are estimates, not measurements. Time your own.</span>`;
-      el.querySelectorAll('[data-k]').forEach((b, j) => { b.classList.toggle('primary', j === k); b.setAttribute('aria-pressed', j === k); }); }
-    el.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-k]'); if (!b) return; k = +b.dataset.k; draw(); });
-    draw();
-  };
-
   // ---- three loops at three speeds
   const RINGS = [
     ['The agent loop', 'minutes', 54, ['Edit', 'Run the tests', 'Read the failure'], 'An agent edits, runs the tests, reads what failed and tries again, dozens of times an hour. Nobody watches each turn. It is safe because the tests were approved by a person first, the agent cannot change them, and the packet it works on has a budget.', 'Driven by: the agent, inside one packet. Stopped by: a passing contract, its budget, two failed attempts, or any trigger that needs a person.', 'Produces: small commits that pass locally.'],
-    ['The cycle', 'hours to two days', 106, ['Spec', 'Contract', 'Build', 'Gates', 'Review', 'Release', 'Observe', 'Decide'], 'One slice of a feature goes all the way round the cycle and reaches real users. The agents need under an hour of it. The rest is people deciding and reviewing, so an ordinary slice lands the same day and a sensitive one within two. Main is always releasable and a mistake is always small.', 'Driven by: the Builder, with the Verifier. Stopped by: a failed gate or a review finding.', 'Produces: a change in production, with its evidence trail.'],
-    ['The bet', '1, 2 or 4 weeks', 158, ['Discover', 'Shape', 'Bet', 'Build in slices', 'Measure', 'Keep, change or stop'], 'The team commits a fixed amount of time to one outcome with one number attached. If time runs short the scope is cut, never the date and never the checks. At the end the number decides: keep, change or stop.', 'Driven by: the Outcome owner. Stopped by: the appetite running out, or the kill criterion being met.', 'Produces: a measured result and a decision.']
+    ['The cycle', 'hours to two days', 106, ['Spec', 'Plan', 'Contract', 'Build', 'Gates', 'AI review', 'Review', 'Release', 'Observe', 'Decide'], 'One slice of a feature goes all the way round the cycle and reaches real users. The agents need under an hour of it. The rest is people deciding and reviewing, so an ordinary slice lands the same day and a sensitive one within two. Main is always releasable and a mistake is always small.', 'Driven by: the Builder, with the Verifier. Stopped by: a failed gate or a review finding.', 'Produces: a change in production, with its evidence trail.'],
+    ['The bet', '2 or 4 weeks', 158, ['Discover', 'Shape', 'Bet', 'Build in slices', 'Measure', 'Keep, change or stop'], 'The team commits a fixed amount of time to one outcome with one number attached. If time runs short the scope is cut, never the date and never the checks. At the end the number decides: keep, change or stop.', 'Driven by: the Outcome owner. Stopped by: the appetite running out, or the kill criterion being met.', 'Produces: a measured result and a decision.']
   ];
   D.threeLoops = el => {
     let i = 1; const CX = 380, CYc = 190;
@@ -274,7 +247,7 @@
       let n = 0;
       return `<div class="col wide" style="--line:var(--signal)">
       <header class="st-head"><div class="meta"><span class="pill solid">The method</span><span class="pill">Part 2 of the standard</span><span class="pill">version 2.1</span><a class="pill" href="#tests">revised after field tests</a><a class="pill" href="#agents">agents at work</a></div>
-        <h1>Tandem</h1><p class="lede">A working method for small teams and their agents. It says who answers for what, how much attention each change gets, what is watched while nothing is changing, and what the team measures. Version 2 was rewritten after version 1 was tested against about fifty real incidents, six real projects, nine hard settings and a live build experiment. Version 2.1 adds how the agents themselves are organised, after a review whose only job was to attack version 2.</p></header>
+        <h1>Tandem</h1><p class="lede">A working method for small teams and their agents. It says who answers for what, how much attention each change gets, what is watched while nothing is changing, and what the team measures. Version 2 was rewritten after version 1 was tested against 46 real cases, six real projects, nine hard settings and a live build experiment. Version 2.1 adds how the agents themselves are organised, after a review whose only job was to attack version 2.</p></header>
       <section class="block"><h2><small>Why a new method</small>What changed underneath the old ones</h2>
         <div class="prose" style="max-width:760px"><p>Scrum, Kanban and the rest were designed when writing code was the slow, expensive step. They ration building. With agents, building takes minutes. The slow steps are now on either side of it: deciding what is worth building, and proving that what came back is right and safe.</p>
         <p>Tandem rations those two instead. It keeps a person at the points where a decision or a judgment is needed, and gets everyone out of the way everywhere else.</p></div></section>
@@ -294,7 +267,8 @@
       <section class="block"><h2><small>Attention</small>Four risk tiers</h2><figure class="demo" data-demo="tiers"></figure></section>
       <section class="block"><h2><small>Time</small>People are the slow part, on purpose</h2>
         <p style="max-width:760px">Code generation is no longer what a change waits for. In the estimates below, machines account for under an hour of an ordinary change and people for most of the rest. That is the design: a person's time is spent where a decision or a judgment is needed, and nowhere else. It also says where to look when work is slow.</p>
-        <figure class="demo" data-demo="cycleTime"></figure></section>
+        <figure class="demo" data-demo="cycleTime"></figure>
+        <a class="next" href="#estimate"><span class="eyebrow">Part 2, continued</span><b>Estimate a project</b><span>From a count of slices by risk tier to time, cost, whose hours they are and what must be in place.</span></a></section>
       <section class="block"><h2><small>Rhythm</small>What happens how often</h2>
         <div class="tablewrap"><table class="plan"><tr><th>Every</th><th>What</th><th>How</th></tr>${CADENCE.map(c => `<tr><td class="num"><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`).join('')}</table></div>
         <p style="max-width:760px"><strong>The emergency path.</strong> "No fast lane" does not mean an urgent fix waits. It means the fix takes the same gates with less ceremony around them: two named people, the smallest change that stops the harm, a cap on what it may touch, and the full review within two working days. An emergency is declared by a person, never by an agent, and each one is counted.</p>

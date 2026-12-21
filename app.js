@@ -76,7 +76,7 @@
       a.toggleAttribute('aria-current', false); if (current === st.id) a.setAttribute('aria-current', 'page');
     });
     { const cp = $('.stop[data-id="path"] small'); if (cp) cp.textContent = `${coreKeys().filter(labDone).length}/${coreKeys().length}`; }
-    ['map', 'method', 'agents', 'path', 'tests', 'glossary'].forEach(x => { const h = $(`.stop[data-id="${x}"]`); if (h) { h.removeAttribute('aria-current'); if (current === x) h.setAttribute('aria-current', 'page'); } });
+    ['map', 'method', 'agents', 'estimate', 'path', 'tests', 'glossary'].forEach(x => { const h = $(`.stop[data-id="${x}"]`); if (h) { h.removeAttribute('aria-current'); if (current === x) h.setAttribute('aria-current', 'page'); } });
     const sc = $('#std-score'), M = window.PATH_METHOD;
     if (sc && M) { const n = M.RULES.filter((r, k) => state.done['std2/r' + (k + 1)]).length; $('b', sc).textContent = `${n} of ${M.RULES.length} rules kept`; }
     $('#overall-bar').style.width = (T ? D / T * 100 : 0) + '%';
@@ -84,11 +84,11 @@
     const labKeys = Object.keys(LABS), labsDone = labKeys.filter(k => state.done['lab/' + k]).length;
     $('#labs-text').textContent = `${labsDone} of ${labKeys.length} AI labs done`;
   }
-  const RAIL_IC = {"map":"<circle cx=\"10\" cy=\"10\" r=\"6.5\"/><circle cx=\"10\" cy=\"10\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/>","method":"<circle cx=\"7.5\" cy=\"10\" r=\"4.5\"/><circle cx=\"12.5\" cy=\"10\" r=\"4.5\"/>","agents":"<circle cx=\"10\" cy=\"4.5\" r=\"2\"/><circle cx=\"4.5\" cy=\"15\" r=\"2\"/><circle cx=\"15.5\" cy=\"15\" r=\"2\"/><path d=\"M9 6.3L5.5 13.2M11 6.3l3.5 6.9M6.5 15h7\"/>","path":"<path d=\"M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5\"/>","tests":"<path d=\"M4 10.5l4 4 8-9\"/>","glossary":"<path d=\"M4 15l3.5-10L11 15M5.2 11.8h4.6\"/><circle cx=\"14.5\" cy=\"12.5\" r=\"2.5\"/><path d=\"M17 10v5\"/>"};
-  const RAIL_STD = [['map', 'Overview', '#1D1D1F'], ['method', 'The method', '#D93F24'], ['agents', 'Agents at work', '#7B4BD6'], ['tests', 'Field tests', '#1E7F5C'], ['path', 'The core path', '#1F5FBF'], ['glossary', 'Glossary', '#8E8E93']];
+  const RAIL_IC = {"estimate":"<path d=\"M4 16V9M10 16V4M16 16v-5\"/><path d=\"M3 16.5h14\"/>","map":"<circle cx=\"10\" cy=\"10\" r=\"6.5\"/><circle cx=\"10\" cy=\"10\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/>","method":"<circle cx=\"7.5\" cy=\"10\" r=\"4.5\"/><circle cx=\"12.5\" cy=\"10\" r=\"4.5\"/>","agents":"<circle cx=\"10\" cy=\"4.5\" r=\"2\"/><circle cx=\"4.5\" cy=\"15\" r=\"2\"/><circle cx=\"15.5\" cy=\"15\" r=\"2\"/><path d=\"M9 6.3L5.5 13.2M11 6.3l3.5 6.9M6.5 15h7\"/>","path":"<path d=\"M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5\"/>","tests":"<path d=\"M4 10.5l4 4 8-9\"/>","glossary":"<path d=\"M4 15l3.5-10L11 15M5.2 11.8h4.6\"/><circle cx=\"14.5\" cy=\"12.5\" r=\"2.5\"/><path d=\"M17 10v5\"/>"};
+  const RAIL_STD = [['map', 'Overview', '#1D1D1F'], ['method', 'The method', '#D93F24'], ['agents', 'Agents at work', '#7B4BD6'], ['estimate', 'Estimate a project', '#A86200'], ['tests', 'Field tests', '#1E7F5C'], ['path', 'The core path', '#1F5FBF'], ['glossary', 'Glossary', '#8E8E93']];
   function buildRail() {
     const row = ([id, label, col]) => `<li><a class="stop" data-id="${id}" href="#${id}"><span class="ic" style="background:${col}"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RAIL_IC[id]}</svg></span><b>${label}</b><small></small></a></li>`;
-    $('#stops').innerHTML = `<li class="rail-h">The standard</li>` + RAIL_STD.slice(0, 4).map(row).join('') + `<li class="rail-h">Learn it</li>` + RAIL_STD.slice(4).map(row).join('') + `<li class="rail-h">Curriculum</li>` +
+    $('#stops').innerHTML = `<li class="rail-h">The standard</li>` + RAIL_STD.slice(0, 5).map(row).join('') + `<li class="rail-h">Learn it</li>` + RAIL_STD.slice(5).map(row).join('') + `<li class="rail-h">Curriculum</li>` +
       stages.map((st, i) => `<li><a class="stop" data-id="${st.id}" href="#${st.id}" style="--line:var(--l-${st.line})" title="Chapter ${i}: ${esc(st.title)}"><span class="roundel"><b>${i}</b></span><b>${esc(st.short || st.title)}</b><small></small></a></li>`).join('');
   }
 
@@ -174,7 +174,8 @@
         <p style="max-width:760px">Generating code is no longer the slow part, so the work is organised around proof. Each stage has an owner, a security duty and a piece of evidence, and the last stage feeds the first: whatever went wrong becomes a test or a rule for the next turn. Every chapter of the curriculum says which stages it trains.</p>
         <figure class="demo" data-demo="aiCycle"></figure>
         <p style="max-width:760px">The agents are the fast part. Follow one change round the cycle and add up the minutes: the machines finish in under an hour, and the change still takes most of a day, because it waits for people to decide.</p>
-        <figure class="demo" data-demo="cycleTime"></figure></section>
+        <figure class="demo" data-demo="cycleTime"></figure>
+        <a class="next alt" href="#estimate"><span class="eyebrow">For whoever plans the work</span><b>Estimate a project</b><span>Count the changes by risk tier, describe the team, and get the time, the cost, whose hours they are and what must be in place.</span></a></section>
       <section class="block" id="s-method"><h2><small>2 · The method</small>Tandem: how people and agents work together</h2>
         <p style="max-width:760px">The cycle says what happens to one change. The method says how a team runs many of them towards a result: who answers for what, how much attention each change gets, and what the team looks at every week. It is assembled from the parts of Shape Up, Kanban, Extreme Programming, continuous discovery, DevSecOps and site reliability engineering that still hold when a model writes most of the code.</p>
         <figure class="demo" data-demo="threeLoops"></figure>
@@ -205,7 +206,7 @@
         <div class="ctl"><label for="find-q" style="flex:1">Search ${nLessons()} lessons <input type="text" id="find-q" placeholder="for example: index, prompt injection, retention" autocomplete="off" style="flex:1;min-width:0"></label></div>
         <ul class="res" id="find-out" aria-live="polite"></ul>
         <p class="src">Stuck on a word? The <a href="#glossary">glossary</a> explains the standard's terms in plain language.</p></section>
-      <section class="block" style="max-width:760px"><h2><small>How to travel</small>Six rules for learning with AI</h2>
+      <section class="block" style="max-width:760px"><h2><small>Habits</small>Six rules for learning with AI</h2>
         <ol class="rules">${o.rules.map(s => `<li><div><b>${s[0]}</b> ${s[1]}</div></li>`).join('')}</ol></section>
       <details class="fold big"><summary><small>Your pace</small>How long it takes: a planner, a normal week, and the timetable</summary>
         <section class="block"><figure class="demo" data-demo="planner"></figure></section>
@@ -352,7 +353,7 @@
   const NAV = (() => { try { return JSON.parse(sessionStorage.getItem('tandem.nav')) || {}; } catch (e) { return {}; } })(); NAV.pos = NAV.pos || {}; NAV.title = NAV.title || {};
   let navIdx = -1, renderedKey = null, navT = 0, spyRaf = 0;
   const navSave = () => { clearTimeout(navT); navT = setTimeout(() => { try { sessionStorage.setItem('tandem.nav', JSON.stringify(NAV)); } catch (e) { /* private mode */ } }, 200); };
-  const PAGE_NAMES = { map: 'Overview', method: 'The method', agents: 'Agents at work', tests: 'Field tests', path: 'The core path', glossary: 'Glossary' };
+  const PAGE_NAMES = { map: 'Overview', method: 'The method', agents: 'Agents at work', estimate: 'Estimate a project', tests: 'Field tests', path: 'The core path', glossary: 'Glossary' };
   const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
   const secLabel = sec => { const h = sec.querySelector('h2'); if (!h) return ''; return [...h.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim() || h.textContent.trim(); };
   function nameSections(main) { const used = new Set([...main.querySelectorAll('[id]')].map(n => n.id));
@@ -399,8 +400,9 @@
     if (!st && id === 'path') current = 'path';
     if (!st && id === 'tests' && window.PATH_FIELD) current = 'tests';
     if (!st && id === 'agents' && window.PATH_AGENTS) current = 'agents';
-    main.innerHTML = les ? renderLesson(st, les) : st ? renderStage(st) : current === 'glossary' ? renderGlossary() : current === 'method' ? window.PATH_METHOD.html(state, stages) : current === 'path' ? renderPath() : current === 'tests' ? window.PATH_FIELD.html() : current === 'agents' ? window.PATH_AGENTS.html() : renderOverview();
-    document.title = (les ? les.title + ' · ' : current === 'method' ? 'Tandem, the method · ' : current === 'path' ? 'The core path · ' : current === 'tests' ? 'Field tests · ' : current === 'agents' ? 'Agents at work · ' : '') + (st ? st.title + ' · Tandem' : 'Tandem');
+    if (!st && id === 'estimate' && window.PATH_EST) current = 'estimate';
+    main.innerHTML = les ? renderLesson(st, les) : st ? renderStage(st) : current === 'glossary' ? renderGlossary() : current === 'method' ? window.PATH_METHOD.html(state, stages) : current === 'path' ? renderPath() : current === 'tests' ? window.PATH_FIELD.html() : current === 'agents' ? window.PATH_AGENTS.html() : current === 'estimate' ? window.PATH_EST.html() : renderOverview();
+    document.title = (les ? les.title + ' · ' : current === 'method' ? 'Tandem, the method · ' : current === 'path' ? 'The core path · ' : current === 'tests' ? 'Field tests · ' : current === 'agents' ? 'Agents at work · ' : current === 'estimate' ? 'Estimate a project · ' : '') + (st ? st.title + ' · Tandem' : 'Tandem');
     main.querySelectorAll('[data-demo]').forEach(el => {
       const fn = DEMOS[el.dataset.demo]; if (!fn) { el.remove(); return; }
       try {
