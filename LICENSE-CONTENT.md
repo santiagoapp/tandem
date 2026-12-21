@@ -21,7 +21,7 @@ Give credit, link to the licence, and say if you changed anything. A suitable
 credit line:
 
 > Tandem: a standard for building with AI agents, by Santiago Pereira.
-> https://santiagoapp.github.io/engineer-route/ · CC BY 4.0
+> https://santiagoapp.github.io/tandem/ · CC BY 4.0
 
 Do not suggest that the author endorses you or your use.
 

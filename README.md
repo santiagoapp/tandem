@@ -2,7 +2,7 @@
 
 A standard for building software with AI agents, by Santiago Pereira.
 
-Live: https://santiagoapp.github.io/engineer-route/
+Live: https://santiagoapp.github.io/tandem/
 
 Tandem has four parts, each interactive:
 
@@ -15,7 +15,7 @@ Version 2.1. It was revised after field tests against real incidents and project
 
 ## Contributing
 
-Comments, corrections and reports from real teams are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Questions go in [Discussions](https://github.com/santiagoapp/engineer-route/discussions).
+Comments, corrections and reports from real teams are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Questions go in [Discussions](https://github.com/santiagoapp/tandem/discussions).
 
 ## Licence
 
