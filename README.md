@@ -2,36 +2,58 @@
 
 A standard for building software with AI agents, by Santiago Pereira.
 
-Live: https://santiagoapp.github.io/tandem/ · [Español](https://santiagoapp.github.io/tandem/es/) · [中文](https://santiagoapp.github.io/tandem/zh/)
-
-Tandem has four parts, each interactive:
-
-- **The cycle:** DevSecOps with AI in it, as ten stages with a security duty and a piece of evidence at every one.
-- **The method:** how people, teams and agents work together. Roles, risk tiers, the watch over what is running, a manager agent that knows when to ask a person, and twenty-five rules to check a team against.
-- **The reference product:** a small neobank run by five people and their agents.
-- **The curriculum:** ten chapters and eighty lessons, each with diagrams or animations, an AI lab and a check.
-
-Version 2.2. It was revised after field tests against real incidents and projects, and has not yet been used by a real team. The site lists its known weak points.
-
 *Dedicated to my beloved Leidy and my son Joaquín.*
 
-## Contributing
+This branch is the new version of the site, built with Next.js and next-intl. It is a preview: the current site is on the `main` branch at https://santiagoapp.github.io/tandem/ and stays live until this one covers everything.
 
-Comments, corrections and reports from real teams are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Questions go in [Discussions](https://github.com/santiagoapp/tandem/discussions).
+- Preview: https://santiagoapp.github.io/tandem/next/en/ · [Español](https://santiagoapp.github.io/tandem/next/es/) · [中文](https://santiagoapp.github.io/tandem/next/zh/)
 
-## Licence
+## What has moved
 
-- Content (the standard, text, diagrams, lessons): [CC BY 4.0](LICENSE-CONTENT.md). Share and adapt it with credit.
-- Code (the site's JavaScript, CSS and HTML): [MIT](LICENSE).
+| Part | Status |
+|---|---|
+| The method, Agents at work, Estimate a project, Field tests | Moved. One copy of the code, text in `messages/` per language |
+| Overview | A short version |
+| The curriculum (ten chapters, eighty lessons), the core path, the glossary | Not moved. Links open the current site |
+
+## How it is organised
+
+```
+app/[locale]/            pages: /en, /es, /zh and /<locale>/<page>
+components/              sidebar, position bar, and the wrapper that starts the diagrams
+i18n/                    languages and routing (next-intl)
+messages/<locale>/       all text
+  common.json            interface text, with named keys
+  legacy-<file>.json     text taken out of the old code, with numbered keys
+legacy/                  GENERATED: the old diagram and page code, one copy, reading its text from messages
+legacy-src/<locale>/     the old per-language files the generator reads
+legacy-rest/             the parts of the old site that have not moved yet
+scripts/extract.mjs      regenerates legacy/ and messages/*/legacy-*.json from legacy-src/
+scripts/verify.mjs       proves the generated code renders exactly what each old language file rendered
+scripts/check-messages.mjs  lists missing or untranslated texts
+```
+
+## Changing text
+
+- **Interface text:** edit `messages/<locale>/common.json`.
+- **Text of the standard's pages:** edit the value in `messages/<locale>/legacy-<file>.json`. Search for the sentence; the keys are numbers.
+- Run `npm run check` to see which languages are missing a text.
+
+Code, prompts, command lines and the name Tandem stay in English in every language.
+
+Do not run `npm run extract` after editing the catalogues by hand: it rebuilds them from `legacy-src/` and would overwrite your edits. It exists to bring more of the old site across.
 
 ## Running it
 
-Plain HTML, CSS and JavaScript with no build step. Open `index.html`, or serve the folder with any static server. Progress is stored in the browser's local storage.
+```
+npm install
+npm run dev      # http://localhost:3000/tandem/next/en/
+npm run build    # static site in out/
+```
 
-- `method.js` the cycle and the method
-- `agents.js` how agents are organised, and the weak points
-- `fieldtests.js`, `live.js` the field tests
-- `thread.js` the reference product and how lessons connect to it
-- `content.js`, `ailabs.js`, `flaws.js`, `glossary.js` the curriculum
-- `demos.js`, `visuals.js`, `algos.js`, `algos2.js` diagrams and animations
-- `app.js`, `styles.css` routing, rendering and styles
+## Licence
+
+- Content (the standard, text, diagrams, lessons): [CC BY 4.0](LICENSE-CONTENT.md).
+- Code: [MIT](LICENSE).
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).

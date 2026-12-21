@@ -1,0 +1,66 @@
+{
+  "tagline": "Un estándar para construir con agentes de IA",
+  "description": "Tandem: un estándar para construir software con agentes de IA. Un ciclo de diez etapas, un método de trabajo para equipos pequeños y sus agentes, y una forma de estimar un proyecto.",
+  "menu": "Abrir el menú",
+  "done": "Listo",
+  "language": "Idioma",
+  "sections": "Secciones",
+  "onThisPage": "En esta página",
+  "whereYouAre": "Dónde estás",
+  "previous": "Anterior",
+  "next": "Siguiente",
+  "part": "Parte {n} de {m}",
+  "rulesKept": "{n} de {m} reglas cumplidas",
+  "groups": {
+    "standard": "El estándar",
+    "learn": "Apréndelo"
+  },
+  "nav": {
+    "home": "Visión general",
+    "method": "El método",
+    "agents": "Agentes en acción",
+    "estimate": "Estimar un proyecto",
+    "tests": "Pruebas de campo",
+    "curriculum": "El plan de estudios"
+  },
+  "preview": "Esta es una vista previa del sitio nuevo. El plan de estudios, la ruta esencial y el glosario siguen en el sitio actual.",
+  "dedication": "Dedicado a mi amada Leidy y a mi hijo Joaquín.",
+  "versionLine": "Tandem, versión {version}",
+  "content": "Contenido",
+  "code": "Código",
+  "contribute": "Contribuir",
+  "source": "Código fuente en GitHub",
+  "home": {
+    "eyebrow": "Un estándar abierto para ingenieros de software · versión {version} · {date}",
+    "title": "La IA escribe el código. <em>Tú</em> respondes por él.",
+    "lede": "Los agentes abarataron la producción de código. Lo que ahora se paga es todo lo que rodea al código: elegir el enfoque correcto, demostrar que el resultado es correcto, mantenerlo seguro y decidir qué vale la pena construir. Este es un estándar para hacer ese trabajo, para una nueva generación de ingenieros y los equipos a los que se suman.",
+    "cards": {
+      "method": {
+        "title": "Tandem",
+        "text": "Cómo trabajan juntos personas, equipos y agentes: roles, niveles de riesgo, la guardia sobre lo que está en ejecución y veinticinco reglas contra las que evaluar a un equipo."
+      },
+      "agents": {
+        "title": "Cómo se organizan los agentes",
+        "text": "Retroalimentación en cada etapa, trabajo cortado a la medida de un agente, el agente coordinador y los puntos donde debe detenerse y preguntar a una persona."
+      },
+      "estimate": {
+        "title": "Cuánto tiempo, cuánto cuesta",
+        "text": "Cuenta los cambios por nivel de riesgo, describe al equipo y obtén el tiempo, el costo y lo que debe estar listo."
+      },
+      "tests": {
+        "title": "Qué falló, qué cambió",
+        "text": "La versión 1.0 se probó contra incidentes reales, proyectos reales y un experimento de construcción en vivo."
+      }
+    },
+    "cycle": {
+      "small": "El ciclo",
+      "title": "Desarrollo, seguridad y operaciones, como un solo ciclo",
+      "text": "Generar código ya no es la parte lenta, así que el trabajo se organiza en torno a la prueba. Cada etapa tiene un responsable, un deber de seguridad y una evidencia, y la última etapa alimenta a la primera."
+    },
+    "curriculum": {
+      "small": "Aún no migrado",
+      "title": "El plan de estudios: diez capítulos, ochenta lecciones",
+      "text": "Las lecciones, los diagramas, los laboratorios con IA y la ruta esencial siguen en el sitio actual. Este enlace lo abre."
+    }
+  }
+}

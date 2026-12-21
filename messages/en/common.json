@@ -1,0 +1,66 @@
+{
+  "tagline": "A standard for building with AI agents",
+  "description": "Tandem: a standard for building software with AI agents. A ten-stage cycle, a working method for small teams and their agents, and a way to estimate a project.",
+  "menu": "Open the menu",
+  "done": "Done",
+  "language": "Language",
+  "sections": "Sections",
+  "onThisPage": "On this page",
+  "whereYouAre": "Where you are",
+  "previous": "Previous",
+  "next": "Next",
+  "part": "Part {n} of {m}",
+  "rulesKept": "{n} of {m} rules kept",
+  "groups": {
+    "standard": "The standard",
+    "learn": "Learn it"
+  },
+  "nav": {
+    "home": "Overview",
+    "method": "The method",
+    "agents": "Agents at work",
+    "estimate": "Estimate a project",
+    "tests": "Field tests",
+    "curriculum": "The curriculum"
+  },
+  "preview": "This is a preview of the new site. The curriculum, the core path and the glossary are still on the current site.",
+  "dedication": "Dedicated to my beloved Leidy and my son Joaquín.",
+  "versionLine": "Tandem, version {version}",
+  "content": "Content",
+  "code": "Code",
+  "contribute": "Contribute",
+  "source": "Source on GitHub",
+  "home": {
+    "eyebrow": "An open standard for software engineers · version {version} · {date}",
+    "title": "AI writes the code. <em>You</em> answer for it.",
+    "lede": "Agents made producing code cheap. What is paid for now is everything around the code: choosing the right approach, proving the result is right, keeping it secure, and deciding what is worth building. This is a standard for doing that work, for a new generation of engineers and the teams they join.",
+    "cards": {
+      "method": {
+        "title": "Tandem",
+        "text": "How people, teams and agents work together: roles, risk tiers, the watch over what is running, and twenty-five rules to check a team against."
+      },
+      "agents": {
+        "title": "How the agents are organised",
+        "text": "Feedback at every stage, work cut to fit an agent, the manager agent, and the points where it must stop and ask a person."
+      },
+      "estimate": {
+        "title": "How long, how much",
+        "text": "Count the changes by risk tier, describe the team, and get the time, the cost and what must be in place."
+      },
+      "tests": {
+        "title": "What broke, what changed",
+        "text": "Version 1.0 was tested against real incidents, real projects and a live build experiment."
+      }
+    },
+    "cycle": {
+      "small": "The cycle",
+      "title": "Development, security and operations, as one cycle",
+      "text": "Generating code is no longer the slow part, so the work is organised around proof. Each stage has an owner, a security duty and a piece of evidence, and the last stage feeds the first."
+    },
+    "curriculum": {
+      "small": "Not moved yet",
+      "title": "The curriculum: ten chapters, eighty lessons",
+      "text": "Lessons, diagrams, AI labs and the core path are still on the current site. This link opens it."
+    }
+  }
+}
