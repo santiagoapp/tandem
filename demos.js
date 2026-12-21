@@ -869,27 +869,60 @@ ${mine ? '{ "id": 1042, "customer": "Ana",  "total": 180.00 }' : check ? '{ "err
   };
 
   D.gitGraph = el => {
-    const steps = [
-      { t: 'Three commits on main', x: 'Each commit is a snapshot of the whole project that points to its parent. <code>main</code> is just a label on the newest one.', c: [[0, 0], [1, 0], [2, 0]], e: [[0, 1], [1, 2]], l: { main: 2 } },
-      { t: 'Create a branch', x: '<code>git switch -c feature</code> adds a second label on the same commit. Nothing is copied. This is why branches are cheap.', c: [[0, 0], [1, 0], [2, 0]], e: [[0, 1], [1, 2]], l: { main: 2, feature: 2 } },
-      { t: 'Commit on the branch', x: 'New commits move only the label you are on. <code>main</code> stays put, so your experiment can\'t break it. Give each coding agent task its own branch for the same reason.', c: [[0, 0], [1, 0], [2, 0], [3, 1], [4, 1]], e: [[0, 1], [1, 2], [2, 3], [3, 4]], l: { main: 2, feature: 4 } },
-      { t: 'Meanwhile, main moves', x: 'A teammate, or another agent, merges something. The histories have now diverged from commit 3.', c: [[0, 0], [1, 0], [2, 0], [3, 1], [4, 1], [3, 0]], e: [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5]], l: { main: 5, feature: 4 } },
-      { t: 'Merge', x: 'A merge commit has two parents and combines both lines of work. If both sides changed the same lines, Git stops and asks you: that is a conflict, and resolving it means understanding both changes.', c: [[0, 0], [1, 0], [2, 0], [3, 1], [4, 1], [3, 0], [5, 0]], e: [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5], [5, 6], [4, 6]], l: { main: 6, feature: 4 } },
-      { t: 'Undo safely', x: '<code>git revert</code> adds a new commit that reverses an earlier one. History is kept, so it is safe on shared branches. Small commits make this precise: you undo one change, not a day of work.', c: [[0, 0], [1, 0], [2, 0], [3, 1], [4, 1], [3, 0], [5, 0], [6, 0]], e: [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5], [5, 6], [4, 6], [6, 7]], l: { main: 7, feature: 4 }, rv: 7 }
+    // commits: [lane (0 main, 1 feature), column, hash, message, parents]
+    const C = [[0, 0, 'a1f3', 'Create ledger', []], [0, 1, '7bd2', 'Show balance', [0]], [0, 2, 'e40c', 'Cash-out API', [1]], [0, 3, '19ae', 'Fix fee rounding', [2]],
+      [1, 4, '5c7d', 'Add link model', [3]], [1, 5, 'b82f', 'Create link API', [4]], [0, 5, 'd3a9', 'Raise daily limit', [3]], [0, 6, 'f6e1', 'Merge links', [6, 5]], [0, 7, '0a4b', 'Revert link API', [7]]];
+    const F = 'feat/payment-links';
+    // steps: title, text, commits shown, labels {branch: commit}, HEAD branch, newest commit to highlight, where the change is (0 working folder, 1 staged, 2 history), command lines, diff title, diff lines
+    const S = [
+      { t: 'A commit is a snapshot with a parent', x: 'Each circle is a commit: the whole project as it was at that moment, a message saying why, and an arrow to the commit it was built on. The arrows point backwards, because a commit knows its parent and never its children. <code>main</code> is a label on the newest one.',
+        n: 3, l: { main: 2 }, h: 'main', on: 2, a: 2, cmd: ['$ git log --oneline', 'e40c Cash-out API', '7bd2 Show balance', 'a1f3 Create ledger'], dt: 'What commit e40c changed', d: ['@ api/cashout.js', '+export function cashOut(user, amount) {', '+  checkDailyLimit(user, amount);', '+  return ledger.debit(user, amount);', '+}'] },
+      { t: 'You change a file. Nothing is saved yet', x: 'You fix how fees are rounded. The change exists only in your working folder: the dashed circle is not a commit. <code>git diff</code> shows exactly what you changed, line by line. Reading it now is your first review, and it is the same skill you will use on everything an agent writes.',
+        n: 3, l: { main: 2 }, h: 'main', ghost: 3, a: 0, cmd: ['$ git status', 'modified:   ledger/fees.js', '$ git diff'], dt: 'git diff: red lines removed, green lines added', d: ['@ ledger/fees.js', ' export function fee(amount) {', '-  return Math.round(amount * 0.015);', '+  return Math.ceil(amount * 1.5) / 100;', ' }'] },
+      { t: 'Stage it, then commit it', x: '<code>git add</code> chooses which changes go into the next commit; <code>git commit</code> seals them with a message. Now the change is in history and <code>main</code> has moved forward to it. Commit small, and say why in the message, not what: the diff already says what.',
+        n: 4, l: { main: 3 }, h: 'main', on: 3, a: 2, cmd: ['$ git add ledger/fees.js', '$ git commit -m "Fix fee rounding: charge whole cents"', '[main 19ae] Fix fee rounding: charge whole cents', ' 1 file changed, 1 insertion(+), 1 deletion(-)'], dt: 'What commit 19ae recorded', d: ['@ ledger/fees.js', '-  return Math.round(amount * 0.015);', '+  return Math.ceil(amount * 1.5) / 100;'] },
+      { t: 'A branch is only a second label', x: '<code>git switch -c</code> puts a new label on the commit you are on and moves <code>HEAD</code>, the marker for "where I am working", to it. Nothing is copied, which is why branches cost nothing. Give every agent task its own branch.',
+        n: 4, l: { main: 3, [F]: 3 }, h: F, a: 2, cmd: ['$ git switch -c ' + F, "Switched to a new branch '" + F + "'"], dt: 'Nothing changed in any file', d: [' (no diff: a branch is a label, not a copy)'] },
+      { t: 'The agent commits on the branch', x: 'New commits move only the label <code>HEAD</code> points at. <code>main</code> stays where it was, so whatever the agent does here cannot break what users have. You review its work as two small diffs, one per commit.',
+        n: 6, l: { main: 3, [F]: 5 }, h: F, on: 5, a: 2, cmd: ['$ git log --oneline main..' + F, 'b82f Create link API', '5c7d Add link model'], dt: 'What commit b82f added', d: ['@ api/links.js', '+export function createLink(user, amount) {', '+  const link = links.insert({ user, amount });', '+  return { url: "/pay/" + link.id };', '+}'] },
+      { t: 'Meanwhile, main moves', x: 'A teammate, or another agent, merges a change into <code>main</code>. The two lines of work now share history up to commit 19ae and differ after it. Neither knows about the other yet.',
+        n: 7, l: { main: 6, [F]: 5 }, h: F, on: 6, a: 2, cmd: ['$ git fetch', '$ git log --oneline ' + F + '..origin/main', 'd3a9 Raise daily limit'], dt: 'What commit d3a9 changed on main', d: ['@ api/cashout.js', '-const DAILY_LIMIT = 5000;', '+const DAILY_LIMIT = 20000;'] },
+      { t: 'Merge: one commit with two parents', x: 'A merge commit joins both lines. Where the two sides changed different lines, Git combines them alone. Where both changed the same lines, it stops and shows you both versions between markers. That is a conflict, and resolving it means understanding both changes, never picking one blindly.',
+        n: 8, l: { main: 7, [F]: 5 }, h: 'main', on: 7, a: 2, cmd: ['$ git switch main', '$ git merge ' + F, 'CONFLICT (content): api/routes.js', '$ git add api/routes.js && git commit'], dt: 'A conflict, as Git shows it to you', d: ['@ api/routes.js', '<<<<<<< main', '+post("/cashout", limit, cashOut);', '=======', '+post("/links", createLink);', '>>>>>>> ' + F, ' (keep both lines, delete the markers)'] },
+      { t: 'Undo by adding, not by erasing', x: '<code>git revert</code> writes a new commit that reverses an earlier one. History stays intact, so it is safe on a branch other people share. Because the commits were small, you undo one change, not a day of work.',
+        n: 9, l: { main: 8, [F]: 5 }, h: 'main', on: 8, rv: 8, a: 2, cmd: ['$ git revert b82f', '[main 0a4b] Revert "Create link API"'], dt: 'The revert is the same diff, upside down', d: ['@ api/links.js', '-export function createLink(user, amount) {', '-  const link = links.insert({ user, amount });', '-  return { url: "/pay/" + link.id };', '-}'] },
+      { t: 'The same picture, in your terminal', x: 'Everything above is what <code>git log --graph</code> draws. Read it bottom to top: oldest first. When an agent hands you a branch, this is where you start: which commits, in what order, and then the diff of each.',
+        n: 9, l: { main: 8, [F]: 5 }, h: 'main', a: 2, cmd: ['$ git log --oneline --graph --all', '* 0a4b (HEAD -> main) Revert link API', '*   f6e1 Merge links', '|\\', '| * b82f (' + F + ') Create link API', '| * 5c7d Add link model', '* | d3a9 Raise daily limit', '|/', '* 19ae Fix fee rounding', '* e40c Cash-out API'], dt: 'Review a branch one commit at a time', d: ['$ git show 5c7d', '$ git show b82f', '$ git diff main...' + F, ' (three dots: only what the branch added)'] }
     ];
-    let i = 0;
+    const AREAS = [['Working folder', 'files as you see them'], ['Staging area', 'chosen for the next commit'], ['History', 'sealed in a commit']];
+    let i = 0; const X = c => 150 + c * 84, Y = l => 76 + l * 104, R = 12;
     function draw() {
-      const s = steps[i], X = k => 60 + k * 90, Y = r => 50 + r * 70;
-      let h = '';
-      s.e.forEach(([a, b]) => h += `<line class="edge" style="opacity:1" x1="${X(s.c[a][0])}" y1="${Y(s.c[a][1])}" x2="${X(s.c[b][0])}" y2="${Y(s.c[b][1])}"/>`);
-      s.c.forEach((c, k) => h += `<circle cx="${X(c[0])}" cy="${Y(c[1])}" r="13" class="box${k === s.c.length - 1 && i > 1 ? ' on' : ''}"/><text x="${X(c[0])}" y="${Y(c[1]) + 4}" text-anchor="middle">${k === s.rv ? '↺' : k + 1}</text>`);
+      const s = S[i]; let h = `<defs><marker id="gta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs>`;
+      const shown = C.slice(0, s.n), feat = shown.some(c => c[0] === 1) || s.l[F] != null, lastMain = Math.max(...shown.filter(c => c[0] === 0).map(c => c[1]), s.ghost || 0);
+      h += `<line class="frame" x1="${X(0) - 34}" y1="${Y(0)}" x2="${X(lastMain) + 34}" y2="${Y(0)}"/><text class="sub" x="14" y="${Y(0) + 4}" style="font-weight:600">main</text>`;
+      if (feat) h += `<text class="sub" x="14" y="${Y(1) + 4}" style="font-weight:600">feature</text>`;
+      shown.forEach(c => c[4].forEach(p => { const P = C[p], x1 = X(c[1]), y1 = Y(c[0]), x2 = X(P[1]), y2 = Y(P[0]), d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d;
+        h += `<line class="edge" style="opacity:1" x1="${(x1 + ux * R).toFixed(1)}" y1="${(y1 + uy * R).toFixed(1)}" x2="${(x2 - ux * (R + 4)).toFixed(1)}" y2="${(y2 - uy * (R + 4)).toFixed(1)}" marker-end="url(#gta)"/>`; }));
+      if (s.ghost != null) { const x = X(s.ghost), y = Y(0); h += `<line class="edge" x1="${x - R}" y1="${y}" x2="${X(s.ghost - 1) + R + 4}" y2="${y}" stroke-dasharray="4 4"/><circle class="box auto" cx="${x}" cy="${y}" r="${R}"/><text class="sub" text-anchor="middle" x="${x}" y="${y - 22}">your edit</text><text class="sub" text-anchor="middle" x="${x}" y="${y + 28}">not committed</text>`; }
+      shown.forEach((c, k) => { const x = X(c[1]), y = Y(c[0]);
+        h += `<circle class="box${k === s.on ? ' on' : ''}" cx="${x}" cy="${y}" r="${R}"/>${k === s.rv ? `<text text-anchor="middle" x="${x}" y="${y + 4}">↺</text>` : c[4].length > 1 ? `<circle cx="${x}" cy="${y}" r="4" style="fill:currentColor"/>` : ''}
+          <text text-anchor="middle" x="${x}" y="${c[0] ? y + 29 : y - 22}" style="font-size:11px${k === s.on ? ';font-weight:700' : ''}">${esc(c[3])}</text><text class="sub" text-anchor="middle" x="${x}" y="${c[0] ? y + 43 : y + 28}" style="font-family:var(--code)">${c[2]}</text>`; });
       const at = {}; Object.entries(s.l).forEach(([name, k]) => { (at[k] = at[k] || []).push(name); });
-      Object.entries(at).forEach(([k, names]) => names.forEach((name, j) => { const c = s.c[k]; const y = c[1] === 0 ? Y(0) - 24 - j * 16 : Y(1) + 34; h += `<text x="${X(c[0])}" y="${y}" text-anchor="middle" style="font-weight:600;fill:${name === 'main' ? 'var(--line)' : 'var(--signal)'}">${name}</text>`; }));
-      el.innerHTML = `<div class="hd">How Git thinks, in six steps</div><div class="scroll"><svg class="dg" viewBox="0 0 760 170" role="img" aria-label="Commit graph: ${esc(s.t)}">${h}</svg></div>
-        <div class="cap" aria-live="polite"><b>${s.t}</b>${s.x}</div>
-        <div class="ctl"><button class="btn" data-a="p" ${i === 0 ? 'disabled' : ''}>Back</button><button class="btn primary" data-a="n" ${i === steps.length - 1 ? 'disabled' : ''}>Next step</button><output>${i + 1} / ${steps.length}</output></div>`;
+      Object.entries(at).forEach(([k, names]) => names.forEach((name, j) => { const c = C[k], head = name === s.h, txt = (head ? 'HEAD → ' : '') + name, w = txt.length * 6.3 + 16, x = Math.min(Math.max(X(c[1]), w / 2 + 4), 800 - w / 2 - 4), y = Y(c[0]) + (c[0] ? 52 : 40) + j * 24;
+        h += `<rect x="${(x - w / 2).toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="19" rx="9.5" style="fill:${name === 'main' ? 'var(--line)' : 'var(--signal)'};stroke:none"/><text text-anchor="middle" x="${x.toFixed(1)}" y="${y + 13.5}" style="fill:#fff;font-size:11px;font-weight:600">${esc(txt)}</text>`; }));
+      const cls = t => t[0] === '+' ? 'a' : t[0] === '-' ? 'd' : t[0] === '@' ? 'h' : /^[<=>]{7}/.test(t) ? 'm' : '';
+      el.innerHTML = `<div class="hd">How Git thinks, in nine steps</div>
+        <p class="goal">One feature of the neobank, payment links, from a first edit to a merge and an undo. At each step: the picture Git keeps, the command you type, and the diff you would read.</p>
+        <ol class="jtrack gsteps">${S.map((x, k) => `<li class="${k === i ? 'on' : k < i ? 'done' : ''}"><button data-k="${k}" aria-label="Step ${k + 1}: ${esc(x.t)}"${k === i ? ' aria-current="step"' : ''}><i>${k + 1}</i></button></li>`).join('')}</ol>
+        <div class="scroll"><svg class="dg" viewBox="0 0 800 ${feat ? 262 : 176}" role="img" aria-label="Commit graph: ${esc(s.t)}">${h}</svg></div>
+        <ol class="garea" aria-label="Where the change is now">${AREAS.map((a, k) => `<li class="${k === s.a ? 'on' : ''}"><b>${a[0]}</b><span>${a[1]}</span></li>`).join('')}</ol>
+        <div class="cap" aria-live="polite"><b>${i + 1}. ${s.t}</b>${s.x}</div>
+        <div class="gitio"><div><h5>You type</h5><pre>${s.cmd.map(t => t[0] === '$' ? `<b>${esc(t)}</b>` : esc(t)).join('\n')}</pre></div>
+          <div><h5>${esc(s.dt)}</h5><pre class="gdiff">${s.d.map(t => `<span class="${cls(t)}">${esc(t[0] === '@' ? t.slice(2) : t)}</span>`).join('')}</pre></div></div>
+        <div class="ctl"><button class="btn" data-a="p" ${i === 0 ? 'disabled' : ''}>Back</button><button class="btn primary" data-a="n" ${i === S.length - 1 ? 'disabled' : ''}>Next step</button><output>${i + 1} / ${S.length}</output></div>`;
+      const sc = el.querySelector('.scroll'), fc = C[s.on != null ? s.on : s.l[s.h]]; if (sc && sc.scrollWidth > sc.clientWidth + 4) sc.scrollLeft = X(fc[1]) / 800 * sc.scrollWidth - sc.clientWidth / 2;
     }
-    el.addEventListener('click', e => { const a = e.target.dataset.a; if (a === 'p') i--; if (a === 'n') i++; if (a) draw(); });
+    el.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { i = +b.dataset.k; draw(); return; } const a = e.target.dataset.a; if (a === 'p') i--; if (a === 'n') i++; if (a) draw(); });
     draw();
   };
 
