@@ -20,5 +20,5 @@ export async function renderPage(locale: Locale, id: string, lesson?: string) {
 }
 export async function site(locale: Locale) {
   const { app, w } = await runtime(locale);
-  return { version: w.TANDEM.version as string, chapters: app.stages.map((s, n) => ({ id: s.id, n, title: s.title, short: s.short, line: s.line, lessons: s.lessons.map(l => ({ id: l.id, title: l.title })) })) };
+  return { aliases: w.PATH_THREAD.ALIAS as Record<string, string>, version: w.TANDEM.version as string, chapters: app.stages.map((s, n) => ({ id: s.id, n, title: s.title, short: s.short, line: s.line, lessons: s.lessons.map(l => ({ id: l.id, title: l.title })) })) };
 }

@@ -6,7 +6,7 @@ A standard for building software with AI agents, by Santiago Pereira.
 
 The site is built with Next.js and next-intl and published at https://santiagoapp.github.io/tandem/ in [English](https://santiagoapp.github.io/tandem/en/), [Español](https://santiagoapp.github.io/tandem/es/) and [中文](https://santiagoapp.github.io/tandem/zh/).
 
-It has four parts: the cycle (DevSecOps with AI in it), the method (how people, teams and agents work together), a reference product (a small neobank run with agents), and a curriculum of ten chapters and eighty lessons. Version 2.2. No version has been used by a real team yet; the site lists its known weak points.
+It has four parts: the cycle (DevSecOps with AI in it), the method (how people, teams and agents work together), a reference product (a small neobank run with agents), and a curriculum of ten chapters and sixty-six lessons. Version 2.2. No version has been used by a real team yet; the site lists its known weak points.
 
 ## How it is organised
 

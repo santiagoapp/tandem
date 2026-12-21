@@ -733,3 +733,8 @@ main { padding-top: 0; }
 .site-foot .ded { flex: 1 1 100%; font-style: italic; }
 .rail-note { margin: auto 2px 0; padding: 12px 14px; background: var(--sunk); border-radius: 12px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 .sub.toc a { grid-template-columns: minmax(0, 1fr); }
+
+/* a lesson that absorbed others shows each as a section */
+section.absorbed { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 70px; }
+section.absorbed + section.absorbed { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--rule); }
+section.absorbed > h2 { font-size: 26px; }

@@ -211,11 +211,34 @@ export default function install(window, __) {
       <nav class="pager">${prev ? `<a href="#${prev.id}">← ${i - 1} · ${esc(prev.title)}</a>` : __(171)}${next ? `<a href="#${next.id}">${i + 1} · ${esc(next.title)} →</a>` : __(172)}</nav>
     </div>`;
   }
+  // A lesson that absorbed others shows each as a section, in the order they used to be read.
+  function merged(st, l) {
+    const part = a => `<section class="absorbed" id="l-${a.id}"><h2>${esc(a.title)}</h2>${a.q ? `<p class="lede q">${esc(a.q)}</p>` : ''}${lessonBody(st, a)}</section>`;
+    if (!(l.before || l.after)) return lessonBody(st, l);
+    return (l.before || []).map(part).join('') + `<section class="absorbed"><h2>${esc(l.title)}</h2>${lessonBody(st, l)}</section>` + (l.after || []).map(part).join('');
+  }
+  // Removes every <tag> element whose content passes the test. Used to apply the copy review to pages whose markup lives in the text catalogues.
+  function cutEl(html, tag, test) { const open = '<' + tag, close = '</' + tag + '>'; let i = 0;
+    for (;;) { const s = html.indexOf(open, i); if (s < 0) return html; let d = 1, j = s + open.length;
+      while (d && j < html.length) { const o = html.indexOf(open, j), c = html.indexOf(close, j); if (c < 0) return html; if (o >= 0 && o < c) { d++; j = o + open.length; } else { d--; j = c + close.length; } }
+      const el = html.slice(s, j); if (test(el)) html = html.slice(0, s) + html.slice(j); else i = s + open.length; } }
+  const has = (...marks) => el => marks.some(m => el.includes(m));
+  // The overview keeps the cycle, the method, the product and the curriculum. Cut: the job-market case, the study planner, and the blocks that repeated the core path page, the lesson page, the sidebar search and Chapter 0.
+  const trimOverview = html => cutEl(cutEl(html, 'details', has('data-demo="planner"', 'class="fact"')), 'section', el => !/^<section[^>]*id="s-/.test(el) && has('class="moves"', 'data-demo="radar"', 'id="find-q"', 'class="rules"', 'class="steps"')(el)).replace('<figure class="demo" data-demo="threeLoops"></figure>', '');
+  // The method page loses its list of principles (each restated a rule on the same page), and the version history moves to the field tests page.
+  let historyHtml = '';
+  function trimPage(id, html) {
+    if (!id || id === 'map') return cutEl(trimOverview(html), 'ol', has('class="passes"'));
+    if (id === 'method' || id === 'tests') { const m = window.PATH_METHOD.html(state, stages), a = m.indexOf('<section class="block" id="version-history">'); historyHtml = a < 0 ? '' : m.slice(a, m.indexOf('</section>', a) + 10); }
+    if (id === 'method') return cutEl(cutEl(html, 'section', has('id="version-history"')), 'section', has('class="moves seven"')).split('href="#method/version-history"').join('href="#tests/version-history"');
+    if (id === 'tests') { const k = html.lastIndexOf('<nav class="pager">'); return k < 0 ? html + historyHtml : html.slice(0, k) + historyHtml + html.slice(k); }
+    return html;
+  }
   function renderLesson(st, l) {
     const i = stages.indexOf(st), k = st.lessons.indexOf(l), prev = st.lessons[k - 1], next = st.lessons[k + 1], nextSt = stages[i + 1];
     const parts = partsOf(st), pk = parts.findIndex(p => p[2].includes(l.id)), part = parts[pk];
     return `<div class="col" style="--line:var(--l-${st.line}${__(199)}${i}.${k + 1}${__(200)}${part ? `${__(192)}${pk + 1}${__(193)}${esc(part[0])}</span>` : ''}${tag(l)}${l.rank === 'core' ? `${__(194)}${l.coreAt + 1}${__(195)}${coreKeys().length}${__(196)}${esc(l.serves)}</a>` : ''}</div>
-        <h1>${esc(l.title)}</h1>${l.q ? `<p class="lede q">${esc(l.q)}</p>` : ''}${__(201)}${l.id}">${lessonBody(st, l)}
+        <h1>${esc(l.title)}</h1>${l.q ? `<p class="lede q">${esc(l.q)}</p>` : ''}${__(201)}${l.id}">${merged(st, l)}
         ${l.app ? `${__(197)}${esc(l.app)}${__(198)}` : ''}
         ${renderLab(st, l)}</article>
       ${tutorHtml()}
@@ -443,7 +466,7 @@ export default function install(window, __) {
     render(id, lesson) { const st = stages.find(s => s.id === id), les = st && lesson ? st.lessons.find(l => l.id === lesson) : null;
       current = st ? st.id : (id || 'map'); curLesson = les ? les.id : null;
       const body = les ? renderLesson(st, les) : st ? renderStage(st) : id === 'glossary' ? renderGlossary() : id === 'method' ? window.PATH_METHOD.html(state, stages) : id === 'path' ? renderPath() : id === 'tests' ? window.PATH_FIELD.html() : id === 'agents' ? window.PATH_AGENTS.html() : id === 'estimate' ? window.PATH_EST.html() : renderOverview();
-      const q = seqInfo(st, les); return locBar(q) + (les ? body : body.replace(/<nav class="pager">[\s\S]*?<\/nav>/, () => seqPager(q))); },
+      const q = seqInfo(st, les); return locBar(q) + (les ? body : trimPage(id, body).replace(/<nav class="pager">[\s\S]*?<\/nav>/, () => seqPager(q))); },
     mount(main) { cleanups.forEach(f => { try { f(); } catch (e) { /* ignore */ } }); cleanups = [];
       main.querySelectorAll('[data-demo]').forEach(el => { const fn = DEMOS[el.dataset.demo]; if (!fn) { el.remove(); return; }
         try { const c = fn(el, { state, save, stages, progress: stageProgress, axes: stages.slice(1, -1).map(s => ({ id: s.id, label: s.title, short: s.short })) }); if (typeof c === 'function') cleanups.push(c); } catch (e) { el.remove(); } });

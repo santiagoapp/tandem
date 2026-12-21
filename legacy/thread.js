@@ -308,12 +308,42 @@ export default function install(window, __) {
     draw();
   };
 
+  // ---- the copy review of December 2026: what was cut or merged. Text that only repeated another lesson,
+  // career advice, and drills that assume the reader types the code by hand.
+  const CUTS = {
+    remove: ['algorithms/patterns', 'quality/security', 'product/communicate', 'capstone/stem', 'capstone/portfolio', 'capstone/interviews', 'capstone/cadence'],
+    // a merged lesson keeps its text and diagrams and becomes a section of the lesson named here
+    merge: { 'algorithms/hash': 'algorithms/structures', 'algorithms/search': 'algorithms/sorting', 'algorithms/graphs': 'algorithms/paths', 'quality/agentsci': 'quality/review', 'product/loop': 'product/define', 'orientation/illusion': 'orientation/protocol', 'orientation/ai-learning': 'orientation/protocol' },
+    labs: ['foundations/language', 'foundations/memory', 'building/ship'],
+    quiz: { orientation: ['q1', 'q3'], foundations: ['q1', 'q2'], algorithms: ['q1', 'q3'], building: ['q4', 'q5', 'q6'], architecture: ['q1'], quality: ['q2', 'q3', 'q6'], security: ['q2', 'q3'], ai: ['q5', 'q6'], product: ['q2'], capstone: ['q1', 'q2', 'q3'] },
+    checklist: { orientation: ['schedule', 'deck'], foundations: ['debugger'], algorithms: ['hundred', 'lib', 'choose', 'ds-pick'], architecture: ['paper'], quality: ['dep', 'owasp', 'branchpr'], security: ['labs', 'ssrf', 'deps'], ai: ['agentsmd', 'plan'], product: ['why', 'doc'], capstone: ['stem', 'depth', 'oss', 'writing', 'weekly', 'live'] },
+    // matched against the start of a resource's title
+    resources: { orientation: ['Which study strategies', 'Earning judgment'], foundations: ['CS50x', 'Teach Yourself Computer Science', 'Open Source Society University', 'Computer Systems: A Programmer'], algorithms: ['The Algorithm Design Manual', 'Data structure visualizations', 'NeetCode'],
+      architecture: ['The System Design Primer'], quality: ['OWASP Top 10:2025'], security: ['Application Security Verification', 'Secure by Design', 'Threat Modeling Manifesto', 'SLSA'], ai: ['Neural networks', 'AI Engineering', 'AGENTS.md'], capstone: ['Learn in public', 'State of talent report', 'Canaries in the coal mine'] }
+  };
+  const ALIAS = {}, RANKS = ['core', 'depth', 'ref'], LABS0 = window.PATH_LABS || {};
+  const lessonAt = k => { const [sid, lid] = k.split('/'), st = byId[sid]; return st ? { st, l: st.lessons.find(x => x.id === lid) } : {}; };
+  Object.entries(CUTS.merge).forEach(([from, to]) => { const a = lessonAt(from), b = lessonAt(to); if (!a.l || !b.l) return;
+    const before = a.st.lessons.indexOf(a.l) < a.st.lessons.indexOf(b.l); (before ? (b.l.before = b.l.before || []) : (b.l.after = b.l.after || [])).push(a.l);
+    if (RANKS.indexOf(a.l.rank) < RANKS.indexOf(b.l.rank)) { b.l.rank = a.l.rank; if (b.l.serves == null) b.l.serves = a.l.serves; }
+    a.st.lessons = a.st.lessons.filter(x => x !== a.l); ALIAS[from] = to + '/l-' + a.l.id; delete LABS0[from]; });
+  CUTS.remove.forEach(k => { const a = lessonAt(k); if (!a.l) return; a.st.lessons = a.st.lessons.filter(x => x !== a.l); ALIAS[k] = a.st.id; delete LABS0[k]; });
+  CUTS.labs.forEach(k => { delete LABS0[k]; });
+  P.stages.forEach(st => { const q = CUTS.quiz[st.id] || [], c = CUTS.checklist[st.id] || [], r = CUTS.resources[st.id] || [];
+    st.quiz = st.quiz.filter(x => !q.includes(x.id)); st.checklist = st.checklist.filter(x => !c.includes(x[0])); st.resources = st.resources.filter(x => !r.some(t => x[0].startsWith(t))); });
+  // every list of lesson keys now points at lessons that exist
+  const live = k => { const t = ALIAS[k]; if (t == null) return lessonAt(k).l ? k : null; const p = t.split('/'); return p.length > 1 ? p[0] + '/' + p[1] : null; };
+  const fix = list => [...new Set(list.map(live).filter(Boolean))];
+  CORE.forEach(g => { g[3] = fix(g[3]); }); { const ck = fix(coreKeys); coreKeys.length = 0; ck.forEach(k => coreKeys.push(k)); }
+  PARTS.forEach(p => { p[7] = fix(p[7]); });
+  Object.values(STOPS).forEach(t => { t.parts = t.parts.map(p => [p[0], p[1], p[2].filter(lid => P.stages.some(st => STOPS[st.id] === t && st.lessons.some(l => l.id === lid)))]).filter(p => p[2].length); });
+
   // ---- time: hours of a person's attention, not weeks. An agent builds in minutes; what takes time is understanding.
   // Estimates: a core lesson with its lab and check about 2 hours, a depth lesson 1.5, a reference lesson half an hour, a chapter project about 6.
   const HRS = { core: 2, depth: 1.5, ref: 0.5, project: 6 };
   P.stages.forEach(st => { const n = k => st.lessons.filter(l => l.rank === k).length, core = n('core') * HRS.core, all = core + n('depth') * HRS.depth + n('ref') * HRS.ref + HRS.project;
     st.hours = { core, all: Math.round(all) }; st.time = core ? __(438) + core + __(439) + Math.round(all) + __(440) : __(441) + Math.round(all) + __(442); });
-  window.PATH_THREAD = { HRS, LOOP, STOPS, PARTS, LINKS, CORE, coreKeys, name: __(443) };
+  window.PATH_THREAD = { ALIAS, HRS, LOOP, STOPS, PARTS, LINKS, CORE, coreKeys, name: __(443) };
 })();
 
 }
