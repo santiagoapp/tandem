@@ -8,15 +8,15 @@
   "onThisPage": "本页内容",
   "groups": {
     "standard": "本标准",
-    "learn": "学习",
-    "curriculum": "课程"
+    "learn": "学习"
   },
   "nav": {
+    "home": "概览",
     "method": "方法",
     "agents": "工作中的代理",
     "estimate": "估算项目",
     "tests": "实地检验",
-    "map": "概览",
+    "route": "工程师之路",
     "path": "核心路径",
     "glossary": "术语表"
   },
@@ -26,7 +26,17 @@
   "code": "代码",
   "contribute": "参与贡献",
   "source": "GitHub 源码",
-  "search": "搜索课程",
-  "progress": "你的进度",
-  "saved": "保存在此浏览器中"
+  "whereYouAre": "当前位置",
+  "previous": "上一页",
+  "next": "下一页",
+  "part": "第 {n} / {m} 部分",
+  "rulesKept": "已做到 {n} / {m} 条规则",
+  "learn": {
+    "small": "学习",
+    "title": "课程有自己的站点",
+    "text": "本标准说明团队必须做什么。《工程师之路》教授其背后的技能：{chapters} 章、{lessons} 课，每一课都有可操作的图示、一个 AI 实验和一项检验。",
+    "cardSmall": "课程",
+    "cardTitle": "工程师之路",
+    "cardText": "从核心路径开始：本标准不可或缺的那些课。"
+  }
 }

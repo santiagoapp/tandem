@@ -1,25 +1,27 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { type Locale } from '@/i18n/routing';
-import { STD } from '@/lib/runtime';
+import { ROUTE, type Locale } from '@/i18n/routing';
+import { PAGES, type Page } from '@/lib/runtime';
 import { renderPage, site } from '@/lib/legacy';
 import LegacyView from '@/components/LegacyView';
+import LocBar from '@/components/LocBar';
 
-// The standard's pages and the ten chapters share this address level: /en/method/, /en/algorithms/
-export async function generateStaticParams() { const s = await site('en'); return [...STD, ...s.chapters.map(c => c.id)].map(page => ({ page })); }
+// The standard's pages. The curriculum's old addresses (chapters, the core path, the glossary) are kept and forward to its own site.
+export async function generateStaticParams() { const s = await site('en'); return [...PAGES, 'path', 'glossary', ...s.idx.chapters.map(c => c.id)].map(page => ({ page })); }
 export const dynamicParams = false;
 
 type Props = { params: Promise<{ locale: string; page: string }> };
+const isPage = (p: string): p is Page => (PAGES as readonly string[]).includes(p);
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, page } = await params; const s = await site(locale as Locale), ch = s.chapters.find(c => c.id === page);
-  if (ch) return { title: ch.title };
-  const t = await getTranslations({ locale, namespace: 'common' });
-  return { title: STD.includes(page) ? t(`nav.${page}`) : undefined };
+  const { locale, page } = await params; const t = await getTranslations({ locale, namespace: 'common' });
+  return { title: isPage(page) ? t(`nav.${page}`) : undefined };
 }
 
 export default async function Page({ params }: Props) {
   const { locale, page } = await params; setRequestLocale(locale);
-  const s = await site(locale as Locale); if (!STD.includes(page) && !s.chapters.some(c => c.id === page)) notFound();
-  return <LegacyView key={page} html={await renderPage(locale as Locale, page)} locale={locale} id={page} />;
+  if (!isPage(page)) { const s = await site(locale as Locale); if (page !== 'path' && page !== 'glossary' && !s.idx.chapters.some(c => c.id === page)) notFound();
+    const to = `${ROUTE}/${locale}/${page}/`; return <><script dangerouslySetInnerHTML={{ __html: `location.replace(${JSON.stringify(to)} + location.hash)` }} /><p><a href={to}>{to}</a></p></>; }
+  const t = await getTranslations('common');
+  return <><LocBar page={page} /><LegacyView key={page} html={await renderPage(locale as Locale, page)} locale={locale} rulesKept={t.raw('rulesKept')} /></>;
 }

@@ -21,7 +21,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return <html lang={locale === 'zh' ? 'zh-CN' : locale}>
     <head><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></head>
     <body><NextIntlClientProvider>
-      <div className="shell"><Sidebar chapters={v.chapters} />
+      <div className="shell"><Sidebar />
         <main id="view">{children}</main>
         <footer className="site-foot"><span className="ded">{t('dedication')}</span><span>© 2026 Santiago Pereira · {t('versionLine', { version: v.version })}</span>
           <span>{t('content')} <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · {t('code')} <a href="https://github.com/santiagoapp/tandem/blob/main/LICENSE">MIT</a> · <a href="https://github.com/santiagoapp/tandem/blob/main/CONTRIBUTING.md">{t('contribute')}</a> · <a href="https://github.com/santiagoapp/tandem">{t('source')}</a></span></footer>

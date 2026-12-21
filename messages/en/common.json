@@ -8,15 +8,15 @@
   "onThisPage": "On this page",
   "groups": {
     "standard": "The standard",
-    "learn": "Learn it",
-    "curriculum": "Curriculum"
+    "learn": "Learn it"
   },
   "nav": {
+    "home": "Overview",
     "method": "The method",
     "agents": "Agents at work",
     "estimate": "Estimate a project",
     "tests": "Field tests",
-    "map": "Overview",
+    "route": "The engineer's route",
     "path": "The core path",
     "glossary": "Glossary"
   },
@@ -26,7 +26,17 @@
   "code": "Code",
   "contribute": "Contribute",
   "source": "Source on GitHub",
-  "search": "Search lessons",
-  "progress": "Your progress",
-  "saved": "Saved in this browser"
+  "whereYouAre": "Where you are",
+  "previous": "Previous",
+  "next": "Next",
+  "part": "Part {n} of {m}",
+  "rulesKept": "{n} of {m} rules kept",
+  "learn": {
+    "small": "Learn it",
+    "title": "The curriculum has its own site",
+    "text": "The standard says what a team must do. The engineer's route teaches the skills behind it: {chapters} chapters and {lessons} lessons, each with a diagram to operate, an AI lab and a check.",
+    "cardSmall": "The curriculum",
+    "cardTitle": "The engineer's route",
+    "cardText": "Start with the core path: the lessons the standard cannot do without."
+  }
 }

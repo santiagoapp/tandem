@@ -1,0 +1,374 @@
+{
+ "chapters": [
+  {
+   "id": "orientation",
+   "n": 0,
+   "title": "Learn how to learn",
+   "short": "Learning",
+   "line": "start",
+   "lessons": [
+    {
+     "id": "protocol",
+     "title": "The attempt-first protocol"
+    },
+    {
+     "id": "tools",
+     "title": "Your AI-native workbench"
+    },
+    {
+     "id": "cycle",
+     "title": "The development cycle you are training for"
+    }
+   ]
+  },
+  {
+   "id": "foundations",
+   "n": 1,
+   "title": "Programs and machines",
+   "short": "Foundations",
+   "line": "core",
+   "lessons": [
+    {
+     "id": "language",
+     "title": "One language, properly"
+    },
+    {
+     "id": "reading",
+     "title": "Reading code you did not write"
+    },
+    {
+     "id": "memory",
+     "title": "The call stack and memory"
+    },
+    {
+     "id": "debugging",
+     "title": "Debugging is a method, not a talent"
+    },
+    {
+     "id": "tests1",
+     "title": "A test is a claim you can run"
+    },
+    {
+     "id": "git",
+     "title": "Git and reading diffs"
+    }
+   ]
+  },
+  {
+   "id": "algorithms",
+   "n": 2,
+   "title": "Algorithms and data structures",
+   "short": "Algorithms",
+   "line": "core",
+   "lessons": [
+    {
+     "id": "bigo",
+     "title": "Complexity: how cost grows"
+    },
+    {
+     "id": "choose",
+     "title": "Your real job: choosing, not typing"
+    },
+    {
+     "id": "structures",
+     "title": "Data structures you can touch"
+    },
+    {
+     "id": "sorting",
+     "title": "Sorting, bar by bar"
+    },
+    {
+     "id": "window",
+     "title": "Two pointers and sliding windows"
+    },
+    {
+     "id": "paths",
+     "title": "Finding routes: breadth-first search and Dijkstra"
+    },
+    {
+     "id": "sets",
+     "title": "Groups and networks: union-find and spanning trees"
+    },
+    {
+     "id": "order",
+     "title": "Order and constraints: topological sort, greedy, backtracking"
+    },
+    {
+     "id": "strings",
+     "title": "Words and text: tries and edit distance"
+    },
+    {
+     "id": "scale",
+     "title": "Algorithms inside large systems and AI products"
+    },
+    {
+     "id": "aitdd",
+     "title": "Make the model prove it: algorithms test-first"
+    }
+   ]
+  },
+  {
+   "id": "building",
+   "n": 3,
+   "title": "Build and ship",
+   "short": "Building",
+   "line": "build",
+   "lessons": [
+    {
+     "id": "web",
+     "title": "What happens when you load a page"
+    },
+    {
+     "id": "api",
+     "title": "HTTP and API design"
+    },
+    {
+     "id": "data",
+     "title": "Data modelling and SQL"
+    },
+    {
+     "id": "concurrency",
+     "title": "When two things happen at once"
+    },
+    {
+     "id": "frontend",
+     "title": "The interface: what users actually touch"
+    },
+    {
+     "id": "ship",
+     "title": "Tests, CI and deployment from the first week"
+    },
+    {
+     "id": "slices",
+     "title": "Build in vertical slices with an agent"
+    },
+    {
+     "id": "user1",
+     "title": "First contact with a user"
+    }
+   ]
+  },
+  {
+   "id": "architecture",
+   "n": 4,
+   "title": "Architecture and system design",
+   "short": "Architecture",
+   "line": "build",
+   "lessons": [
+    {
+     "id": "modules",
+     "title": "Complexity is the enemy"
+    },
+    {
+     "id": "styles",
+     "title": "Monolith, modular monolith, microservices"
+    },
+    {
+     "id": "scale",
+     "title": "Scaling, one bottleneck at a time"
+    },
+    {
+     "id": "failure",
+     "title": "Consistency and failure"
+    },
+    {
+     "id": "agentready",
+     "title": "A codebase that agents can work in"
+    },
+    {
+     "id": "adr",
+     "title": "Write decisions down"
+    }
+   ]
+  },
+  {
+   "id": "quality",
+   "n": 5,
+   "title": "Quality and delivery",
+   "short": "Quality",
+   "line": "build",
+   "lessons": [
+    {
+     "id": "testing",
+     "title": "A testing strategy"
+    },
+    {
+     "id": "review",
+     "title": "Code review when most code is generated"
+    },
+    {
+     "id": "gaming",
+     "title": "How agents game a check, and how to catch it"
+    },
+    {
+     "id": "branches",
+     "title": "Feature branches and pull requests"
+    },
+    {
+     "id": "delivery",
+     "title": "Continuous delivery and the DORA metrics"
+    },
+    {
+     "id": "envs",
+     "title": "Environments: local, preview, staging, production"
+    },
+    {
+     "id": "deploys",
+     "title": "Releasing without fear: rolling, blue-green, canary, flags"
+    },
+    {
+     "id": "platform",
+     "title": "Your ecosystem as code"
+    },
+    {
+     "id": "observe",
+     "title": "Observability and reliability"
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "n": 6,
+   "title": "Security",
+   "short": "Security",
+   "line": "sec",
+   "lessons": [
+    {
+     "id": "breach",
+     "title": "How applications actually get breached"
+    },
+    {
+     "id": "threat",
+     "title": "Threat modelling in four questions"
+    },
+    {
+     "id": "identity",
+     "title": "Who are you, and what may you do"
+    },
+    {
+     "id": "input",
+     "title": "Never let data become code"
+    },
+    {
+     "id": "supply",
+     "title": "Your dependencies, pipeline and secrets"
+    },
+    {
+     "id": "aicode",
+     "title": "Securing code and features that AI produces"
+    },
+    {
+     "id": "agentsec",
+     "title": "Securing your own coding agent"
+    },
+    {
+     "id": "ahead",
+     "title": "Staying ahead of attacks you have not heard of yet"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "n": 7,
+   "title": "AI engineering",
+   "short": "AI",
+   "line": "ai",
+   "lessons": [
+    {
+     "id": "llm",
+     "title": "A working model of a language model"
+    },
+    {
+     "id": "context",
+     "title": "Context engineering"
+    },
+    {
+     "id": "agentic",
+     "title": "Agentic engineering"
+    },
+    {
+     "id": "patterns",
+     "title": "Building with models: start with the simplest thing"
+    },
+    {
+     "id": "rag",
+     "title": "Retrieval: giving a model your data"
+    },
+    {
+     "id": "cost",
+     "title": "Cost, latency and model routing"
+    },
+    {
+     "id": "evals",
+     "title": "Evals: how you know it works"
+    },
+    {
+     "id": "aisec",
+     "title": "Security for systems that read instructions"
+    },
+    {
+     "id": "judgment",
+     "title": "Judgment: when not to use AI"
+    }
+   ]
+  },
+  {
+   "id": "product",
+   "n": 8,
+   "title": "Product and business",
+   "short": "Product",
+   "line": "product",
+   "lessons": [
+    {
+     "id": "discovery",
+     "title": "Discovery: should this exist?"
+    },
+    {
+     "id": "define",
+     "title": "Define and prioritise"
+    },
+    {
+     "id": "aiux",
+     "title": "Designing AI features people can trust"
+    },
+    {
+     "id": "measure",
+     "title": "Measure what happened"
+    },
+    {
+     "id": "business",
+     "title": "Unit economics, including the cost of AI"
+    }
+   ]
+  },
+  {
+   "id": "capstone",
+   "n": 9,
+   "title": "Specialise and prove it",
+   "short": "Capstone",
+   "line": "cap",
+   "lessons": [
+    {
+     "id": "onboard",
+     "title": "Your first weeks in a real codebase"
+    }
+   ]
+  }
+ ],
+ "aliases": {
+  "algorithms/hash": "algorithms/structures/l-hash",
+  "algorithms/search": "algorithms/sorting/l-search",
+  "algorithms/graphs": "algorithms/paths/l-graphs",
+  "quality/agentsci": "quality/review/l-agentsci",
+  "product/loop": "product/define/l-loop",
+  "orientation/illusion": "orientation/protocol/l-illusion",
+  "orientation/ai-learning": "orientation/protocol/l-ai-learning",
+  "algorithms/patterns": "algorithms",
+  "quality/security": "quality",
+  "product/communicate": "product",
+  "capstone/stem": "capstone",
+  "capstone/portfolio": "capstone",
+  "capstone/interviews": "capstone",
+  "capstone/cadence": "capstone"
+ }
+}

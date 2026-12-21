@@ -1,0 +1,374 @@
+{
+ "chapters": [
+  {
+   "id": "orientation",
+   "n": 0,
+   "title": "Aprende a aprender",
+   "short": "Aprendizaje",
+   "line": "start",
+   "lessons": [
+    {
+     "id": "protocol",
+     "title": "El protocolo de intentar primero"
+    },
+    {
+     "id": "tools",
+     "title": "Tu mesa de trabajo nativa de IA"
+    },
+    {
+     "id": "cycle",
+     "title": "El ciclo de desarrollo para el que te estás entrenando"
+    }
+   ]
+  },
+  {
+   "id": "foundations",
+   "n": 1,
+   "title": "Programas y máquinas",
+   "short": "Fundamentos",
+   "line": "core",
+   "lessons": [
+    {
+     "id": "language",
+     "title": "Un lenguaje, como se debe"
+    },
+    {
+     "id": "reading",
+     "title": "Leer código que no escribiste"
+    },
+    {
+     "id": "memory",
+     "title": "La pila de llamadas y la memoria"
+    },
+    {
+     "id": "debugging",
+     "title": "Depurar es un método, no un talento"
+    },
+    {
+     "id": "tests1",
+     "title": "Una prueba es una afirmación que puedes ejecutar"
+    },
+    {
+     "id": "git",
+     "title": "Git y la lectura de diffs"
+    }
+   ]
+  },
+  {
+   "id": "algorithms",
+   "n": 2,
+   "title": "Algoritmos y estructuras de datos",
+   "short": "Algoritmos",
+   "line": "core",
+   "lessons": [
+    {
+     "id": "bigo",
+     "title": "Complejidad: cómo crece el costo"
+    },
+    {
+     "id": "choose",
+     "title": "Tu verdadero trabajo: elegir, no teclear"
+    },
+    {
+     "id": "structures",
+     "title": "Estructuras de datos que puedes tocar"
+    },
+    {
+     "id": "sorting",
+     "title": "Ordenamiento, barra por barra"
+    },
+    {
+     "id": "window",
+     "title": "Dos punteros y ventanas deslizantes"
+    },
+    {
+     "id": "paths",
+     "title": "Encontrar rutas: búsqueda en anchura y Dijkstra"
+    },
+    {
+     "id": "sets",
+     "title": "Groups and networks: union-find and spanning trees"
+    },
+    {
+     "id": "order",
+     "title": "Orden y restricciones: ordenamiento topológico, greedy, backtracking"
+    },
+    {
+     "id": "strings",
+     "title": "Palabras y texto: tries y distancia de edición"
+    },
+    {
+     "id": "scale",
+     "title": "Algoritmos dentro de sistemas grandes y productos con IA"
+    },
+    {
+     "id": "aitdd",
+     "title": "Haz que el modelo lo demuestre: algoritmos con las pruebas primero"
+    }
+   ]
+  },
+  {
+   "id": "building",
+   "n": 3,
+   "title": "Construir y lanzar",
+   "short": "Construcción",
+   "line": "build",
+   "lessons": [
+    {
+     "id": "web",
+     "title": "Qué pasa cuando cargas una página"
+    },
+    {
+     "id": "api",
+     "title": "HTTP y diseño de APIs"
+    },
+    {
+     "id": "data",
+     "title": "Modelado de datos y SQL"
+    },
+    {
+     "id": "concurrency",
+     "title": "Cuando dos cosas pasan a la vez"
+    },
+    {
+     "id": "frontend",
+     "title": "La interfaz: lo que los usuarios tocan de verdad"
+    },
+    {
+     "id": "ship",
+     "title": "Pruebas, CI y despliegue desde la primera semana"
+    },
+    {
+     "id": "slices",
+     "title": "Construye en entregas verticales con un agente"
+    },
+    {
+     "id": "user1",
+     "title": "Primer contacto con un usuario"
+    }
+   ]
+  },
+  {
+   "id": "architecture",
+   "n": 4,
+   "title": "Arquitectura y diseño de sistemas",
+   "short": "Arquitectura",
+   "line": "build",
+   "lessons": [
+    {
+     "id": "modules",
+     "title": "La complejidad es el enemigo"
+    },
+    {
+     "id": "styles",
+     "title": "Monolito, monolito modular, microservicios"
+    },
+    {
+     "id": "scale",
+     "title": "Escalar, un cuello de botella a la vez"
+    },
+    {
+     "id": "failure",
+     "title": "Consistencia y fallas"
+    },
+    {
+     "id": "agentready",
+     "title": "Un código en el que los agentes puedan trabajar"
+    },
+    {
+     "id": "adr",
+     "title": "Deja las decisiones por escrito"
+    }
+   ]
+  },
+  {
+   "id": "quality",
+   "n": 5,
+   "title": "Calidad y entrega",
+   "short": "Calidad",
+   "line": "build",
+   "lessons": [
+    {
+     "id": "testing",
+     "title": "Una estrategia de pruebas"
+    },
+    {
+     "id": "review",
+     "title": "Revisión de código cuando la mayor parte del código es generado"
+    },
+    {
+     "id": "gaming",
+     "title": "Cómo los agentes le hacen trampa a una comprobación, y cómo detectarlo"
+    },
+    {
+     "id": "branches",
+     "title": "Feature branches y pull requests"
+    },
+    {
+     "id": "delivery",
+     "title": "Entrega continua y las métricas DORA"
+    },
+    {
+     "id": "envs",
+     "title": "Entornos: local, preview, staging, producción"
+    },
+    {
+     "id": "deploys",
+     "title": "Lanzar sin miedo: rolling, blue-green, canary, flags"
+    },
+    {
+     "id": "platform",
+     "title": "Tu ecosistema como código"
+    },
+    {
+     "id": "observe",
+     "title": "Observabilidad y confiabilidad"
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "n": 6,
+   "title": "Seguridad",
+   "short": "Seguridad",
+   "line": "sec",
+   "lessons": [
+    {
+     "id": "breach",
+     "title": "Cómo se vulneran de verdad las aplicaciones"
+    },
+    {
+     "id": "threat",
+     "title": "Modelado de amenazas en cuatro preguntas"
+    },
+    {
+     "id": "identity",
+     "title": "Quién eres y qué puedes hacer"
+    },
+    {
+     "id": "input",
+     "title": "Nunca dejes que los datos se vuelvan código"
+    },
+    {
+     "id": "supply",
+     "title": "Tus dependencias, tu pipeline y tus secretos"
+    },
+    {
+     "id": "aicode",
+     "title": "Asegurar el código y las funcionalidades que produce la IA"
+    },
+    {
+     "id": "agentsec",
+     "title": "Asegurar tu propio agente de código"
+    },
+    {
+     "id": "ahead",
+     "title": "Adelantarte a los ataques de los que aún no has oído"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "n": 7,
+   "title": "Ingeniería de IA",
+   "short": "IA",
+   "line": "ai",
+   "lessons": [
+    {
+     "id": "llm",
+     "title": "Un modelo de trabajo de un modelo de lenguaje"
+    },
+    {
+     "id": "context",
+     "title": "Ingeniería de contexto"
+    },
+    {
+     "id": "agentic",
+     "title": "Ingeniería con agentes"
+    },
+    {
+     "id": "patterns",
+     "title": "Construir con modelos: empieza por lo más simple"
+    },
+    {
+     "id": "rag",
+     "title": "Recuperación: darle tus datos a un modelo"
+    },
+    {
+     "id": "cost",
+     "title": "Costo, latencia y enrutamiento de modelos"
+    },
+    {
+     "id": "evals",
+     "title": "Evals: cómo sabes que funciona"
+    },
+    {
+     "id": "aisec",
+     "title": "Seguridad para sistemas que leen instrucciones"
+    },
+    {
+     "id": "judgment",
+     "title": "Criterio: cuándo no usar IA"
+    }
+   ]
+  },
+  {
+   "id": "product",
+   "n": 8,
+   "title": "Producto y negocio",
+   "short": "Producto",
+   "line": "product",
+   "lessons": [
+    {
+     "id": "discovery",
+     "title": "Descubrimiento: ¿esto debería existir?"
+    },
+    {
+     "id": "define",
+     "title": "Definir y priorizar"
+    },
+    {
+     "id": "aiux",
+     "title": "Diseñar funcionalidades de IA en las que la gente pueda confiar"
+    },
+    {
+     "id": "measure",
+     "title": "Mide lo que pasó"
+    },
+    {
+     "id": "business",
+     "title": "Economía unitaria, incluido el costo de la IA"
+    }
+   ]
+  },
+  {
+   "id": "capstone",
+   "n": 9,
+   "title": "Especialízate y demuéstralo",
+   "short": "Proyecto final",
+   "line": "cap",
+   "lessons": [
+    {
+     "id": "onboard",
+     "title": "Tus primeras semanas en un código real"
+    }
+   ]
+  }
+ ],
+ "aliases": {
+  "algorithms/hash": "algorithms/structures/l-hash",
+  "algorithms/search": "algorithms/sorting/l-search",
+  "algorithms/graphs": "algorithms/paths/l-graphs",
+  "quality/agentsci": "quality/review/l-agentsci",
+  "product/loop": "product/define/l-loop",
+  "orientation/illusion": "orientation/protocol/l-illusion",
+  "orientation/ai-learning": "orientation/protocol/l-ai-learning",
+  "algorithms/patterns": "algorithms",
+  "quality/security": "quality",
+  "product/communicate": "product",
+  "capstone/stem": "capstone",
+  "capstone/portfolio": "capstone",
+  "capstone/interviews": "capstone",
+  "capstone/cadence": "capstone"
+ }
+}

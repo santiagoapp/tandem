@@ -1,0 +1,374 @@
+{
+ "chapters": [
+  {
+   "id": "orientation",
+   "n": 0,
+   "title": "学会如何学习",
+   "short": "学习",
+   "line": "start",
+   "lessons": [
+    {
+     "id": "protocol",
+     "title": "先尝试的规程"
+    },
+    {
+     "id": "tools",
+     "title": "你的 AI 原生工作台"
+    },
+    {
+     "id": "cycle",
+     "title": "你要练的这套开发周期"
+    }
+   ]
+  },
+  {
+   "id": "foundations",
+   "n": 1,
+   "title": "程序与机器",
+   "short": "基础",
+   "line": "core",
+   "lessons": [
+    {
+     "id": "language",
+     "title": "一门语言，学扎实"
+    },
+    {
+     "id": "reading",
+     "title": "阅读不是你写的代码"
+    },
+    {
+     "id": "memory",
+     "title": "调用栈与内存"
+    },
+    {
+     "id": "debugging",
+     "title": "调试是一种方法，不是天赋"
+    },
+    {
+     "id": "tests1",
+     "title": "测试是一个可以运行的断言"
+    },
+    {
+     "id": "git",
+     "title": "Git 与读 diff"
+    }
+   ]
+  },
+  {
+   "id": "algorithms",
+   "n": 2,
+   "title": "算法与数据结构",
+   "short": "算法",
+   "line": "core",
+   "lessons": [
+    {
+     "id": "bigo",
+     "title": "复杂度：代价如何增长"
+    },
+    {
+     "id": "choose",
+     "title": "你真正的工作：选择，而不是敲代码"
+    },
+    {
+     "id": "structures",
+     "title": "可以上手摆弄的数据结构"
+    },
+    {
+     "id": "sorting",
+     "title": "排序，一根柱子一根柱子地看"
+    },
+    {
+     "id": "window",
+     "title": "双指针和滑动窗口"
+    },
+    {
+     "id": "paths",
+     "title": "寻找路线：广度优先搜索和 Dijkstra"
+    },
+    {
+     "id": "sets",
+     "title": "分组与网络：并查集和生成树"
+    },
+    {
+     "id": "order",
+     "title": "顺序与约束：拓扑排序、贪心、回溯"
+    },
+    {
+     "id": "strings",
+     "title": "词与文本：trie 和编辑距离"
+    },
+    {
+     "id": "scale",
+     "title": "大型系统和 AI 产品里的算法"
+    },
+    {
+     "id": "aitdd",
+     "title": "让模型证明它：测试先行地做算法"
+    }
+   ]
+  },
+  {
+   "id": "building",
+   "n": 3,
+   "title": "构建并上线",
+   "short": "构建",
+   "line": "build",
+   "lessons": [
+    {
+     "id": "web",
+     "title": "加载一个页面时发生了什么"
+    },
+    {
+     "id": "api",
+     "title": "HTTP 与 API 设计"
+    },
+    {
+     "id": "data",
+     "title": "数据建模与 SQL"
+    },
+    {
+     "id": "concurrency",
+     "title": "当两件事同时发生"
+    },
+    {
+     "id": "frontend",
+     "title": "界面：用户真正接触的东西"
+    },
+    {
+     "id": "ship",
+     "title": "从第一周起就有测试、CI 和部署"
+    },
+    {
+     "id": "slices",
+     "title": "与代理一起按垂直切片构建"
+    },
+    {
+     "id": "user1",
+     "title": "第一次接触用户"
+    }
+   ]
+  },
+  {
+   "id": "architecture",
+   "n": 4,
+   "title": "架构与系统设计",
+   "short": "架构",
+   "line": "build",
+   "lessons": [
+    {
+     "id": "modules",
+     "title": "复杂度是敌人"
+    },
+    {
+     "id": "styles",
+     "title": "单体、模块化单体、微服务"
+    },
+    {
+     "id": "scale",
+     "title": "扩展，一次解决一个瓶颈"
+    },
+    {
+     "id": "failure",
+     "title": "一致性与故障"
+    },
+    {
+     "id": "agentready",
+     "title": "一个代理能在其中工作的代码库"
+    },
+    {
+     "id": "adr",
+     "title": "把决策写下来"
+    }
+   ]
+  },
+  {
+   "id": "quality",
+   "n": 5,
+   "title": "质量与交付",
+   "short": "质量",
+   "line": "build",
+   "lessons": [
+    {
+     "id": "testing",
+     "title": "测试策略"
+    },
+    {
+     "id": "review",
+     "title": "大部分代码由生成而来时的代码评审"
+    },
+    {
+     "id": "gaming",
+     "title": "代理如何钻检验的空子，以及如何抓住它"
+    },
+    {
+     "id": "branches",
+     "title": "功能分支和 pull request"
+    },
+    {
+     "id": "delivery",
+     "title": "持续交付与 DORA 指标"
+    },
+    {
+     "id": "envs",
+     "title": "环境：本地、预览、预发布、生产"
+    },
+    {
+     "id": "deploys",
+     "title": "无所畏惧地发布：滚动、蓝绿、金丝雀、开关"
+    },
+    {
+     "id": "platform",
+     "title": "把你的生态系统写成代码"
+    },
+    {
+     "id": "observe",
+     "title": "可观测性与可靠性"
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "n": 6,
+   "title": "安全",
+   "short": "安全",
+   "line": "sec",
+   "lessons": [
+    {
+     "id": "breach",
+     "title": "应用实际上是怎样被攻破的"
+    },
+    {
+     "id": "threat",
+     "title": "用四个问题做威胁建模"
+    },
+    {
+     "id": "identity",
+     "title": "你是谁，你可以做什么"
+    },
+    {
+     "id": "input",
+     "title": "绝不让数据变成代码"
+    },
+    {
+     "id": "supply",
+     "title": "你的依赖、流水线和密钥"
+    },
+    {
+     "id": "aicode",
+     "title": "保护 AI 产出的代码和功能"
+    },
+    {
+     "id": "agentsec",
+     "title": "保护你自己的编码代理"
+    },
+    {
+     "id": "ahead",
+     "title": "领先于你还没听说过的攻击"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "n": 7,
+   "title": "AI 工程",
+   "short": "AI",
+   "line": "ai",
+   "lessons": [
+    {
+     "id": "llm",
+     "title": "一个够用的语言模型心智模型"
+    },
+    {
+     "id": "context",
+     "title": "上下文工程"
+    },
+    {
+     "id": "agentic",
+     "title": "代理式工程"
+    },
+    {
+     "id": "patterns",
+     "title": "用模型构建：从最简单的做法开始"
+    },
+    {
+     "id": "rag",
+     "title": "检索：把你的数据交给模型"
+    },
+    {
+     "id": "cost",
+     "title": "成本、延迟与模型路由"
+    },
+    {
+     "id": "evals",
+     "title": "Eval：你怎么知道它有效"
+    },
+    {
+     "id": "aisec",
+     "title": "会读取指令的系统的安全"
+    },
+    {
+     "id": "judgment",
+     "title": "判断力：什么时候不用 AI"
+    }
+   ]
+  },
+  {
+   "id": "product",
+   "n": 8,
+   "title": "产品与商业",
+   "short": "产品",
+   "line": "product",
+   "lessons": [
+    {
+     "id": "discovery",
+     "title": "探索：这东西该存在吗？"
+    },
+    {
+     "id": "define",
+     "title": "定义与排优先级"
+    },
+    {
+     "id": "aiux",
+     "title": "设计人们可以信任的 AI 功能"
+    },
+    {
+     "id": "measure",
+     "title": "测量实际发生了什么"
+    },
+    {
+     "id": "business",
+     "title": "单位经济，包括 AI 的成本"
+    }
+   ]
+  },
+  {
+   "id": "capstone",
+   "n": 9,
+   "title": "选定专长并证明它",
+   "short": "结业项目",
+   "line": "cap",
+   "lessons": [
+    {
+     "id": "onboard",
+     "title": "你在真实代码库里的头几周"
+    }
+   ]
+  }
+ ],
+ "aliases": {
+  "algorithms/hash": "algorithms/structures/l-hash",
+  "algorithms/search": "algorithms/sorting/l-search",
+  "algorithms/graphs": "algorithms/paths/l-graphs",
+  "quality/agentsci": "quality/review/l-agentsci",
+  "product/loop": "product/define/l-loop",
+  "orientation/illusion": "orientation/protocol/l-illusion",
+  "orientation/ai-learning": "orientation/protocol/l-ai-learning",
+  "algorithms/patterns": "algorithms",
+  "quality/security": "quality",
+  "product/communicate": "product",
+  "capstone/stem": "capstone",
+  "capstone/portfolio": "capstone",
+  "capstone/interviews": "capstone",
+  "capstone/cadence": "capstone"
+ }
+}

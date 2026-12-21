@@ -8,15 +8,15 @@
   "onThisPage": "En esta página",
   "groups": {
     "standard": "El estándar",
-    "learn": "Apréndelo",
-    "curriculum": "Plan de estudios"
+    "learn": "Apréndelo"
   },
   "nav": {
+    "home": "Visión general",
     "method": "El método",
     "agents": "Agentes en acción",
     "estimate": "Estimar un proyecto",
     "tests": "Pruebas de campo",
-    "map": "Visión general",
+    "route": "La ruta del ingeniero",
     "path": "La ruta esencial",
     "glossary": "Glosario"
   },
@@ -26,7 +26,17 @@
   "code": "Código",
   "contribute": "Contribuir",
   "source": "Código fuente en GitHub",
-  "search": "Buscar lecciones",
-  "progress": "Tu progreso",
-  "saved": "Guardado en este navegador"
+  "whereYouAre": "Dónde estás",
+  "previous": "Anterior",
+  "next": "Siguiente",
+  "part": "Parte {n} de {m}",
+  "rulesKept": "{n} de {m} reglas cumplidas",
+  "learn": {
+    "small": "Apréndelo",
+    "title": "El plan de estudios tiene su propio sitio",
+    "text": "El estándar dice lo que un equipo debe hacer. La ruta del ingeniero enseña las habilidades que hay detrás: {chapters} capítulos y {lessons} lecciones, cada una con una figura para operar, un laboratorio con IA y una comprobación.",
+    "cardSmall": "El plan de estudios",
+    "cardTitle": "La ruta del ingeniero",
+    "cardText": "Empieza por la ruta esencial: las lecciones de las que el estándar no puede prescindir."
+  }
 }
