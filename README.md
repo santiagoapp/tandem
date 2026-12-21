@@ -1,6 +1,6 @@
 # Tandem
 
-A standard for building software with AI agents.
+A standard for building software with AI agents, by Santiago Pereira.
 
 Live: https://santiagoapp.github.io/engineer-route/
 
@@ -12,6 +12,10 @@ Tandem has four parts, each interactive:
 - **The curriculum:** ten chapters and eighty lessons, each with diagrams or animations, an AI lab and a check.
 
 Version 2.1. It was revised after field tests against real incidents and projects, and has not yet been used by a real team. The site lists its known weak points.
+
+## Contributing
+
+Comments, corrections and reports from real teams are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Questions go in [Discussions](https://github.com/santiagoapp/engineer-route/discussions).
 
 ## Licence
 
