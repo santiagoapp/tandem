@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing, type Locale } from '@/i18n/routing';
 import { site } from '@/lib/legacy';
 import Sidebar from '@/components/Sidebar';
+import ScrollManager from '@/components/ScrollManager';
 
 export function generateStaticParams() { return routing.locales.map(locale => ({ locale })); }
 export const dynamicParams = false;
@@ -20,7 +21,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const t = await getTranslations('common'), v = await site(locale as Locale);
   return <html lang={locale === 'zh' ? 'zh-CN' : locale}>
     <head><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></head>
-    <body><NextIntlClientProvider>
+    <body><NextIntlClientProvider><ScrollManager />
       <div className="shell"><Sidebar />
         <main id="view">{children}</main>
         <footer className="site-foot"><span className="ded">{t('dedication')}</span><span>© 2026 Santiago Pereira · {t('versionLine', { version: v.version })}</span>

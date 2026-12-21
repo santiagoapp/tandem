@@ -738,3 +738,7 @@ main { padding-top: 0; }
 section.absorbed { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 70px; }
 section.absorbed + section.absorbed { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--rule); }
 section.absorbed > h2 { font-size: 26px; }
+
+/* a section reached by a link stops below the sticky bar, not under it */
+section.block, section.absorbed, .project, [id^="l-"], [id^="s-"] { scroll-margin-top: 72px; }
+@media (max-width: 880px) { section.block, section.absorbed, .project, [id^="l-"], [id^="s-"] { scroll-margin-top: 124px; } }
