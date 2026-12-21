@@ -172,7 +172,9 @@
         </div></header>
       <section class="block" id="s-loop"><h2><small>1 · The cycle</small>Development, security and operations, as one cycle</h2>
         <p style="max-width:760px">Generating code is no longer the slow part, so the work is organised around proof. Each stage has an owner, a security duty and a piece of evidence, and the last stage feeds the first: whatever went wrong becomes a test or a rule for the next turn. Every chapter of the curriculum says which stages it trains.</p>
-        <figure class="demo" data-demo="aiCycle"></figure></section>
+        <figure class="demo" data-demo="aiCycle"></figure>
+        <p style="max-width:760px">The agents are the fast part. Follow one change round the cycle and add up the minutes: the machines finish in under an hour, and the change still takes most of a day, because it waits for people to decide.</p>
+        <figure class="demo" data-demo="cycleTime"></figure></section>
       <section class="block" id="s-method"><h2><small>2 · The method</small>Tandem: how people and agents work together</h2>
         <p style="max-width:760px">The cycle says what happens to one change. The method says how a team runs many of them towards a result: who answers for what, how much attention each change gets, and what the team looks at every week. It is assembled from the parts of Shape Up, Kanban, Extreme Programming, continuous discovery, DevSecOps and site reliability engineering that still hold when a model writes most of the code.</p>
         <figure class="demo" data-demo="threeLoops"></figure>
@@ -205,19 +207,19 @@
         <p class="src">Stuck on a word? The <a href="#glossary">glossary</a> explains the standard's terms in plain language.</p></section>
       <section class="block" style="max-width:760px"><h2><small>How to travel</small>Six rules for learning with AI</h2>
         <ol class="rules">${o.rules.map(s => `<li><div><b>${s[0]}</b> ${s[1]}</div></li>`).join('')}</ol></section>
-      <details class="fold big"><summary><small>Your pace</small>Plan the weeks: a planner, a normal week, and the timetable</summary>
+      <details class="fold big"><summary><small>Your pace</small>How long it takes: a planner, a normal week, and the timetable</summary>
         <section class="block"><figure class="demo" data-demo="planner"></figure></section>
-        <section class="block" style="max-width:760px"><h3>What 15 hours a week on the route looks like</h3>
+        <section class="block" style="max-width:760px"><h3>What fifteen hours in a week looks like</h3>
         <div class="tablewrap"><table class="plan"><tr><th>Block</th><th>Hours</th><th>What you do</th></tr>
         <tr><td>Lessons and pictures</td><td class="num">3</td><td>Two or three lessons. Operate each picture until you can predict what it will do.</td></tr>
         <tr><td>AI labs</td><td class="num">4</td><td>One lab per lesson, with your assistant or coding agent. Run the check at the end of each.</td></tr>
         <tr><td>Milestone project</td><td class="num">5</td><td>Build the chapter's project. This is where most of the learning happens.</td></tr>
         <tr><td>Unaided block</td><td class="num">2</td><td>Assistant closed. Rebuild something from earlier in the week, or debug by hand.</td></tr>
         <tr><td>Review and write</td><td class="num">1</td><td>Spaced self-quiz on older material, update your wrong log, write one short note in public.</td></tr></table></div></section>
-        <section class="block"><h3>The route at a glance</h3>
+        <section class="block"><h3>The curriculum at a glance</h3>
         <div class="tablewrap"><table class="plan"><tr><th>Chapter</th><th>Time</th><th>How to use AI here</th><th>You leave when</th></tr>
         ${stages.map((st, i) => `<tr><td><a href="#${st.id}"><b>${i} · ${esc(st.title)}</b></a></td><td class="num">${esc(st.time)}</td><td>${esc(st.ai)}</td><td>${esc(st.exit)}</td></tr>`).join('')}</table></div>
-        <p class="src">Durations are estimates scaled from established self-study curricula (OSSU, Teach Yourself CS). Chapters overlap in practice: security and product habits start early and deepen later.</p></section></details>
+        <p class="src">Times are hours of your own attention, estimated per lesson, and have not been measured on real learners. The whole core path is about ${Math.round(stages.reduce((a, st) => a + ((st.hours || {}).core || 0), 0))} hours. Chapters overlap in practice: security and product habits start early and deepen later.</p></section></details>
       <details class="fold big"><summary><small>Why the standard exists</small>The evidence: what changed in the market, and what it can't tell you yet</summary>
         <section class="block"><div class="cards">${o.facts.map(f => `<div class="fact"><span class="n">${f[0]}</span><p>${f[1]}</p><small>${f[2]}</small></div>`).join('')}</div>
         <div class="prose" style="max-width:760px">${o.marketNote}</div></section>

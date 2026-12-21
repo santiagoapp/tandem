@@ -69,7 +69,7 @@
     // ------------------------------------------------------------------ S0
     {
       id: 'orientation', line: 'start', lineName: 'Departure', title: 'Learn how to learn', short: 'Learning',
-      tagline: 'Two weeks of setup that decide how much of the next year sticks.',
+      tagline: 'A few hours of setup that decide how much of everything after it sticks.',
       time: '1 to 2 weeks', ai: 'Set up your coach and your coding agent',
       why: `<p>The study habits most people default to, rereading and highlighting, rank lowest in the research on learning. An AI assistant adds a second trap: it produces fluent, correct-looking answers on demand, and fluent exposure feels exactly like understanding. Before any technical topic, build the system that keeps you honest about what you can do.</p>`,
       lessons: [

@@ -55,10 +55,37 @@
     draw(); return stop;
   };
 
+  // ---- where the time goes in one turn of the cycle. Minutes: [machines working, a person's attention, waiting for a person]
+  // Estimates for one slice of the neobank at each tier. They are not measurements.
+  const CT = {
+    'Tier 1 · ordinary': ['A new filter on the invoice list', [[2, 30, 0], [3, 5, 0], [5, 15, 20], [20, 0, 0], [8, 0, 0], [5, 10, 0], [0, 20, 120], [15, 5, 0], [0, 0, 0], [0, 10, 0]]],
+    'Tier 2 · sensitive': ['A higher daily cash-out limit for verified businesses', [[3, 90, 0], [5, 15, 30], [8, 45, 60], [40, 0, 0], [12, 0, 0], [10, 25, 0], [0, 90, 240], [60, 15, 0], [0, 0, 0], [0, 20, 0]]],
+    'Tier 3 · irreversible': ['A new version of the payment contract on the blockchain', [[5, 240, 0], [10, 60, 120], [15, 120, 240], [90, 0, 0], [20, 0, 0], [20, 60, 0], [0, 480, 2880], [240, 120, 1440], [0, 0, 0], [0, 60, 0]]]
+  };
+  const dur = m => m >= 2880 ? Math.round(m / 1440) + ' days' : m >= 1440 ? '1 day' : m >= 90 ? (Math.round(m / 30) / 2) + ' h' : m + ' min';
+  D.cycleTime = el => {
+    const keys = Object.keys(CT); let k = 0;
+    el.innerHTML = `<div class="hd">Where the time goes in one turn of the cycle</div>
+      <p class="goal">Three clocks run on every change: machines working, a person's attention, and time spent waiting for a person. Choose a tier and compare them, stage by stage.</p>
+      <div class="ctl wrap">${keys.map((t, j) => `<button class="btn" data-k="${j}">${esc(t)}</button>`).join('')}</div>
+      <p class="legend"><span><i class="lg t1"></i>machines working</span><span><i class="lg t2"></i>a person's attention</span><span><i class="lg t3"></i>waiting for a person</span></p>
+      <div class="ctime" role="table" aria-label="Minutes per stage"></div><div class="cap" aria-live="polite"></div>`;
+    const rows = el.querySelector('.ctime'), cap = el.querySelector('.cap');
+    function draw() { const [what, d] = CT[keys[k]], tot = [0, 1, 2].map(j => d.reduce((a, r) => a + r[j], 0)), max = Math.max(...d.map(r => r[0] + r[1] + r[2]));
+      rows.innerHTML = d.map((r, j) => { const sum = r[0] + r[1] + r[2];
+        return `<div class="r" role="row"><b>${j + 1} ${esc(CY[j][0])}</b><span class="tr">${r.map((v, q) => v ? `<i class="t${q + 1}" style="width:${Math.max(1.2, v / max * 100).toFixed(1)}%"></i>` : '').join('')}</span><span class="n">${j === 8 ? 'continuous' : sum ? r.map((v, q) => v ? `<em class="t${q + 1}">${dur(v)}</em>` : '').join('') : '—'}</span></div>`; }).join('');
+      const work = tot[0] + tot[1], all = work + tot[2];
+      cap.innerHTML = `<b>${esc(what)}</b>Machines: <strong>${dur(tot[0])}</strong>. People's attention: <strong>${dur(tot[1])}</strong>. Waiting for a person: <strong>${dur(tot[2])}</strong>. People are ${Math.round(tot[1] / work * 100)}% of the work, and people plus waiting are ${Math.round((tot[1] + tot[2]) / all * 100)}% of the elapsed time.
+        <span class="evi">Making the agent twice as fast would save ${dur(Math.round(tot[0] / 2))} of ${dur(all)}. The levers are on the human side: a spec precise enough to need no questions, packets small enough to review quickly, and a short review queue. These are estimates, not measurements. Time your own.</span>`;
+      el.querySelectorAll('[data-k]').forEach((b, j) => { b.classList.toggle('primary', j === k); b.setAttribute('aria-pressed', j === k); }); }
+    el.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-k]'); if (!b) return; k = +b.dataset.k; draw(); });
+    draw();
+  };
+
   // ---- three loops at three speeds
   const RINGS = [
     ['The agent loop', 'minutes', 54, ['Edit', 'Run the tests', 'Read the failure'], 'An agent edits, runs the tests, reads what failed and tries again, dozens of times an hour. Nobody watches each turn. It is safe because the tests were approved by a person first, the agent cannot change them, and the packet it works on has a budget.', 'Driven by: the agent, inside one packet. Stopped by: a passing contract, its budget, two failed attempts, or any trigger that needs a person.', 'Produces: small commits that pass locally.'],
-    ['The cycle', 'one or two days', 106, ['Spec', 'Contract', 'Build', 'Gates', 'Review', 'Release', 'Observe', 'Decide'], 'One slice of a feature goes all the way round the cycle and reaches real users. Slices are cut small enough to finish in two days, so main is always releasable and a mistake is always small.', 'Driven by: the Builder, with the Verifier. Stopped by: a failed gate or a review finding.', 'Produces: a change in production, with its evidence trail.'],
+    ['The cycle', 'hours to two days', 106, ['Spec', 'Contract', 'Build', 'Gates', 'Review', 'Release', 'Observe', 'Decide'], 'One slice of a feature goes all the way round the cycle and reaches real users. The agents need under an hour of it. The rest is people deciding and reviewing, so an ordinary slice lands the same day and a sensitive one within two. Main is always releasable and a mistake is always small.', 'Driven by: the Builder, with the Verifier. Stopped by: a failed gate or a review finding.', 'Produces: a change in production, with its evidence trail.'],
     ['The bet', '1, 2 or 4 weeks', 158, ['Discover', 'Shape', 'Bet', 'Build in slices', 'Measure', 'Keep, change or stop'], 'The team commits a fixed amount of time to one outcome with one number attached. If time runs short the scope is cut, never the date and never the checks. At the end the number decides: keep, change or stop.', 'Driven by: the Outcome owner. Stopped by: the appetite running out, or the kill criterion being met.', 'Produces: a measured result and a decision.']
   ];
   D.threeLoops = el => {
@@ -176,7 +203,7 @@
   const CADENCE = [
     ['Minutes', 'The agent loop', 'Agents edit, test and retry against locked tests. Nobody attends.'],
     ['Daily', 'A written check-in', 'Three lines each: what reached production, what is in flight, what is blocked or risky. A fifteen-minute call only if something is blocked.'],
-    ['One or two days', 'A slice goes round the cycle', 'Spec to proven on main. It reaches users as fast as the release channel allows. A slice that is not proven in two days is cut smaller, not extended.'],
+    ['Hours to two days', 'A slice goes round the cycle', 'Spec to proven on main. An ordinary slice lands the same day; two days is the ceiling for a sensitive one. It reaches users as fast as the release channel allows. A slice that is not proven in two days is cut smaller, not extended.'],
     ['Weekly', 'Users, demo, numbers, rules', 'Evidence from real users reaches the team. A demo of running software, never slides. The numbers reviewed together. The agents\' rules file corrected.'],
     ['2 or 4 weeks', 'The bet', 'Fixed time, variable scope, never below what users already have. Ends with a decision from the number: keep, change or stop. One fifth of every bet is cool-down. One-week bets are for probes only.'],
     ['Each bet', 'The method reviews itself', 'The pod reads the findings ledger and the list of rules it skipped: which stage keeps missing things, which rule cost more than it saved, which decisions the manager agent kept that a person should have had.'],
@@ -192,7 +219,7 @@
     ['The packet and the handback', 'What one agent is handed: one outcome, its check, its files, its budget. And what it returns: what changed, the evidence, what was not done.', 'ai/agentic'],
     ['The run ledger', 'Kept in the repository for every slice: the packets, attempts, costs, the model used, and every ruling a person made, numbered. An agent re-reads it after its context is compacted.', 'architecture/agentready'],
     ['The findings ledger', 'Every finding from any stage, with the earliest stage that should have caught it and what was changed for good.', 'quality/review']];
-  const NUMBERS = [['The bet\'s number', 'One primary number per bet, with guard numbers that must not get worse.'], ['Lead time', 'From spec approved to proven on main. Target: under two days.'], ['Deploy frequency', 'How often main reaches users, by release channel.'],
+  const NUMBERS = [['The bet\'s number', 'One primary number per bet, with guard numbers that must not get worse.'], ['Lead time', 'From spec approved to proven on main. Target: the same day for Tier 0 and 1, under two days for Tier 2.'], ['Waiting for a person', 'The part of lead time a change spent waiting for a decision or a review. Usually the largest part, and the first place to look when lead time grows.'], ['Deploy frequency', 'How often main reaches users, by release channel.'],
     ['Change failure rate', 'The share of releases that needed a fix or a rollback.'], ['Time to restore', 'From something breaking to it working again.'], ['Review queue', 'Changes waiting for a person. This is the work-in-progress limit: when it passes two per Verifier, building stops and reviewing starts. A Builder has at most two slices in flight.'], ['Cost per shipped slice', 'Model and infrastructure spend, divided by slices that reached users.'],
     ['Decisions waiting', 'Decision requests a person has not answered, and how long they wait. More than three on one slice sends it back to Spec.'], ['Escaped findings', 'Findings caught later than the stage that should have caught them. This is the number that says whether the feedback loops work.'],
     ['Planted defects caught', 'Known-bad changes are slipped in on purpose. The share that the reviewing agent and the people catch measures the checkers themselves.'], ['Packets right first time', 'The share of packets whose first handback held up. A falling number means the work is being cut too big or briefed too thinly.']];
@@ -265,6 +292,9 @@
         <div class="cards">${ROLES.map(r => `<div class="fact"><span class="n" style="font-size:24px">${esc(r[0])}</span><p><strong>${esc(r[1])}</strong> ${esc(r[2])}</p></div>`).join('')}</div>
         <div class="tablewrap"><table class="plan"><tr><th>Stage of the cycle</th><th>Who answers for it</th><th>Who does it</th><th>What checks it</th></tr>${RACI.map((r, k) => `<tr><td><b>${k + 1} · ${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</table></div></section>
       <section class="block"><h2><small>Attention</small>Four risk tiers</h2><figure class="demo" data-demo="tiers"></figure></section>
+      <section class="block"><h2><small>Time</small>People are the slow part, on purpose</h2>
+        <p style="max-width:760px">Code generation is no longer what a change waits for. In the estimates below, machines account for under an hour of an ordinary change and people for most of the rest. That is the design: a person's time is spent where a decision or a judgment is needed, and nowhere else. It also says where to look when work is slow.</p>
+        <figure class="demo" data-demo="cycleTime"></figure></section>
       <section class="block"><h2><small>Rhythm</small>What happens how often</h2>
         <div class="tablewrap"><table class="plan"><tr><th>Every</th><th>What</th><th>How</th></tr>${CADENCE.map(c => `<tr><td class="num"><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`).join('')}</table></div>
         <p style="max-width:760px"><strong>The emergency path.</strong> "No fast lane" does not mean an urgent fix waits. It means the fix takes the same gates with less ceremony around them: two named people, the smallest change that stops the harm, a cap on what it may touch, and the full review within two working days. An emergency is declared by a person, never by an agent, and each one is counted.</p>

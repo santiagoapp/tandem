@@ -974,22 +974,24 @@ ${mine ? '{ "id": 1042, "customer": "Ana",  "total": 180.00 }' : check ? '{ "err
   };
 
   D.planner = (el, ctx) => {
-    const weeks = { orientation: 2, foundations: 7, algorithms: 9, building: 14, architecture: 9, quality: 7, security: 7, ai: 9, product: 3, capstone: 4 };
-    const h0 = ctx.state.skill._hours || 15;
-    el.innerHTML = `<div class="hd">How long will the rest of the route take you?</div>
-      <div class="sliders"><label for="pl-h">Hours you can give each week<output></output><input type="range" id="pl-h" min="4" max="40" step="1" value="${h0}"></label></div>
+    const h0 = ctx.state.skill._hours || 8; let scope = 'core';
+    el.innerHTML = `<div class="hd">How long will it take you?</div>
+      <div class="ctl wrap"><button class="btn" data-sc="core">The core path</button><button class="btn" data-sc="all">Everything</button></div>
+      <div class="sliders"><label for="pl-h">Hours you can give each week<output></output><input type="range" id="pl-h" min="2" max="40" step="1" value="${h0}"></label></div>
       <div class="stats"></div><div class="planrows"></div>
-      <figcaption>An estimate, scaled from 17 hours a week and reduced by the skills you have already ticked. Product runs alongside the AI chapter, so it adds only three weeks. The last chapter counts four weeks for a first capstone; specialising continues after it.</figcaption>`;
+      <figcaption>Hours of your own attention, reduced by the skills you have already ticked. These are estimates: about two hours for a core lesson with its lab and check, an hour and a half for a depth lesson, six for a chapter project. Agents build in minutes, so none of this is typing time. It is the time it takes to understand something well enough to answer for it.</figcaption>`;
     const stats = el.querySelector('.stats'), rows = el.querySelector('.planrows');
     function draw() {
       const h = +el.querySelector('#pl-h').value; el.querySelector('output').textContent = h + ' h';
       let total = 0; const out = [];
-      ctx.stages.forEach((st, i) => { const [d, t] = ctx.progress(st); const w = (weeks[st.id] || 6) * (1 - d / t) * 17 / h; total += w; out.push([i, st, w, d === t]); });
+      let hours = 0; ctx.stages.forEach((st, i) => { const [d, t] = ctx.progress(st), hh = ((st.hours || {})[scope] || 0) * (1 - d / t); hours += hh; out.push([i, st, hh, d === t]); }); total = hours / h;
       const end = new Date(Date.now() + total * 7 * 864e5);
-      stats.innerHTML = `<div><b>${total < 8 ? Math.round(total) + ' weeks' : (total / 4.35).toFixed(0) + ' months'}</b><small>to finish what is left</small></div><div><b>${end.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</b><small>if you start this week</small></div>`;
+      stats.innerHTML = `<div><b>${Math.round(hours)} hours</b><small>of your attention left</small></div><div><b>${total < 1.5 ? 'about a week' : Math.round(total) + ' weeks'}</b><small>at ${h} hours a week</small></div><div><b>${end.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</b><small>if you start this week</small></div>`;
       const max = Math.max(...out.map(o => o[2]), 1);
-      rows.innerHTML = out.map(o => `<a class="r" href="#${o[1].id}" style="--line:var(--l-${o[1].line})"><b>${o[0]} · ${esc(o[1].short)}</b><span class="tr"><i style="width:${o[3] ? 0 : Math.max(2, o[2] / max * 100)}%"></i></span><span>${o[3] ? 'done' : o[2] < 1 ? 'under a week' : Math.round(o[2]) + ' weeks'}</span></a>`).join('');
+      rows.innerHTML = out.map(o => `<a class="r" href="#${o[1].id}" style="--line:var(--l-${o[1].line})"><b>${o[0]} · ${esc(o[1].short)}</b><span class="tr"><i style="width:${o[3] || !o[2] ? 0 : Math.max(2, o[2] / max * 100)}%"></i></span><span>${o[3] ? 'done' : !o[2] ? 'not on the core path' : Math.round(o[2]) + ' h'}</span></a>`).join('');
+      el.querySelectorAll('[data-sc]').forEach(b => { const on = b.dataset.sc === scope; b.classList.toggle('primary', on); b.setAttribute('aria-pressed', on); });
     }
+    el.addEventListener('click', e => { const b = e.target.closest('[data-sc]'); if (b) { scope = b.dataset.sc; draw(); } });
     el.addEventListener('input', () => { ctx.state.skill._hours = +el.querySelector('#pl-h').value; ctx.save(); draw(); });
     draw();
   };

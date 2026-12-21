@@ -311,5 +311,10 @@
     draw();
   };
 
-  window.PATH_THREAD = { LOOP, STOPS, PARTS, LINKS, CORE, coreKeys, name: 'the neobank' };
+  // ---- time: hours of a person's attention, not weeks. An agent builds in minutes; what takes time is understanding.
+  // Estimates: a core lesson with its lab and check about 2 hours, a depth lesson 1.5, a reference lesson half an hour, a chapter project about 6.
+  const HRS = { core: 2, depth: 1.5, ref: 0.5, project: 6 };
+  P.stages.forEach(st => { const n = k => st.lessons.filter(l => l.rank === k).length, core = n('core') * HRS.core, all = core + n('depth') * HRS.depth + n('ref') * HRS.ref + HRS.project;
+    st.hours = { core, all: Math.round(all) }; st.time = core ? 'about ' + core + ' hours for the core, ' + Math.round(all) + ' for everything' : 'about ' + Math.round(all) + ' hours, when you need it'; });
+  window.PATH_THREAD = { HRS, LOOP, STOPS, PARTS, LINKS, CORE, coreKeys, name: 'the neobank' };
 })();
