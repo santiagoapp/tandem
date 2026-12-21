@@ -725,3 +725,9 @@ main { padding-top: 0; }
 @media (max-width: 880px) { .locbar { top: 48px; gap: 6px; padding-top: 7px; padding-bottom: 7px; flex-wrap: wrap; } .lb-where { flex: 1 1 100%; order: -1; } .lb-where a, .lb-where span { display: none; } .lb-pos { flex: 1; } .topbar #top-where { display: none; } }
 @media print { .locbar, .peek { display: none !important; } }
 .peek .pk-act .btn.primary, .peek .pk-act .btn.primary:hover { background: var(--ink); color: #fff; }
+
+/* ---------- language switch, dedication ---------- */
+.langs { display: flex; background: var(--sunk); border-radius: 9px; padding: 2px; margin: 0 2px; }
+.langs a { flex: 1; text-align: center; font: 500 13px/1 var(--body); color: var(--ink); text-decoration: none; padding: 7px 4px; border-radius: 7px; }
+.langs a[aria-current] { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.14); font-weight: 600; }
+.site-foot .ded { flex: 1 1 100%; font-style: italic; }

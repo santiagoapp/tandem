@@ -146,7 +146,7 @@
       const first = axes.findIndex((a, k) => vals[k] < 3);
       verdict.innerHTML = first < 0
         ? 'You rate yourself unaided everywhere. Go straight to <a href="#capstone">the capstone</a> and prove it with a shipped product.'
-        : `Suggested starting stop: <a href="#${axes[first].id}"><b>${esc(axes[first].label)}</b></a>, the first area you can't yet do unaided. Skim earlier stops, and take their self-checks to confirm.`;
+        : `Suggested starting stop: <a href="#${axes[first].id}"><b>${esc(axes[first].label)}</b></a>, the first area you can't yet do unaided. Skim earlier chapters, and take their self-checks to confirm.`;
     }
     el.addEventListener('input', e => {
       if (!e.target.id.startsWith('sk-')) return;

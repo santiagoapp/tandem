@@ -13,6 +13,8 @@ Tandem has four parts, each interactive:
 
 Version 2.2. It was revised after field tests against real incidents and projects, and has not yet been used by a real team. The site lists its known weak points.
 
+*Dedicated to my beloved Leidy and my son Joaquín.*
+
 ## Contributing
 
 Comments, corrections and reports from real teams are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Questions go in [Discussions](https://github.com/santiagoapp/tandem/discussions).

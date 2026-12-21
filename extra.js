@@ -20,11 +20,12 @@
     <tr><td><b>Contract</b></td><td>You</td><td>Required. If the tests are wrong, everything after them is confidently wrong.</td></tr>
     <tr><td><b>Build</b></td><td>Agent</td><td>Not needed. Pass and fail are unambiguous.</td></tr>
     <tr><td><b>Gates</b></td><td>Pipeline</td><td>Not needed. Machines do not get tired of running the same checks.</td></tr>
-    <tr><td><b>Cold review</b></td><td>Second model</td><td>Not needed. An independent session catches what the author's context hid.</td></tr>
-    <tr><td><b>Risk review</b></td><td>You</td><td>Required for sign-in, money, personal data and anything irreversible. Sampled for the rest.</td></tr>
-    <tr><td><b>Release, observe</b></td><td>Pipeline</td><td>Not needed minute to minute. You set the thresholds in advance.</td></tr>
+    <tr><td><b>AI review</b></td><td>Second model</td><td>Not needed. An independent session catches what the author's context hid.</td></tr>
+    <tr><td><b>Review</b></td><td>You</td><td>Required for sign-in, money, personal data and anything irreversible. Sampled for the rest.</td></tr>
+    <tr><td><b>Release</b></td><td>Pipeline</td><td>Not needed minute to minute. You set the thresholds in advance.</td></tr>
+    <tr><td><b>Observe</b></td><td>Pipeline</td><td>Not needed minute to minute. Every alert has a named person.</td></tr>
     <tr><td><b>Decide</b></td><td>You</td><td>Required. Keep, change or remove, and what rule to add so the same mistake cannot recur.</td></tr></table></div>
-    <p>The rest of this route is training for the three human stages and for building the automated ones: the foundations and algorithms chapters make you able to write a contract, the delivery stop builds the gates and the release path, and the security, AI and product chapters sharpen the review and the decision.</p>` });
+    <p>The rest of the curriculum is training for the human stages and for building the automated ones: the foundations and algorithms chapters make you able to write a contract, the quality chapter builds the gates and the release path, and the security, AI and product chapters sharpen the review and the decision.</p>` });
   lab('orientation/cycle', 'build', 'Run the whole loop once on something tiny',
     ['Pick a ten-line function, for example "format a duration in seconds as 1h 05m".', 'Write the spec yourself: four checkable statements and one thing out of scope.', 'Use the prompt. Approve the tests before any implementation exists.', 'Afterwards, list which evidence you ended up with for each stage.'],
     `Here is my spec: [paste]. Work in this order and stop after each step for my approval.
@@ -183,7 +184,7 @@ My cases: [paste your list, minus the two you are keeping back].
     <p>Pick each strategy below, then tick "The new version has a bug" and play it again. Compare how many users are affected and how recovery happens.</p>
     <ul><li><strong>Rolling</strong> is the sensible default: no extra cost, no downtime.</li>
     <li><strong>Blue-green</strong> gives an instant switch back, at the price of double capacity and everyone being exposed at once.</li>
-    <li><strong>Canary</strong> exposes a few percent first and promotes automatically on healthy metrics. It needs good monitoring, which is why observability comes in this same stop.</li>
+    <li><strong>Canary</strong> exposes a few percent first and promotes automatically on healthy metrics. It needs good monitoring, which is why observability comes in this same chapter.</li>
     <li><strong>Feature flags</strong> separate deploying code from releasing a feature. You can ship daily and switch things on when ready, for some users, and off again in seconds.</li></ul>
     <p>The hard part of every strategy is the <strong>database</strong>, because old and new code run at the same moment. Change the schema in steps that both versions tolerate: add the new column, deploy code that writes both, backfill, switch reads, and only then remove the old column. This is called expand and contract. An agent asked to "rename the column" will do it in one migration and take the site down during the rollout unless you ask for the steps.</p>
     <p>Decide before the release what number means "roll back", and let the pipeline act on it. A person watching a dashboard at 5 p.m. on a Friday is a weak safeguard.</p>` });

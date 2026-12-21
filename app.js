@@ -94,6 +94,14 @@
   }
 
   // ------------------------------------------------------------- overview
+  // the language switch: the same page and section, in another language
+  function buildLangs() {
+    if (window.claude) return;   // a Claude artifact serves one language
+    const L = (document.documentElement.lang || 'en').slice(0, 2), up = L === 'en' ? '' : '../', LG = [['en', 'English', up + 'index.html'], ['es', 'Español', up + 'es/index.html'], ['zh', '中文', up + 'zh/index.html']];
+    const on = ((document.querySelector('meta[name=tandem-langs]') || {}).content || 'en').split(' '), anchor = $('.rail-search'); if (!anchor || $('#langs') || on.length < 2) return;
+    anchor.insertAdjacentHTML('afterend', '<div class="langs" id="langs" role="group" aria-label="Language">' + LG.map(x => '<a href="' + x[2] + '" data-lang="' + x[0] + '" lang="' + x[0] + '"' + (x[0] === L ? ' aria-current="true"' : '') + '>' + x[1] + '</a>').filter((x, k) => on.includes(LG[k][0])).join('') + '</div>');
+    $('#langs').addEventListener('click', e => { const a = e.target.closest('[data-lang]'); if (!a) return; e.preventDefault(); e.stopPropagation(); if (a.getAttribute('aria-current')) return; location.href = a.getAttribute('href') + location.hash; });
+  }
   function routeMapSvg() {
     const n = stages.length, perRow = Math.ceil(n / 2), W = 900, gap = (W - 140) / (perRow - 1);
     // first row runs left to right, second row comes back right to left under it
@@ -381,7 +389,7 @@
   const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
   const secLabel = sec => { const h = sec.querySelector('h2'); if (!h) return ''; return [...h.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim() || h.textContent.trim(); };
   function nameSections(main) { const used = new Set([...main.querySelectorAll('[id]')].map(n => n.id));
-    main.querySelectorAll('section.block').forEach(sec => { if (sec.id) return; let b = slug(secLabel(sec)) || 'section', id = b, k = 2; while (used.has(id)) id = b + '-' + k++; used.add(id); sec.id = id; }); }
+    main.querySelectorAll('section.block').forEach((sec, n) => { if (sec.id) return; let id = 's' + (n + 1); while (used.has(id)) id += 'x'; used.add(id); sec.id = id; }); }
   function buildOutline(st, idx) {
     document.querySelectorAll('#stops .sub').forEach(n => n.remove());
     const a = $('.stop[aria-current="page"]'); if (!a) return;
@@ -536,7 +544,7 @@
 
   function start(d) {
     loadLocal(); merge(d);
-    buildRail(); route(true); initRemote();
+    buildRail(); buildLangs(); route(true); initRemote();
   }
   const hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(() => state);
