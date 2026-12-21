@@ -345,8 +345,49 @@
   }
 
   // --------------------------------------------------------------- router
-  function route(keepScroll) {
-    const raw = (location.hash || '').slice(1), id = raw.split('/')[0], st = stages.find(s => s.id === id), les = st && raw.includes('/') ? st.lessons.find(l => l.id === raw.split('/')[1]) : null;
+  // ---- navigation memory: every history entry remembers its scroll position, so Back returns to where you were
+  try { history.scrollRestoration = 'manual'; } catch (e) { /* older browsers */ }
+  const NAV = (() => { try { return JSON.parse(sessionStorage.getItem('tandem.nav')) || {}; } catch (e) { return {}; } })(); NAV.pos = NAV.pos || {}; NAV.title = NAV.title || {};
+  let navIdx = -1, renderedKey = null, navT = 0, spyRaf = 0;
+  const navSave = () => { clearTimeout(navT); navT = setTimeout(() => { try { sessionStorage.setItem('tandem.nav', JSON.stringify(NAV)); } catch (e) { /* private mode */ } }, 200); };
+  const PAGE_NAMES = { map: 'Overview', method: 'The method', agents: 'Agents at work', tests: 'Field tests', path: 'The core path', glossary: 'Glossary' };
+  const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+  const secLabel = sec => { const h = sec.querySelector('h2'); if (!h) return ''; return [...h.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim() || h.textContent.trim(); };
+  function nameSections(main) { const used = new Set([...main.querySelectorAll('[id]')].map(n => n.id));
+    main.querySelectorAll('section.block').forEach(sec => { if (sec.id) return; let b = slug(secLabel(sec)) || 'section', id = b, k = 2; while (used.has(id)) id = b + '-' + k++; used.add(id); sec.id = id; }); }
+  function buildOutline(st, idx) {
+    document.querySelectorAll('#stops .sub').forEach(n => n.remove());
+    const a = $('.stop[aria-current="page"]'); if (!a) return;
+    const items = st ? st.lessons.map((l, k) => ({ href: '#' + st.id + '/' + l.id, label: l.title, n: idx + '.' + (k + 1), on: l.id === curLesson, done: !!state.done['lab/' + st.id + '/' + l.id] }))
+      : [...document.querySelectorAll('#view section.block[id]')].map(sec => ({ href: '#' + current + '/' + sec.id, label: secLabel(sec), sec: sec.id })).filter(x => x.label);
+    if (items.length < 2) return;
+    a.parentNode.insertAdjacentHTML('beforeend', `<ol class="sub" aria-label="${st ? 'Lessons in this chapter' : 'On this page'}">${items.map(x => `<li><a href="${x.href}"${x.sec ? ` data-sec="${x.sec}"` : ''}${x.on ? ' aria-current="true"' : ''} title="${esc(x.label)}">${x.n ? `<i>${x.done ? '✓' : x.n}</i>` : ''}<span>${esc(x.label)}</span></a></li>`).join('')}</ol>`);
+    const on = $('#stops .sub [aria-current]') || a, rail = $('#rail'); if (on && rail) { const r = on.getBoundingClientRect(), R = rail.getBoundingClientRect(); if (r.top < R.top + 60 || r.bottom > R.bottom - 90) rail.scrollTop += r.top - R.top - R.height / 2; }
+  }
+  function spy() { spyRaf = 0; const y = window.scrollY;
+    if (navIdx >= 0) { NAV.pos[navIdx] = Math.round(y); navSave(); }
+    const top = $('#nav-top'); if (top) top.hidden = y < 900;
+    const links = document.querySelectorAll('#stops .sub [data-sec]'); if (!links.length) return;
+    let cur = null; links.forEach(l => { const t = document.getElementById(l.dataset.sec); if (t && t.getBoundingClientRect().top <= 140) cur = l; });
+    links.forEach(l => { if (l === cur) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', () => { if (!spyRaf) spyRaf = requestAnimationFrame(spy); }, { passive: true });
+  function navChrome(title) {
+    let fab = $('#navfab'); if (!fab) { document.body.insertAdjacentHTML('beforeend', '<div class="navfab" id="navfab"><button id="nav-back" hidden><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M12 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button><button id="nav-top" hidden aria-label="Back to the top of the page"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M4 12l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'); fab = $('#navfab'); }
+    const prev = NAV.title[navIdx - 1], b = $('#nav-back'); b.hidden = !(navIdx > 0 && prev); if (prev) { $('span', b).textContent = prev; b.setAttribute('aria-label', 'Back to ' + prev); }
+    const w = $('#top-where'); if (w) w.textContent = title;
+  }
+  function route(keepScroll, soft) {
+    const segs = (location.hash || '').slice(1).split('/'), raw = segs.join('/'), id = segs[0], st = stages.find(s => s.id === id), les = st && segs[1] ? st.lessons.find(l => l.id === segs[1]) : null;
+    const sec = les ? segs[2] : segs[1];
+    { const hs = history.state; if (hs && typeof hs.i === 'number') navIdx = hs.i; else { navIdx += 1; try { history.replaceState({ i: navIdx }, ''); } catch (e) { /* sandboxed frame */ } } }
+    const savedPos = NAV.pos[navIdx], wasPop = savedPos != null && !keepScroll;
+    const key0 = (st ? st.id : PAGE_NAMES[id] ? id : 'map') + '/' + (les ? les.id : '');
+    if (soft && key0 === renderedKey) {
+      const t = sec && document.getElementById(sec);
+      if (wasPop) window.scrollTo({ top: savedPos, behavior: 'instant' }); else if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); else window.scrollTo({ top: 0, behavior: 'smooth' });
+      NAV.title[navIdx] = (les ? les.title : st ? st.title : PAGE_NAMES[current] || 'Overview') + (t ? ': ' + secLabel(t) : ''); navSave(); navChrome(les ? les.title : st ? st.title : PAGE_NAMES[current] || 'Overview'); return;
+    }
     curLesson = les ? les.id : null;
     cleanups.forEach(f => { try { f(); } catch (e) { /* ignore */ } }); cleanups = [];
     current = st ? st.id : 'map';
@@ -367,9 +408,11 @@
     });
     harden(main);
     paintRail();
-    if (!keepScroll) window.scrollTo(0, 0);
-    if (pendingJump) { const t = document.getElementById(pendingJump); pendingJump = null; if (t) t.scrollIntoView(); }
-    const cur = $('.stop[aria-current]'); if (cur && cur.scrollIntoView && innerWidth <= 880) cur.scrollIntoView({ inline: 'center', block: 'nearest' });
+    renderedKey = key0; nameSections(main); buildOutline(st, st ? stages.indexOf(st) : 0);
+    { const t = (sec && document.getElementById(sec)) || (pendingJump && document.getElementById(pendingJump)); pendingJump = null;
+      if (wasPop) window.scrollTo({ top: savedPos, behavior: 'instant' }); else if (t) t.scrollIntoView({ behavior: 'instant' }); else if (!keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
+      const title = les ? les.title : st ? st.title : PAGE_NAMES[current] || 'Overview';
+      NAV.title[navIdx] = title + (t && !wasPop ? ': ' + secLabel(t) : ''); Object.keys(NAV.title).forEach(k => { if (+k > navIdx + 40) delete NAV.title[k]; }); navSave(); navChrome(title); spy(); }
     if (st) initTutor(st);
   }
 
@@ -379,11 +422,13 @@
   });
   document.addEventListener('click', e => {
     const j = e.target.closest('[data-jump]');
+    if (e.target.closest('#nav-back')) { history.back(); return; }
+    if (e.target.closest('#nav-top')) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (j) { e.preventDefault(); const t = document.getElementById(j.dataset.jump);
-      if (t) t.scrollIntoView(); else if (j.dataset.jump.startsWith('l-') && current && current !== 'map') location.hash = '#' + current + '/' + j.dataset.jump.slice(2);
+      if (t) { const h = '#' + current + (curLesson ? '/' + curLesson : '') + '/' + j.dataset.jump; if (location.hash === h) t.scrollIntoView({ behavior: 'smooth' }); else location.hash = h; } else if (j.dataset.jump.startsWith('l-') && current && current !== 'map') location.hash = '#' + current + '/' + j.dataset.jump.slice(2);
       return; }
     const go = e.target.closest('[data-goto]');
-    if (go) pendingJump = go.dataset.goto;
+    if (go) { e.preventDefault(); const h = (go.getAttribute('href') || '#map') + '/' + go.dataset.goto; if (location.hash === h) { const t = document.getElementById(go.dataset.goto); if (t) t.scrollIntoView({ behavior: 'smooth' }); } else location.hash = h; return; }
     const lt = e.target.closest('[data-labtutor]');
     if (lt) { if (tutorSend) tutorSend(lt.dataset.labtutor); return; }
     const cp = e.target.closest('[data-copy]');
@@ -427,7 +472,7 @@
     const hits = INDEX.filter(x => x.text.includes(q)).sort((a, b) => (b.l.title.toLowerCase().includes(q) ? 1 : 0) - (a.l.title.toLowerCase().includes(q) ? 1 : 0)).slice(0, 8);
     out.innerHTML = hits.length ? hits.map(x => `<li><a href="#${x.st.id}/${x.l.id}"><b>${esc(x.l.title)}</b><small>Chapter ${x.i} · ${esc(x.st.short || x.st.title)}</small></a></li>`).join('') : '<li class="none">No lesson mentions that.</li>';
   });
-  window.addEventListener('hashchange', () => { route(false); const q = $('#rail-q'); if (q && q.value) { q.value = ''; $('#rail-hits').innerHTML = ''; document.body.classList.remove('searching'); } });
+  window.addEventListener('hashchange', () => { route(false, true); const q = $('#rail-q'); if (q && q.value) { q.value = ''; $('#rail-hits').innerHTML = ''; document.body.classList.remove('searching'); } });
 
   // Markdown export gets the checklist with the viewer's ticks.
   addEventListener('claude:export', e => {
