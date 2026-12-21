@@ -1,0 +1,167 @@
+{
+ "title": "Las reglas",
+ "pills": [
+  "El estándar",
+  "una lista de verificación",
+  "24 reglas"
+ ],
+ "lede": "Todo el estándar como una lista. Marca las reglas que hoy se cumplen en tu equipo, no las que piensas cumplir. Empieza por la regla de número más bajo que no puedas marcar.",
+ "sections": [
+  {
+   "id": "checklist",
+   "small": "Evalúa a tu equipo",
+   "title": "Veinticuatro reglas",
+   "blocks": [
+    {
+     "rules": "list"
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "small": "Cómo leerla",
+   "title": "Qué es la lista, y qué no es",
+   "blocks": [
+    {
+     "ul": [
+      "<strong>La mayor parte la hacen las máquinas.</strong> Una persona actúa en las reglas 1, 2, 6, 8, 9 y en las decisiones a las que llevan las demás. El resto lo hacen cumplir el pipeline, las credenciales o los propios agentes.",
+      "<strong>Las tres últimas se aplican solo a algunos productos.</strong> Déjalas sin marcar si no son tu caso.",
+      "<strong>Es una propuesta.</strong> Ningún equipo ha trabajado todavía con este estándar, y los umbrales que contiene son puntos de partida para corregir con tus propios resultados."
+     ]
+    }
+   ]
+  }
+ ],
+ "rules": {
+  "kept": "{n} de {m} reglas cumplidas",
+  "taught": "Se enseña en",
+  "groups": [
+   {
+    "title": "Todo cambio",
+    "note": "Siete reglas para todo lo que está cambiando.",
+    "items": [
+     {
+      "t": "Nada se construye sin una especificación escrita cuyas comprobaciones se puedan correr. Cada pregunta que deja abierta la responde una persona antes de la construcción.",
+      "lesson": "building/slices"
+     },
+     {
+      "t": "Todo cambio tiene una persona con nombre que responde por él. Un agente nunca es esa persona.",
+      "lesson": "quality/review"
+     },
+     {
+      "t": "El nivel de riesgo tiene un piso calculado a partir de lo que toca el cambio. Su autor puede subirlo y nunca puede bajarlo.",
+      "lesson": "quality/review"
+     },
+     {
+      "t": "El agente constructor escribe las pruebas, incluidas las de llamadas simultáneas y de fallos a medio camino, y muestra que fallan cuando el código se rompe a propósito.",
+      "lesson": "algorithms/aitdd"
+     },
+     {
+      "t": "Un pipeline automatizado corre las pruebas, las comprobaciones de seguridad y un escaneo de secretos en cada cambio. Nadie puede saltárselo.",
+      "lesson": "quality/delivery"
+     },
+     {
+      "t": "Un modelo que no escribió el cambio lo revisa en frío. El responsable lee los hallazgos y acepta el cambio con su nombre.",
+      "lesson": "quality/review"
+     },
+     {
+      "t": "Los lanzamientos son escalonados y reversibles. Donde el canal no puede escalonarse, el lanzamiento primero se congela y pasa un periodo de observación.",
+      "lesson": "quality/deploys"
+     }
+    ]
+   },
+   {
+    "title": "Los cambios sensibles añaden",
+    "note": "Dos más, donde un error es costoso o no se puede deshacer.",
+    "items": [
+     {
+      "t": "Una persona lee el plan, aprueba las pruebas y las bloquea antes de la construcción. Se escriben notas de amenazas.",
+      "lesson": "algorithms/aitdd"
+     },
+     {
+      "t": "Una segunda persona que no escribió el cambio revisa cada línea y lo aprueba. La revisión de un modelo nunca sustituye a esa persona.",
+      "lesson": "quality/review"
+     }
+    ]
+   },
+   {
+    "title": "Lo que está en ejecución",
+    "note": "Ocho reglas para lo que está en producción y no se está cambiando.",
+    "items": [
+     {
+      "t": "Todo lo que está en ejecución está en una lista con un responsable. Lo que no tiene responsable se apaga, junto con sus datos y claves.",
+      "lesson": "security/breach"
+     },
+     {
+      "t": "Las personas, los agentes, las cuentas de servicio y los pipelines tienen el mínimo acceso que su trabajo necesita. Los límites son credenciales, nunca instrucciones. Los respaldos están fuera del alcance de cualquier cosa que pueda borrar producción.",
+      "lesson": "security/agentsec"
+     },
+     {
+      "t": "La configuración, los flags, los permisos y los comandos de operador siguen la misma ruta escalonada que el código. Una corrección urgente primero revierte y se revisa dentro de dos días hábiles.",
+      "lesson": "quality/deploys"
+     },
+     {
+      "t": "Las dependencias y las herramientas son cambios: con versión fijada, sin fusión automática, con un periodo de espera. Un parche crítico tiene un responsable y una fecha límite.",
+      "lesson": "security/supply"
+     },
+     {
+      "t": "Producción se vigila contra objetivos escritos y cada alerta llega a una persona con nombre.",
+      "lesson": "quality/observe"
+     },
+     {
+      "t": "La recuperación se ensaya y se cronometra cada trimestre, junto con una revisión de quién tiene qué acceso.",
+      "lesson": "architecture/failure"
+     },
+     {
+      "t": "Una advertencia creíble recibe una decisión en un día. Todo incidente termina como una prueba, una regla o un permiso retirado, y a las personas perjudicadas se les avisa y se les repara el daño.",
+      "lesson": "security/ahead"
+     },
+     {
+      "t": "Hay una vía pública para reportar una vulnerabilidad, con un tiempo de respuesta declarado.",
+      "lesson": "security/ahead"
+     }
+    ]
+   },
+   {
+    "title": "Agentes",
+    "note": "Cuatro reglas sobre cómo se operan los agentes.",
+    "items": [
+     {
+      "t": "El trabajo llega a un agente como un paquete: un resultado, una comprobación, un alcance declarado, ninguna decisión abierta y un presupuesto con una parada.",
+      "lesson": "ai/agentic"
+     },
+     {
+      "t": "Un solo agente escribe a la vez en un conjunto dado de archivos, y el informe de un agente es una afirmación hasta que su evidencia la haya vuelto a correr otra cosa.",
+      "lesson": "quality/gaming"
+     },
+     {
+      "t": "Cuatro disparadores envían una decisión a una persona con nombre: significado, riesgo, acceso y todo lo que no se puede deshacer. Mientras se espera, lo predeterminado es detenerse. La falta de respuesta nunca es un sí.",
+      "lesson": "orientation/cycle"
+     },
+     {
+      "t": "Un hallazgo visto dos veces se convierte en una comprobación permanente.",
+      "lesson": "quality/review"
+     }
+    ]
+   },
+   {
+    "title": "Solo donde se aplica",
+    "note": "Tres reglas para productos y tipos de trabajo particulares.",
+    "items": [
+     {
+      "t": "Donde puede moverse dinero o datos irreemplazables: topes permanentes y una pausa probada.",
+      "lesson": "quality/observe"
+     },
+     {
+      "t": "Donde el producto tiene una funcionalidad de IA: un contrato escrito de lo que puede decir y hacer, medido con evals que incluyen entradas hostiles.",
+      "lesson": "ai/aisec"
+     },
+     {
+      "t": "Para trabajo de producto nuevo: una apuesta de una página con el problema, un número, tiempo fijo y una razón para detenerse; evidencia de usuarios cada semana; una decisión registrada al final.",
+      "lesson": "product/define"
+     }
+    ]
+   }
+  ]
+ }
+}

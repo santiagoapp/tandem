@@ -11,7 +11,7 @@ const KEY = 'engineer-route.v1';   // saved progress, shared with the curriculum
 type Booted = { w: Record<string, any>; idx: Index; state: State; save(): void };
 let booted: Promise<Booted> | null = null, bootedLocale = '';
 
-function boot(locale: string): Promise<Booted> {
+export function boot(locale: string): Promise<Booted> {
   if (booted && bootedLocale === locale) return booted;
   bootedLocale = locale;
   booted = Promise.all([fetch(`${BASE}/catalogs/${locale}.json`).then(r => r.json()), import(`@/lib/curriculum/${locale}.json`)]).then(([catalogs, idx]) => {
@@ -24,7 +24,7 @@ function boot(locale: string): Promise<Booted> {
   return booted;
 }
 
-export default function LegacyView({ html, locale, rulesKept }: { html: string; locale: string; rulesKept?: string }) {
+export default function LegacyView({ html, locale }: { html: string; locale: string }) {
   const ref = useRef<HTMLDivElement>(null), router = useRouter();
   useEffect(() => {
     let alive = true; const root = ref.current; if (!root) return;
@@ -36,20 +36,17 @@ export default function LegacyView({ html, locale, rulesKept }: { html: string; 
       if (h.startsWith(BASE + '/' + locale + '/')) { e.preventDefault(); const u = new URL(h, location.href); router.push(u.pathname.slice(BASE.length) + u.hash); return; }
       if (h.startsWith('#') && h.includes('/') && rt) { const t = hrefFor(h.slice(1), locale, rt.idx); if (t) { e.preventDefault(); location.assign(t); } }
     };
-    const score = () => { const boxes = [...root.querySelectorAll<HTMLInputElement>('input[data-ck]')], b = root.querySelector('#std-score b'); if (b && rulesKept) b.textContent = rulesKept.replace('{n}', String(boxes.filter(x => x.checked).length)).replace('{m}', String(boxes.length)); };
-    const onChange = (e: Event) => { const t = e.target as HTMLInputElement; if (!rt || !t.dataset || !t.dataset.ck) return; rt.state.done[t.dataset.ck] = t.checked; rt.save(); score(); };
-    document.addEventListener('click', onClick); root.addEventListener('change', onChange);
+    document.addEventListener('click', onClick);
     boot(locale).then(r => { if (!alive) return; rt = r;
       root.querySelectorAll<HTMLElement>('[data-demo]').forEach(el => {
         const fn = r.w.PATH_DEMOS[el.dataset.demo || '']; if (!fn) { el.remove(); return; }
         try { const c = fn(el, { state: r.state, save: r.save, stages: r.idx.chapters, progress: () => [0, 1], axes: [] }); if (typeof c === 'function') cleanups.push(c); } catch { el.remove(); }
       });
       harden(root);
-      root.querySelectorAll<HTMLInputElement>('input[data-ck]').forEach(b => { b.checked = !!r.state.done[b.dataset.ck || '']; }); score();
       setToc([...root.querySelectorAll('section.block[id]')].map(s => { const h = s.querySelector('h2'); return { id: s.id, label: h ? [...h.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim() : '' }; }).filter(x => x.label));
       if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
     });
-    return () => { alive = false; cleanups.forEach(f => { try { f(); } catch { /* ignore */ } }); document.removeEventListener('click', onClick); root.removeEventListener('change', onChange); setToc([]); };
-  }, [html, locale, rulesKept, router]);
+    return () => { alive = false; cleanups.forEach(f => { try { f(); } catch { /* ignore */ } }); document.removeEventListener('click', onClick); setToc([]); };
+  }, [html, locale, router]);
   return <div ref={ref} style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: html }} />;
 }

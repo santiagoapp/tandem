@@ -1,0 +1,167 @@
+{
+ "title": "The rules",
+ "pills": [
+  "The standard",
+  "a checklist",
+  "24 rules"
+ ],
+ "lede": "The whole standard as a list. Tick the rules that are true of your team today, not the ones you intend. Start with the lowest-numbered rule you cannot tick.",
+ "sections": [
+  {
+   "id": "checklist",
+   "small": "Check your team",
+   "title": "Twenty-four rules",
+   "blocks": [
+    {
+     "rules": "list"
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "small": "How to read it",
+   "title": "What the list is, and is not",
+   "blocks": [
+    {
+     "ul": [
+      "<strong>Most of it is done by machines.</strong> A person acts in rules 1, 2, 6, 8, 9 and in the decisions the others lead to. The rest is enforced by the pipeline, by credentials or by the agents themselves.",
+      "<strong>The last three apply only to some products.</strong> Leave them unticked if they are not yours.",
+      "<strong>It is a proposal.</strong> No team has yet worked to this standard, and the thresholds in it are starting points to correct with your own results."
+     ]
+    }
+   ]
+  }
+ ],
+ "rules": {
+  "kept": "{n} of {m} rules kept",
+  "taught": "Taught in",
+  "groups": [
+   {
+    "title": "Every change",
+    "note": "Seven rules for whatever is changing.",
+    "items": [
+     {
+      "t": "Nothing is built without a written spec whose checks can be run. Every question it leaves open is answered by a person before the build.",
+      "lesson": "building/slices"
+     },
+     {
+      "t": "Every change has a named person who answers for it. An agent is never that person.",
+      "lesson": "quality/review"
+     },
+     {
+      "t": "The risk tier has a floor computed from what the change touches. Its author may raise it and can never lower it.",
+      "lesson": "quality/review"
+     },
+     {
+      "t": "The building agent writes the tests, including for simultaneous calls and for failures part-way, and shows that they fail when the code is broken on purpose.",
+      "lesson": "algorithms/aitdd"
+     },
+     {
+      "t": "An automated pipeline runs the tests, the security checks and a scan for secrets on every change. Nobody can skip it.",
+      "lesson": "quality/delivery"
+     },
+     {
+      "t": "A model that did not write the change reviews it cold. The owner reads the findings and accepts the change by name.",
+      "lesson": "quality/review"
+     },
+     {
+      "t": "Releases are staged and reversible. Where the channel cannot be staged, the release is frozen and soaked first.",
+      "lesson": "quality/deploys"
+     }
+    ]
+   },
+   {
+    "title": "Sensitive changes add",
+    "note": "Two more, where a mistake is costly or cannot be undone.",
+    "items": [
+     {
+      "t": "A person reads the plan, approves the tests and locks them before the build. Threat notes are written.",
+      "lesson": "algorithms/aitdd"
+     },
+     {
+      "t": "A second person who did not write the change reviews every line and approves it. A model's review never stands in for that person.",
+      "lesson": "quality/review"
+     }
+    ]
+   },
+   {
+    "title": "What is running",
+    "note": "Eight rules for what is live and not being changed.",
+    "items": [
+     {
+      "t": "Everything running is on a list with an owner. What has no owner is switched off, with its data and keys.",
+      "lesson": "security/breach"
+     },
+     {
+      "t": "People, agents, service accounts and pipelines have the least access their job needs. Limits are credentials, never instructions. Backups are out of reach of anything that can delete production.",
+      "lesson": "security/agentsec"
+     },
+     {
+      "t": "Configuration, flags, permissions and operator commands take the same staged path as code. An urgent fix reverts first and is reviewed within two working days.",
+      "lesson": "quality/deploys"
+     },
+     {
+      "t": "Dependencies and tools are changes: pinned, no automatic merging, a cooling-off period. A critical patch has an owner and a deadline.",
+      "lesson": "security/supply"
+     },
+     {
+      "t": "Production is watched against written targets and every alert reaches a named person.",
+      "lesson": "quality/observe"
+     },
+     {
+      "t": "Recovery is rehearsed and timed every quarter, together with a review of who holds which access.",
+      "lesson": "architecture/failure"
+     },
+     {
+      "t": "A credible warning gets a decision within a day. Every incident ends as a test, a rule or a removed permission, and the people harmed are told and put right.",
+      "lesson": "security/ahead"
+     },
+     {
+      "t": "There is a public way to report a vulnerability, with a stated response time.",
+      "lesson": "security/ahead"
+     }
+    ]
+   },
+   {
+    "title": "Agents",
+    "note": "Four rules for how agents are run.",
+    "items": [
+     {
+      "t": "Work reaches an agent as a packet: one outcome, one check, a declared scope, no open decisions, and a budget with a stop.",
+      "lesson": "ai/agentic"
+     },
+     {
+      "t": "One agent writes to a given set of files at a time, and an agent's report is a claim until its evidence has been re-run by something else.",
+      "lesson": "quality/gaming"
+     },
+     {
+      "t": "Four triggers send a decision to a named person: meaning, risk, access, and anything that cannot be undone. While waiting, the default is to stop. No answer is never a yes.",
+      "lesson": "orientation/cycle"
+     },
+     {
+      "t": "A finding seen twice becomes a permanent check.",
+      "lesson": "quality/review"
+     }
+    ]
+   },
+   {
+    "title": "Only where it applies",
+    "note": "Three rules for particular products and kinds of work.",
+    "items": [
+     {
+      "t": "Where money or irreplaceable data can move: standing caps and a tested pause.",
+      "lesson": "quality/observe"
+     },
+     {
+      "t": "Where the product has an AI feature: a written contract for what it may say and do, measured with evals that include hostile inputs.",
+      "lesson": "ai/aisec"
+     },
+     {
+      "t": "For new product work: a one-page bet with the problem, one number, fixed time and a reason to stop; evidence from users every week; a recorded decision at the end.",
+      "lesson": "product/define"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -16,15 +16,15 @@ const runtime = (locale: Locale) => { let p = cache.get(locale); if (!p) { p = b
 
 export async function renderPage(locale: Locale, page: Page) {
   const { w, idx } = await runtime(locale);
-  return transform(render(w, page, { done: {}, skill: {}, quiz: {} }, idx), locale, idx);
+  return transform(render(w, page), locale, idx);
 }
 export async function site(locale: Locale) {
-  const { w, idx } = await runtime(locale);
-  return { version: w.TANDEM.version as string, date: w.TANDEM.date as string, rules: (w.PATH_METHOD.RULES as unknown[]).length, idx };
+  const { idx } = await runtime(locale);
+  return { idx };
 }
 // The overview: four fragments of text with diagrams in them, kept from the original overview.
 export async function homeHtml(locale: Locale) {
-  const { idx } = await runtime(locale), s = await site(locale), h = (await import(`../messages/${locale}/home.json`)).default as Record<string, string>;
-  const hero = h.hero.replace('{version}', s.version).replace('{date}', s.date).replace('{chapters}', String(idx.chapters.length)).replace('{lessons}', String(idx.chapters.reduce((a, c) => a + c.lessons.length, 0)));
+  const { idx } = await runtime(locale), h = (await import(`../messages/${locale}/home.json`)).default as Record<string, string>;
+  const hero = h.hero.replace('{chapters}', String(idx.chapters.length)).replace('{lessons}', String(idx.chapters.reduce((a, c) => a + c.lessons.length, 0)));
   return transform(hero + h.cycle + h.method + h.product, locale, idx);
 }

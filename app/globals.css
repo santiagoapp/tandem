@@ -756,3 +756,12 @@ table.matrix .rowbtn { all: unset; cursor: pointer; font-weight: 500; } table.ma
 .mx { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: middle; }
 .mx.d2 { background: var(--ink); } .mx.d1 { border: 2px solid var(--ink); } .mx.d0 { border: 1.5px dashed #C7C7CC; opacity: .7; }
 .vd.stC { background: var(--good); color: #fff; } .vd.stN { background: var(--signal); color: #fff; } .vd.stP { background: #E8E8ED; color: var(--ink); } .vd.stO { background: none; border: 1.5px solid #C7C7CC; color: var(--muted); }
+
+/* ---------- the checklist and the texts to copy ---------- */
+.rulebook { display: grid; gap: 22px; } .rgroup h3 { margin: 0 0 2px; } .rgroup .src { margin: 0 0 10px; }
+ol.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+ol.checks label { display: grid; grid-template-columns: 22px 30px 1fr; gap: 10px; align-items: start; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+ol.checks input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--signal); } ol.checks .rn { font: 700 15px var(--mono); color: var(--muted); }
+ol.checks a.taught { display: block; font-size: 13px; color: var(--muted); margin-top: 3px; }
+.rulebook .score { font-size: 17px; margin: 0; }
+figure.copytext { margin: 4px 0; } figure.copytext figcaption { font: 600 13px var(--body, inherit); margin-bottom: 6px; } figure.copytext pre { white-space: pre-wrap; }

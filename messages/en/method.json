@@ -1,0 +1,339 @@
+{
+ "title": "The method",
+ "pills": [
+  "The standard",
+  "people and agents",
+  "ten stages"
+ ],
+ "lede": "A working method for a team and its agents. It says who answers for a change, how much attention each change gets, what the team attends, what gets written down, and what is measured. Everything a machine can do is automatic. People are kept for the points where a judgment is needed or someone has to answer for the result.",
+ "sections": [
+  {
+   "id": "why",
+   "small": "Why",
+   "title": "What changed underneath the old methods",
+   "blocks": [
+    {
+     "p": "Scrum, Kanban and the rest were designed when writing code was the slow, expensive step. They ration building. With agents, building takes minutes. The slow steps are now on either side of it: deciding what is worth building, and proving that what came back is right and safe."
+    },
+    {
+     "p": "Tandem rations those two instead. It keeps a person where a decision or a judgment is needed, and gets everyone out of the way everywhere else. A meeting that only reports status is gone, because the tools can report it. A check a machine can run is run by a machine, on every change."
+    }
+   ]
+  },
+  {
+   "id": "cycle",
+   "small": "The cycle",
+   "title": "Ten stages, and who acts at each",
+   "blocks": [
+    {
+     "p": "Every change goes round the same cycle. The diagram shows what happens at each stage; the table under it shows who acts, and what a sensitive change adds."
+    },
+    {
+     "demo": "legacy:aiCycle"
+    },
+    {
+     "table": {
+      "head": [
+       "Stage",
+       "On an ordinary change",
+       "A sensitive change adds"
+      ],
+      "rows": [
+       [
+        "<strong>1&nbsp;·&nbsp;Spec</strong>",
+        "The owner writes what is wanted as checks that can be run. An agent attacks the draft. Every question the spec leaves open is answered by a person before the build.",
+        "The second person reads it."
+       ],
+       [
+        "<strong>2&nbsp;·&nbsp;Plan</strong>",
+        "An agent plans and cuts the work to fit. Nobody reads the plan unless it adds a dependency, a data flow or a permission.",
+        "A person reads the plan."
+       ],
+       [
+        "<strong>3&nbsp;·&nbsp;Tests</strong>",
+        "The building agent writes the tests, including for simultaneous calls and for failures part-way, and proves them by breaking the code on purpose. Nobody approves them.",
+        "The second person approves the tests and locks them before the build. Threat notes are written; an agent drafts them."
+       ],
+       [
+        "<strong>4&nbsp;·&nbsp;Build</strong>",
+        "Agents build in a sandbox with the least access the task needs.",
+        ""
+       ],
+       [
+        "<strong>5&nbsp;·&nbsp;Gates</strong>",
+        "An automated pipeline nobody can skip: tests, security checks and a scan for secrets.",
+        ""
+       ],
+       [
+        "<strong>6&nbsp;·&nbsp;Cold&nbsp;review</strong>",
+        "A model that did not write the change reviews it without the builder's context. One review is a sample, not proof.",
+        ""
+       ],
+       [
+        "<strong>7&nbsp;·&nbsp;Accept</strong>",
+        "The owner reads the findings and accepts the change by name.",
+        "The second person reviews every line and approves. The author is never the approver."
+       ],
+       [
+        "<strong>8&nbsp;·&nbsp;Release</strong>",
+        "Staged and reversible, automatically. Where the release channel cannot be staged, the release is frozen and soaked first.",
+        "What cannot be reversed is capped, pausable and rehearsed."
+       ],
+       [
+        "<strong>9&nbsp;·&nbsp;Observe</strong>",
+        "Production is watched against written targets, and every alert reaches a named person.",
+        ""
+       ],
+       [
+        "<strong>10&nbsp;·&nbsp;Decide</strong>",
+        "A recorded decision: keep, change or remove. This is also the acceptance of the work.",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "p": "<strong>On an ordinary change a person acts at two points:</strong> writing the spec, and accepting the result. On a sensitive change a person acts at four: the spec, the plan, the tests and the acceptance. In both cases a person also records the decision when the work ends, not on every change."
+    },
+    {
+     "p": "<strong>The spec decides.</strong> No later stage rescues a loose spec, and the defects that survive a good process are usually questions the spec left open. Time spent answering them is the best-spent time in the cycle."
+    }
+   ]
+  },
+  {
+   "id": "loops",
+   "small": "The shape",
+   "title": "Three loops, one inside the next",
+   "blocks": [
+    {
+     "demo": "legacy:threeLoops"
+    }
+   ]
+  },
+  {
+   "id": "tiers",
+   "small": "Attention",
+   "title": "Four risk tiers",
+   "blocks": [
+    {
+     "p": "A person's attention is the scarcest thing in the system, so it is spent by risk. Tier 0 and Tier 1 are ordinary changes. Tier 2 and Tier 3 are sensitive changes. The pipeline computes the floor of the tier from the files a change touches."
+    },
+    {
+     "demo": "legacy:tiers"
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "small": "People",
+   "title": "Who answers for what",
+   "blocks": [
+    {
+     "ul": [
+      "<strong>The owner.</strong> Every change has a named person who answers for it, from the spec to production. They write the spec, direct the agents, read the findings and accept the result. An agent is never that person.",
+      "<strong>The second person.</strong> A sensitive change has a second person, independent of the author, who approves the tests and reviews every line. A model's review never stands in for them.",
+      "<strong>The owner of a duty.</strong> Each standing duty of <a href=\"/watch/\">the watch</a> has a named owner, and so does everything that is running.",
+      "<strong>Agents</strong> answer for nothing. They do most of the typing: planning, building, testing, reviewing. Each has its own narrow identity and the least access its job needs."
+     ]
+    },
+    {
+     "p": "There are no fixed roles and no job titles here. Ownership follows the change, the code and the duty. One person may own many things; the only limit is that on a sensitive change the author and the approver are different people."
+    }
+   ]
+  },
+  {
+   "id": "rhythm",
+   "small": "Rhythm",
+   "title": "What the team attends",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "When",
+       "What",
+       "How"
+      ],
+      "rows": [
+       [
+        "Weekly",
+        "Users and a demo",
+        "Evidence from real users reaches the team, and running software is shown. Never slides."
+       ],
+       [
+        "Weekly, small",
+        "A sample of what nobody read",
+        "A person reads a few changes that merged without a line-by-line review. This check is unproven: it exists to find out whether merging that way is safe. Keep it small."
+       ],
+       [
+        "Quarterly",
+        "The watch is rehearsed",
+        "Who holds which access, a timed restore, and the caps and the pause where money can move."
+       ],
+       [
+        "When the work ends",
+        "A decision",
+        "Keep, change or remove, written down by the owner."
+       ],
+       [
+        "When a warning arrives",
+        "A decision within a day",
+        "Pause, cap, or a written reason not to."
+       ],
+       [
+        "After an incident",
+        "A review without blame",
+        "It ends as a test, a rule or a removed permission, and the people harmed are told and put right."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "<strong>The fast lane.</strong> An urgent fix does not wait: revert first, review after. A named person declares it, never an agent. The change is the smallest that stops the harm, the full review happens within two working days, and each use is counted."
+    },
+    {
+     "p": "<strong>What is not here.</strong> No daily check-in, no weekly written report, no retrospective meeting, no estimation in points and no sprint commitment. Status is a page generated from the tools. Lessons are kept by a rule instead of a meeting: a finding seen twice becomes a permanent check."
+    },
+    {
+     "p": "<strong>Bets, for new product work only.</strong> When the question is whether to build something at all, the work is committed as a bet: one page with the problem and its evidence, one number, fixed time with variable scope, and the result that would stop the work. Bets do not fit migrations, replacements, fixes or maintenance. For a migration: list what exists, run old and new side by side, and move people in groups. Cutting scope never removes what users already have."
+    }
+   ]
+  },
+  {
+   "id": "records",
+   "small": "Records",
+   "title": "What gets written down, and by whom",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Written by a person",
+       "Drafted by an agent, signed by a person",
+       "Produced automatically"
+      ],
+      "rows": [
+       [
+        "<strong>The spec</strong>: checks that can be run, the risk tier, and every decision the agent would otherwise make silently.",
+        "<strong>The decision record</strong>, when the design changes: ten lines on why it was built this way.",
+        "<strong>The evidence trail</strong> for every change: its spec, tests, pipeline run, review and deploy."
+       ],
+       [
+        "<strong>The bet</strong>, for new product work.",
+        "<strong>Threat notes</strong>, on sensitive changes.",
+        "<strong>The register</strong> of what is running and who owns it."
+       ],
+       [
+        "<strong>The decision</strong> at the end.",
+        "<strong>The runbook</strong>: how to pause, inspect and recover. The rehearsal proves it.",
+        "<strong>The run ledger</strong>: packets, attempts, costs and every ruling a person made."
+       ],
+       [
+        "<strong>The rules file</strong> for the agents. Short: only what an agent cannot find out for itself.",
+        "<strong>The output contract</strong>, where the product has an AI feature.",
+        "<strong>The findings ledger</strong>: every finding, and the check it became."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "There is no separate handover package. The register, the runbook and the evidence trail are the handover."
+    }
+   ]
+  },
+  {
+   "id": "numbers",
+   "small": "Numbers",
+   "title": "What is measured",
+   "blocks": [
+    {
+     "p": "These are computed from the tools. Nobody meets to read them; a person looks when one moves."
+    },
+    {
+     "table": {
+      "head": [
+       "Number",
+       "What it tells you"
+      ],
+      "rows": [
+       [
+        "Lead time",
+        "From spec to proven on main. The same day for an ordinary change, under two days for a sensitive one."
+       ],
+       [
+        "Deploy frequency",
+        "How often main reaches users, by release channel."
+       ],
+       [
+        "Change failure rate",
+        "The share of releases that needed a fix or a rollback."
+       ],
+       [
+        "Time to restore",
+        "From something breaking to it working again."
+       ],
+       [
+        "The review queue",
+        "Changes waiting for a person. This is the limit on work in progress: when it passes two per reviewer, building stops and reviewing starts."
+       ],
+       [
+        "Waiting for a person",
+        "The part of lead time a change spent waiting for a decision or an acceptance. Usually the largest part, and the first place to look when work is slow."
+       ],
+       [
+        "Escaped findings",
+        "Findings caught later than the stage that should have caught them. This says whether the checks work."
+       ],
+       [
+        "The bet's number",
+        "For new product work only: the one number the bet was made on."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "time",
+   "small": "Time",
+   "title": "People are the slow part, on purpose",
+   "blocks": [
+    {
+     "p": "Code generation is no longer what a change waits for. Machines account for under an hour of an ordinary change, and a person for about an hour more. That is the design: a person's time is spent where a decision or a judgment is needed, and nowhere else."
+    },
+    {
+     "demo": "legacy:cycleTime"
+    },
+    {
+     "link": {
+      "href": "/estimate/",
+      "small": "For whoever plans the work",
+      "title": "Estimate a project",
+      "text": "From a count of changes by risk tier to time, cost and whose hours they are."
+     }
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "small": "Next",
+   "title": "The other two parts",
+   "blocks": [
+    {
+     "link": {
+      "href": "/agents/",
+      "small": "How the work is handed out",
+      "title": "Agents at work",
+      "text": "How work is cut to fit an agent, why a report is only a claim, and the four triggers that send a decision to a person."
+     }
+    },
+    {
+     "link": {
+      "href": "/watch/",
+      "small": "What is already running",
+      "title": "The watch",
+      "text": "The standing duties over everything that is live and not being changed. Most real losses happen there."
+     }
+    }
+   ]
+  }
+ ]
+}

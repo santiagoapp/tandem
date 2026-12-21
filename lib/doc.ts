@@ -1,10 +1,10 @@
 // The chapters written as structured text (messages/<locale>/<name>.json) rather than as legacy code.
 import { BASE, type Locale } from '@/i18n/routing';
 
-export type Block = { p: string } | { ul: string[] } | { table: { head: string[]; rows: string[][] } } | { link: { href: string; small: string; title: string; text: string } } | { demo: string };
+export type Block = { p: string } | { ul: string[] } | { table: { head: string[]; rows: string[][] } } | { link: { href: string; small: string; title: string; text: string } } | { pre: { title: string; text: string } } | { rules: string } | { demo: string };
 export type Section = { id: string; small: string; title: string; blocks: Block[] };
 export type Doc = { title: string; pills: string[]; lede: string; sections: Section[]; [extra: string]: unknown };
-export const DOCS = ['scope', 'project', 'costs', 'compare'] as const;
+export const DOCS = ['scope', 'method', 'agents', 'watch', 'project', 'costs', 'rules', 'compare'] as const;
 export type DocName = (typeof DOCS)[number];
 
 // Links inside the text are written "/page/#section". Give them the site's base path and the reader's language.

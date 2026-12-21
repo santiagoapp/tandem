@@ -5,20 +5,20 @@ Tandem is an open standard for building software with AI agents, written and mai
 ## Ways to contribute
 
 - **Report a weak point.** Something the standard gets wrong, leaves out, or cannot be checked. Open an issue with the "Weak point" template.
-- **Share a field test.** You tried a rule, a role or the whole cycle on real work. Say what happened, including what did not work. Open an issue with the "Field test" template. This is the most valuable contribution: version 2.1 has not been used by a real team.
+- **Share what happened on real work.** You tried a rule or the whole cycle with a real team. Say what happened, including what did not work. Open an issue with the "Field test" template. This is the most valuable contribution: the standard has not been used by a real team.
 - **Propose a change to the standard.** A new rule, a changed rule, a different threshold. Open an issue with the "Change proposal" template before writing anything, so the idea can be discussed first.
 - **Fix the site.** Typos, broken diagrams, layout problems, accessibility. A pull request is fine without an issue.
 - **Ask or discuss.** Use GitHub Discussions for questions and open-ended conversation.
 
 ## How changes to the standard are decided
 
-The maintainer decides what goes into the official standard. A change to a rule, a tier, a role or a stage of the cycle needs:
+The maintainer decides what goes into the official standard. A change to a rule, a tier or a stage of the cycle needs:
 
 1. An issue that states the problem and the evidence for it.
 2. Time for others to comment.
 3. The maintainer's decision, recorded on the issue.
 
-Accepted changes are released under a new version number. Anyone may fork and adapt the standard under its licence, but please do not present a modified version as the official one.
+Accepted changes are published on the site. Anyone may fork and adapt the standard under its licence, but please do not present a modified copy as the official one.
 
 ## Evidence over opinion
 
@@ -26,7 +26,7 @@ The standard asks teams to prove things. Proposals are held to the same rule. A 
 
 ## Pull requests
 
-- The site is plain HTML, CSS and JavaScript with no build step. Open `index.html` or serve the folder to check your change.
+- The site is a Next.js project. Run `npm install`, then `npm run dev` to see your change and `npm run check` to see what still needs translating.
 - Keep a pull request to one thing.
 - Check your change at a desktop width and a phone width.
 - Write in plain language. Explain a technical term the first time it appears.

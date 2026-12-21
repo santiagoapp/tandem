@@ -1,0 +1,162 @@
+{
+ "title": "La guardia",
+ "pills": [
+  "El estándar",
+  "deberes permanentes",
+  "lo que ya está en ejecución"
+ ],
+ "lede": "El ciclo rige lo que está cambiando. La guardia rige lo que ya está en ejecución. Muchos incidentes reales, y la mayor parte del dinero perdido en ellos, no involucraron ningún cambio de código: una clave que tenían demasiadas personas, una configuración enviada a todas partes a la vez, una advertencia que nadie estaba obligado a responder. Estos deberes pesan más que cualquier cosa del ciclo.",
+ "sections": [
+  {
+   "id": "duties",
+   "small": "Los deberes",
+   "title": "Deberes permanentes, cada uno con un responsable con nombre",
+   "blocks": [
+    {
+     "demo": "legacy:watch"
+    },
+    {
+     "table": {
+      "head": [
+       "Deber",
+       "Qué exige",
+       "Con qué frecuencia"
+      ],
+      "rows": [
+       [
+        "<strong>El inventario</strong>",
+        "Todo lo que está en ejecución está en una lista con un responsable: sistemas, datos, claves, dependencias, proveedores. Lo que no tiene responsable se apaga, junto con sus datos y claves.",
+        "Lo mantienen las herramientas, se lee cada trimestre"
+       ],
+       [
+        "<strong>Mínimo acceso</strong>",
+        "Las personas, los agentes, las cuentas de servicio y los pipelines tienen el mínimo acceso que su trabajo necesita. Los límites son credenciales, nunca instrucciones. Los respaldos están fuera del alcance de cualquier cosa que pueda borrar producción.",
+        "Se vuelve a justificar cada trimestre"
+       ],
+       [
+        "<strong>Todo lo que altera producción</strong>",
+        "La configuración, los flags, los permisos y los comandos de operador siguen la misma ruta escalonada que el código.",
+        "En cada cambio de ese tipo"
+       ],
+       [
+        "<strong>La cadena de suministro</strong>",
+        "Las dependencias y las herramientas son cambios: con versión fijada, sin fusión automática, con un periodo de espera. Un parche crítico tiene un responsable y una fecha límite.",
+        "En cada actualización"
+       ],
+       [
+        "<strong>Objetivos y alertas</strong>",
+        "Producción se vigila contra objetivos escritos, y cada alerta llega a una persona con nombre.",
+        "Todo el tiempo"
+       ],
+       [
+        "<strong>Recuperación</strong>",
+        "Restaurar desde un respaldo, revertir y trabajar sin tus propias herramientas se ensayan y se cronometran.",
+        "Se ensaya cada trimestre"
+       ],
+       [
+        "<strong>Advertencias</strong>",
+        "Una advertencia creíble sobre algo que está en producción recibe una decisión en un día: pausar, poner un tope, o una razón escrita para no hacerlo.",
+        "En un día"
+       ],
+       [
+        "<strong>Reportes de vulnerabilidades</strong>",
+        "Una vía pública para reportar una falla, con un tiempo de respuesta declarado y una persona con nombre que responde.",
+        "Siempre abierta"
+       ],
+       [
+        "<strong>Personas perjudicadas</strong>",
+        "Cuando algo sale mal, a las personas afectadas se les avisa y se les repara el daño. Sus reportes cuentan como evidencia, no como ruido.",
+        "En cada incidente"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "applies",
+   "small": "Donde se aplica",
+   "title": "Tres deberes para productos particulares",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Si",
+       "Entonces"
+      ],
+      "rows": [
+       [
+        "Puede moverse dinero o datos irreemplazables",
+        "<strong>Topes y una pausa.</strong> Límites permanentes a cuánto puede moverse, y una pausa al alcance de alguien, vigentes en todo momento y probados cada trimestre. No solo durante un lanzamiento."
+       ],
+       [
+        "El producto tiene una funcionalidad de IA",
+        "<strong>Un contrato de salida.</strong> Lo que la funcionalidad puede afirmar, prometer y hacer, y lo que debe rechazar, comprobado con evals que incluyen entradas hostiles en cada cambio."
+       ],
+       [
+        "Se envían datos de clientes o código privado a un proveedor de modelos",
+        "<strong>Condiciones acordadas primero.</strong> Qué se puede enviar, qué puede conservar el proveedor y con qué puede entrenar se resuelve antes de enviar nada."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "fast-lane",
+   "small": "Correcciones urgentes",
+   "title": "La vía rápida: primero revertir, después revisar",
+   "blocks": [
+    {
+     "p": "Escalonarlo todo no debe volver más lenta una emergencia. Cuando algo en producción está causando daño, el primer movimiento es volver al último estado bueno, y la revisión viene después."
+    },
+    {
+     "ul": [
+      "La declara una persona con nombre. Un agente nunca lo hace.",
+      "El cambio es el más pequeño que detiene el daño: una reversión, un flag apagado, un tope reducido, la pausa.",
+      "La revisión completa ocurre dentro de dos días hábiles.",
+      "Cada uso se cuenta. Una vía rápida que se usa a menudo es señal de que la ruta escalonada es demasiado lenta."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rehearsal",
+   "small": "Cada trimestre",
+   "title": "El ensayo",
+   "blocks": [
+    {
+     "p": "Una vez por trimestre los responsables de los deberes hacen tres cosas, y anotan cuánto tomó cada una."
+    },
+    {
+     "ul": [
+      "<strong>Acceso.</strong> Leer la lista de quién y qué puede llegar a producción, y quitar lo que no se pueda justificar.",
+      "<strong>Recuperación.</strong> Restaurar desde un respaldo y revertir un lanzamiento, con cronómetro.",
+      "<strong>Topes y la pausa,</strong> donde puede moverse dinero: activarlos a propósito y comprobar que aguantan."
+     ]
+    },
+    {
+     "p": "Un deber que nunca se ha ensayado es un documento, no un control."
+    }
+   ]
+  },
+  {
+   "id": "incident",
+   "small": "Cuando sale mal",
+   "title": "Después de un incidente",
+   "blocks": [
+    {
+     "p": "La revisión no busca culpables y tiene un final fijo: una prueba, una regla o un permiso retirado. Una lección que vive solo en un documento se olvidará; una lección que es una comprobación no puede olvidarse. A las personas perjudicadas se les dice qué pasó y se les repara el daño."
+    },
+    {
+     "link": {
+      "href": "/rules/",
+      "small": "Evalúa a tu equipo",
+      "title": "Las reglas",
+      "text": "Todo el estándar como una lista para marcar."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,11 +1,10 @@
 {
- "title": "Presupuesto y control de costos",
+ "title": "Costo",
  "pills": [
   "El estándar",
-  "nuevo en la versión 2.3",
   "los números son puntos de partida"
  ],
- "lede": "Cuánto cuesta un proyecto cuando los agentes hacen la construcción, cómo fijarle un presupuesto y cómo mantener el gasto bajo control mientras corre. El estimador da un número. Esta parte dice qué hacer con él.",
+ "lede": "Cuánto cuesta el trabajo cuando los agentes construyen, y cómo mantener el gasto bajo control mientras corre. El estimador da un número. Esta página dice de qué está hecho ese número y quién puede gastarlo.",
  "sections": [
   {
    "id": "structure",
@@ -16,53 +15,47 @@
      "table": {
       "head": [
        "Costo",
-       "Qué lo determina",
-       "Proporción típica",
-       "Quién lo controla"
+       "Qué lo impulsa",
+       "Proporción típica"
       ],
       "rows": [
        [
-        "<strong>La atención de las personas</strong>",
-        "Horas dedicadas a especificar, aprobar pruebas, revisar y decidir. Las fija el número de entregas verticales y sus niveles de riesgo.",
-        "La mayor parte del total",
-        "Responsable del resultado"
+        "<strong>Atención de las personas</strong>",
+        "Horas dedicadas a escribir especificaciones, aceptar cambios, revisar los sensibles y decidir. Las fija el número de entregas verticales y sus niveles de riesgo.",
+        "La mayor parte del total"
        ],
        [
         "<strong>Modelos</strong>",
-        "Tokens usados por los agentes constructores, revisores y coordinadores. Los fijan las entregas verticales, los niveles y cuántas veces se rehace el trabajo.",
-        "Un pequeño porcentaje",
-        "Constructor, dentro de la asignación de una entrega vertical"
+        "Tokens que usan los agentes constructores, revisores y coordinadores. Los fijan las entregas, los niveles y cuántas veces se rehace el trabajo.",
+        "Menos de una décima parte"
        ],
        [
         "<strong>Herramientas</strong>",
-        "Pipeline, hosting, monitoreo, licencias de agentes. Un monto mensual que no depende de lo producido.",
-        "Un pequeño porcentaje",
-        "Custodio"
+        "Pipeline, hosting, monitoreo, licencias de agentes. Un monto mensual que no depende de la producción.",
+        "Un pequeño porcentaje"
        ],
        [
         "<strong>Aseguramiento externo</strong>",
         "Auditorías y pruebas de penetración para trabajo irreversible o sensible.",
-        "Pequeña, o la partida individual más grande cuando se audita un contrato inteligente",
-        "Custodio"
+        "Pequeña, o la mayor partida individual cuando se audita un contrato inteligente"
        ],
        [
         "<strong>Reserva</strong>",
-        "Retrabajo por encima de la estimación, incidentes y un cambio de modelo o de proveedor a mitad del proyecto.",
-        "Guarda entre 15 y 25% hasta que tus propias cifras digan otra cosa",
-        "Quien paga"
+        "Retrabajo por encima de lo estimado, incidentes y un cambio de modelo o de proveedor a medio camino.",
+        "Reserva entre 15 y 25% hasta que tus propias cifras digan otra cosa"
        ]
       ]
      }
     },
     {
-     "p": "Las proporciones salen de los ejemplos del <a href=\"/estimate/\">estimador</a> y no se han medido en un equipo real. Lo útil es el patrón: el costo de un proyecto es el costo de las personas que deciden, y el precio de los modelos apenas lo mueve."
+     "p": "Las proporciones salen de los ejemplos del <a href=\"/estimate/\">estimador</a> y no se han medido en un equipo real. Lo útil es el patrón: el costo del trabajo es el costo de que las personas decidan, y el precio de los modelos apenas lo mueve."
     }
    ]
   },
   {
    "id": "drivers",
    "small": "Factores",
-   "title": "Qué hace que un proyecto cueste más",
+   "title": "Qué hace que el trabajo cueste más",
    "blocks": [
     {
      "table": {
@@ -74,23 +67,23 @@
       "rows": [
        [
         "<strong>La mezcla de niveles de riesgo</strong>",
-        "Una entrega vertical sensible toma unas tres veces la atención de una ordinaria. Una irreversible toma más de diez veces.",
+        "En el estimador, una entrega vertical sensible toma cinco veces la atención de una ordinaria. Una irreversible toma diecinueve veces.",
         "Diseña los cambios para que sean reversibles. Aísla la parte sensible para que las comprobaciones pesadas caigan sobre poco código."
        ],
        [
         "<strong>Retrabajo</strong>",
-        "Una segunda ronda repite cerca de la mitad del trabajo de una entrega vertical, y una parte mayor de su gasto en modelos.",
-        "Una especificación precisa. En el experimento en vivo, nada importó más."
+        "Una segunda ronda repite alrededor de la mitad del trabajo de una entrega vertical, y una parte mayor de su gasto en modelos.",
+        "Una especificación precisa, con cada pregunta abierta respondida por una persona antes de la construcción."
        ],
        [
-        "<strong>Esperar a las personas</strong>",
-        "Cuesta poco en salarios y la mayor parte del calendario. Un proyecto que tarda el doble retiene a su equipo el doble de tiempo.",
-        "Responde las solicitudes de decisión y las revisiones en horas. Limita las entregas verticales en curso."
+        "<strong>La espera por las personas</strong>",
+        "Cuesta poco en salarios y puede costar la mayor parte del calendario. El trabajo que tarda el doble retiene a su equipo el doble de tiempo.",
+        "Responde decisiones y revisiones en cuestión de horas. Deja de construir cuando la cola de revisión pase de dos por revisor."
        ],
        [
-        "<strong>Las comprobaciones propias del método</strong>",
-        "En el experimento en vivo, el ciclo completo usó unas tres veces el consumo de modelos de una construcción sin comprobaciones.",
-        "Nada: esto es lo que cuestan las comprobaciones. Es tres veces un número pequeño."
+        "<strong>Las comprobaciones mismas</strong>",
+        "Las pruebas, los controles y una revisión en frío usan más tiempo de modelo que la construcción sola: espera alrededor de tres veces más.",
+        "Nada: esto es lo que cuestan las comprobaciones. Es un múltiplo de un número pequeño."
        ],
        [
         "<strong>Auditorías externas</strong>",
@@ -103,92 +96,39 @@
    ]
   },
   {
-   "id": "budget",
-   "small": "Presupuestar",
-   "title": "Fijar el presupuesto de una apuesta",
-   "blocks": [
-    {
-     "p": "Una apuesta tiene una duración fija, así que la mayor parte de su presupuesto se conoce antes de cortar cualquier trabajo: la célula, durante esa cantidad de semanas. Lo que varía es cuántas entregas verticales caben."
-    },
-    {
-     "table": {
-      "head": [
-       "Partida",
-       "Cómo fijarla"
-      ],
-      "rows": [
-       [
-        "La célula",
-        "Personas × semanas × costo por semana. Lo fija la duración de la apuesta."
-       ],
-       [
-        "Asignación para modelos",
-        "Un monto por entrega vertical según su nivel, multiplicado por las entregas planificadas, más el retrabajo esperado. Los puntos de partida del estimador son $8, $30 y $120 para los Niveles 1 a 3."
-       ],
-       [
-        "Herramientas",
-        "El monto mensual por la duración de la apuesta."
-       ],
-       [
-        "Aseguramiento",
-        "Cada auditoría o prueba externa que la apuesta necesite, cotizada de antemano."
-       ],
-       [
-        "Reserva",
-        "Una proporción del total, en manos de quien paga y liberada mediante una decisión."
-       ]
-      ]
-     }
-    },
-    {
-     "p": "El presupuesto se escribe en la apuesta, junto a su número y su razón para parar. Una apuesta sin presupuesto no se puede juzgar, porque nadie puede decir si el resultado valió la pena."
-    }
-   ]
-  },
-  {
    "id": "control",
    "small": "Control",
    "title": "Mantener el gasto bajo control mientras el trabajo corre",
    "blocks": [
     {
-     "p": "Los agentes gastan dinero sin que nadie apruebe cada compra. El control viene de límites fijados de antemano en tres niveles, cada uno con una persona con nombre a la que se le pregunta cuando se alcanza."
+     "p": "Los agentes gastan dinero sin que nadie apruebe cada compra. El control viene de dos límites fijados por adelantado. Ninguno depende de que un agente elija obedecer."
     },
     {
      "table": {
       "head": [
-       "Nivel",
-       "El límite",
-       "Cuando se alcanza",
-       "Quién decide"
+       "Límite",
+       "Qué es",
+       "Cuando se alcanza"
       ],
       "rows": [
        [
-        "<strong>Paquete</strong>",
-        "Turnos, tokens y tiempo, escritos en el encargo.",
-        "El agente se detiene y hace la devolución.",
-        "El agente coordinador vuelve a cortar el trabajo; no hace falta una persona."
+        "<strong>Un presupuesto y una parada en cada paquete</strong>",
+        "Turnos, tokens y tiempo, escritos en el paquete antes de que el agente empiece.",
+        "El agente se detiene e informa al responsable del cambio. Esto es un informe, no una solicitud de decisión: el responsable vuelve a cortar el trabajo o le da un presupuesto mayor."
        ],
        [
-        "<strong>Entrega vertical</strong>",
-        "La asignación para modelos de su nivel de riesgo.",
-        "El agente coordinador se detiene y envía una solicitud de decisión.",
-        "Constructor"
-       ],
-       [
-        "<strong>Apuesta</strong>",
-        "La asignación para modelos y la reserva.",
-        "No empieza ninguna entrega vertical nueva.",
-        "Responsable del resultado; quien paga, para la reserva"
+        "<strong>Un tope de gasto en cada credencial de agente</strong>",
+        "Un monto fijado en el proveedor, sobre la credencial que usa el agente. La máquina lo hace cumplir.",
+        "El proveedor rechaza más uso y el trabajo se detiene. Solo una persona con nombre puede subir el tope."
        ]
       ]
      }
     },
     {
      "ul": [
-      "<strong>Los límites se fijan en el proveedor,</strong> como un tope de gasto sobre la credencial que usa cada agente. Una instrucción de \"mantente dentro del presupuesto\" no es un control.",
-      "<strong>El gasto se registra por ejecución</strong> en el registro de ejecución, para que el costo se pueda rastrear hasta una entrega vertical y un nivel.",
-      "<strong>Cada semana, compara lo real con lo estimado</strong> para las entregas verticales lanzadas, por nivel. Proyecta el resto a partir de tus propios promedios, no de los valores por defecto.",
-      "<strong>Mira la tendencia, no el total.</strong> Un costo creciente por entrega vertical lanzada significa que el trabajo se está cortando demasiado grande, se está encargando con muy poco detalle o se está rehaciendo."
+      "<strong>Un límite es una credencial, nunca una instrucción.</strong> Decirle a un agente que \"se mantenga dentro del presupuesto\" no es un control.",
+      "<strong>El gasto se registra por ejecución</strong> en el registro de ejecución, que escriben los agentes. El costo se puede rastrear hasta un cambio y su nivel de riesgo.",
+      "<strong>Nadie se reúne para leer el gasto.</strong> Una persona mira cuando se alcanza un tope o un paquete se detiene por su presupuesto. Un paquete que sigue alcanzando su presupuesto se cortó demasiado grande o se describió con muy poco detalle."
      ]
     }
    ]
@@ -207,29 +147,34 @@
       ],
       "rows": [
        [
-        "Uso de modelos dentro de la asignación de una entrega vertical",
-        "Nadie. Se aprobó cuando se hizo la apuesta.",
+        "Uso de modelos dentro del presupuesto de un paquete y por debajo del tope",
+        "Nadie. Se aprobó cuando se fijaron el presupuesto y el tope.",
         "El registro de ejecución"
        ],
        [
-        "Uso de modelos por encima de la asignación de una entrega vertical",
-        "Constructor",
+        "Un presupuesto mayor para un paquete",
+        "El responsable del cambio",
         "El registro de ejecución, con la razón"
        ],
        [
-        "Uso de la reserva de la apuesta",
-        "Quien paga",
-        "La apuesta"
+        "Un tope de gasto más alto en una credencial",
+        "La persona con nombre que es responsable de esa credencial",
+        "El inventario"
        ],
        [
         "Una herramienta, un modelo, un proveedor o una suscripción nuevos",
-        "Custodio",
-        "El registro de proveedores"
+        "Una persona con nombre. Un agente que necesita uno se detiene y pregunta.",
+        "El inventario"
        ],
        [
         "Una auditoría o una prueba externa",
-        "Custodio, con el Responsable del resultado",
-        "La apuesta"
+        "El responsable del cambio, con quien paga",
+        "La especificación del cambio que cubre"
+       ],
+       [
+        "Uso de la reserva",
+        "Quien paga",
+        "Una decisión registrada"
        ]
       ]
      }
@@ -245,7 +190,7 @@
    "title": "El costo de operarlo",
    "blocks": [
     {
-     "p": "El presupuesto de un proyecto se acaba. El producto sigue costando dinero, y las estimaciones que se detienen en el lanzamiento son las que dan sorpresas."
+     "p": "La construcción termina. El producto sigue costando dinero, y las estimaciones que se detienen en el lanzamiento son las que sorprenden a la gente."
     },
     {
      "table": {
@@ -256,27 +201,27 @@
       "rows": [
        [
         "Hosting y herramientas",
-        "Mensual, y crece con el uso."
+        "Mensual, crece con el uso."
        ],
        [
-        "Uso de modelos por las funciones de IA",
+        "Uso de modelos por las funcionalidades de IA",
         "Por usuario o por transacción. Pertenece al costo unitario del producto, y tiene un tope."
        ],
        [
         "La guardia",
-        "Unas pocas horas del Custodio cada semana, y un ensayo cada trimestre."
+        "Unas pocas horas cada semana, repartidas entre los responsables de sus deberes, y un ensayo cada trimestre."
        ],
        [
         "Parches y actualizaciones de dependencias",
-        "Pequeño y constante. Cada uno es un cambio que recorre el ciclo."
+        "Pequeño y constante. Cada uno es un cambio que da la vuelta al ciclo."
        ],
        [
         "Aseguramiento recurrente",
-        "Auditorías y pruebas que se repiten según un calendario o después de cambios importantes."
+        "Auditorías y pruebas repetidas según un calendario o después de cambios mayores."
        ],
        [
         "Incidentes",
-        "Impredecible. Los topes y la pausa limitan el peor caso; la reserva paga el resto."
+        "Impredecibles. Los topes y la pausa limitan el peor caso; la reserva paga el resto."
        ]
       ]
      }
@@ -290,9 +235,9 @@
    "blocks": [
     {
      "ul": [
-      "<strong>Puntos de partida.</strong> Ninguno de los montos ni de las proporciones que aparecen aquí se midió en un equipo que trabaje de esta forma.",
-      "<strong>Los precios se mueven.</strong> Los precios de los modelos y las herramientas de agentes cambian en cuestión de meses. La estructura del presupuesto durará más que cualquier número que contenga.",
-      "<strong>Tus dos primeras apuestas son la calibración.</strong> Registra las horas y el gasto reales por entrega vertical y por nivel, y luego reemplaza los valores por defecto."
+      "<strong>Puntos de partida.</strong> Ninguno de los montos o proporciones de esta página se midió en un equipo que trabaje así.",
+      "<strong>Los precios se mueven.</strong> Los precios de los modelos y las herramientas de agentes cambian en meses. La estructura del costo durará más que cualquier número dentro de ella.",
+      "<strong>Tus primeras semanas son la calibración.</strong> El registro de ejecución anota lo que gastó cada ejecución. Úsalo, junto con las horas que las personas realmente dedicaron, para reemplazar los valores por defecto."
      ]
     },
     {
@@ -300,7 +245,7 @@
       "href": "/estimate/",
       "small": "Los números",
       "title": "Estimar un proyecto",
-      "text": "Cuenta las entregas verticales por nivel de riesgo, describe la célula y obtén el tiempo, el costo y de quién son las horas."
+      "text": "Cuenta las entregas verticales por nivel de riesgo, describe el equipo y obtén el tiempo, el costo y de quién son las horas."
      }
     }
    ]

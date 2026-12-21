@@ -1,11 +1,10 @@
 {
- "title": "What other methods contain",
+ "title": "Other methods",
  "pills": [
   "Background",
-  "new in version 2.3",
   "our reading of each method"
  ],
- "lede": "To find what Tandem was missing, we listed the parts that established methods define, from waterfall to site reliability engineering, and checked each against the standard. Ten parts were missing and are added in version 2.3. Two more are only partly covered, and two are left out on purpose.",
+ "lede": "The parts that established methods define, from waterfall to site reliability engineering, set beside what Tandem does about each: what it keeps, what it leaves out and why, and where its own parts come from.",
  "sections": [
   {
    "id": "matrix",
@@ -20,81 +19,61 @@
   {
    "id": "found",
    "small": "Findings",
-   "title": "What the comparison showed",
+   "title": "What the comparison shows",
    "blocks": [
     {
      "ul": [
-      "<strong>Tandem had the delivery parts and lacked the frame around them.</strong> The methods written for managing projects, PRINCE2 and the PMBOK Guide above all, start by saying what they are for, who they apply to, and how a project begins and ends. Tandem started in the middle.",
-      "<strong>Cost was the largest gap.</strong> Every project-management method treats budget as a first-class subject. Tandem had an estimator and nothing on setting or controlling a budget.",
-      "<strong>The agile methods share Tandem's blind spots.</strong> Scrum, Kanban, Extreme Programming and Shape Up say little about scope statements, budgets, vendors or closure. They assume an organisation around them supplies those. A small team using agents often has no such organisation.",
-      "<strong>Service-management practice covers what delivery methods ignore.</strong> ITIL and site reliability engineering are where operations, incidents and vendors are treated seriously. The watch drew on them; the vendor section now does too.",
+      "<strong>Project-management methods supply the frame.</strong> PRINCE2 and the PMBOK Guide say what they are for, who they apply to, and how a project begins and ends. Tandem takes the short form of each: a scope, a start and an ending.",
+      "<strong>The agile methods assume an organisation around them.</strong> Scrum, Kanban, Extreme Programming and Shape Up say little about scope, cost, suppliers or how work ends. A small team using agents often has no such organisation, so Tandem says the minimum about each.",
+      "<strong>Service management covers what delivery methods ignore.</strong> ITIL and site reliability engineering are where operations, incidents and suppliers are treated seriously. The watch draws on them.",
+      "<strong>Much of what older methods define is reporting.</strong> Daily meetings, status reports and risk registers exist so that people can find out what is happening. When the tools record every change, that information is generated, not written.",
       "<strong>Nothing older covers agents.</strong> No method written before 2023 says how to size work for a model, check its report, or decide when it must stop and ask."
      ]
     }
    ]
   },
   {
-   "id": "added",
-   "small": "Version 2.3",
-   "title": "What was added, and what was not",
+   "id": "keeps",
+   "small": "The test applied",
+   "title": "What Tandem keeps, and what it leaves out",
    "blocks": [
+    {
+     "p": "One question decided each part: is a person's judgment or answerability needed here? What a machine can do is automatic. A meeting that only reports status is gone. What remains is where a person must decide, or must answer for the result."
+    },
     {
      "table": {
       "head": [
-       "Added in 2.3",
-       "Where",
-       "Taken mostly from"
+       "Kept from older methods",
+       "Why a person is needed"
       ],
       "rows": [
        [
-        "Scope, applicability and what is out of scope",
-        "<a href=\"/scope/\">Scope and conformance</a>",
-        "PRINCE2, the PMBOK Guide, ISO-style standards"
+        "A written spec with checks that can be run",
+        "Only a person can say what is wanted. Every question the spec leaves open is answered by a person before the build."
        ],
        [
-        "Defined terms and normative words",
-        "<a href=\"/scope/\">Scope and conformance</a>",
-        "ISO-style standards, the Scrum Guide"
+        "A named person who answers for each change",
+        "An agent can do the work. It cannot answer for it."
        ],
        [
-        "How to claim conformance",
-        "<a href=\"/scope/#conformance\">Scope and conformance</a>",
-        "ISO-style standards, PRINCE2"
+        "An independent approver, on sensitive changes only",
+        "Where a mistake is costly, a second person reviews every line. A model's review never stands in for that person."
        ],
        [
-        "A lifecycle from start to retirement",
-        "<a href=\"/project/\">Running a project</a>",
-        "Waterfall, PRINCE2"
+        "A regular review of working software, with evidence from real users",
+        "Judging whether the product is right is a judgment about people."
        ],
        [
-        "Project risks",
-        "<a href=\"/project/#risks\">Running a project</a>",
-        "PRINCE2, the PMBOK Guide"
+        "A decision when the work ends: keep, change or remove",
+        "Somebody has to answer for whether it was worth building."
        ],
        [
-        "Stakeholders and reporting",
-        "<a href=\"/project/#reporting\">Running a project</a>",
-        "The PMBOK Guide"
+        "A rehearsal of recovery, every quarter",
+        "A restore that has never been timed is a hope. People must know what to do."
        ],
        [
-        "Control of changes to scope",
-        "<a href=\"/project/#change\">Running a project</a>",
-        "PRINCE2, turned round for fixed time and variable scope"
-       ],
-       [
-        "Acceptance, handover and closure",
-        "<a href=\"/project/#acceptance\">Running a project</a>",
-        "Waterfall, PRINCE2, ITIL"
-       ],
-       [
-        "Vendors and model providers",
-        "<a href=\"/project/#vendors\">Running a project</a>",
-        "ITIL, the PMBOK Guide"
-       ],
-       [
-        "Budget and cost control",
-        "<a href=\"/costs/\">Budget and cost control</a>",
-        "The PMBOK Guide, PRINCE2"
+        "An incident review without blame",
+        "People who were harmed are told and put right, and that is a duty of a person."
        ]
       ]
      }
@@ -102,25 +81,168 @@
     {
      "table": {
       "head": [
-       "Not added",
+       "Kept, and automatic",
+       "What does it"
+      ],
+      "rows": [
+       [
+        "Tests, security checks and a scan for secrets on every change",
+        "A pipeline nobody can skip."
+       ],
+       [
+        "An independent review of every change",
+        "A cold review by a second model."
+       ],
+       [
+        "Staged, reversible release",
+        "The release pipeline."
+       ],
+       [
+        "Watching production against written targets",
+        "Monitoring, with every alert reaching a named person."
+       ],
+       [
+        "Measures of delivery and status",
+        "Computed from the tools. A person looks when one moves."
+       ],
+       [
+        "The evidence trail, the register, the run ledger and the findings ledger",
+        "Produced as the work is done."
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Left out",
        "Why"
       ],
       "rows": [
        [
-        "Skills, training and staffing",
-        "The curriculum covers skills. Hiring, pay and careers differ too much between organisations to standardise."
+        "A daily meeting",
+        "It reports status. Status is a page generated from the tools."
        ],
        [
-        "Portfolio and strategy",
-        "Choosing between products is a different decision from building one. SAFe and the PMBOK Guide cover it."
+        "A written status report",
+        "The same. It is never written by hand."
        ],
        [
-        "Detailed scaling across many teams",
-        "Tandem has a short layer above the pod. It has not been tested, and a large organisation should use a scaling framework around it."
+        "A retrospective meeting",
+        "A finding seen twice becomes a permanent check. That changes the next piece of work without a meeting."
+       ],
+       [
+        "Sprint commitments and estimation in points",
+        "An estimate is a count of slices by risk tier. For new product work the time is fixed and the scope gives way."
+       ],
+       [
+        "A risk register",
+        "The risk of a change is its tier, computed by the pipeline. The standing risks are duties of the watch, each with a named owner."
+       ],
+       [
+        "Fixed roles",
+        "Ownership follows the code and the duty. Naming an owner is required; a job title is not."
+       ],
+       [
+        "Approval of every plan and every set of tests",
+        "On an ordinary change the building agent proves its tests by breaking the code on purpose. A person reads the plan and approves the tests only on a sensitive change."
        ],
        [
         "Phase gates with formal sign-off between stages",
         "Replaced by evidence at every stage and review set by risk. A regulated team keeps its gates and uses Tandem inside them."
+       ],
+       [
+        "A handover package",
+        "The register, the runbook and the evidence trail are the handover."
+       ],
+       [
+        "A formal claim or certificate",
+        "There is no certifying body. <a href=\"/rules/\">The rules</a> can each be answered yes or no."
+       ],
+       [
+        "Bets for all work",
+        "A bet answers whether to build at all. A migration, a fix or maintenance does not ask that question."
+       ],
+       [
+        "Skills, staffing, portfolio and strategy",
+        "The curriculum covers skills. The rest differs too much between organisations to standardise."
+       ],
+       [
+        "Detailed scaling across many teams",
+        "Tandem adds four things for several teams. A large organisation should use a scaling framework around it."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "origins",
+   "small": "Where it comes from",
+   "title": "What Tandem takes, and what it changes",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "It keeps",
+       "It changes, for agents"
+      ],
+      "rows": [
+       [
+        "Shape Up",
+        "Fixed time and variable scope; a bet with a written reason to stop.",
+        "Bets apply only to new product work, where the question is whether to build at all. Shape Up's rest period between cycles is not taken."
+       ],
+       [
+        "Kanban",
+        "Limit work in progress; pull, do not push.",
+        "The limit is the review queue, because review is now the bottleneck. When it passes two per reviewer, building stops."
+       ],
+       [
+        "Extreme Programming",
+        "Tests first, small releases, shared ownership.",
+        "The building agent writes the tests and proves them by breaking the code on purpose. A person approves them only on sensitive changes."
+       ],
+       [
+        "Scrum",
+        "A regular review of working software.",
+        "Held every week, with evidence from real users. The retrospective meeting is dropped in favour of the findings ledger. Sprint commitments, the daily meeting and estimation in points are dropped."
+       ],
+       [
+        "Continuous discovery",
+        "Evidence from users every week; test the riskiest assumption first.",
+        "The team that builds hears it directly, because there is often no separate product manager."
+       ],
+       [
+        "Lean Startup",
+        "Build, measure, learn; decide in advance what would make you stop.",
+        "Every bet says what result would stop the work, and all work ends in a recorded decision: keep, change or remove."
+       ],
+       [
+        "DevSecOps",
+        "Security in every stage, automated, owned by the team that builds.",
+        "Extended to the agents and to the pipeline itself: both get the least access their job needs, and tools are treated as changes."
+       ],
+       [
+        "Site reliability engineering",
+        "Written targets for reliability, rehearsed recovery, reviews without blame.",
+        "Every review ends as a test, a rule or a removed permission, so the agents learn from it too."
+       ],
+       [
+        "Team Topologies",
+        "Small teams that own what they build and run.",
+        "No team size is fixed. Ownership follows the code and the duty, and several teams on one product declare their dependencies on each other."
+       ],
+       [
+        "Working backwards",
+        "Write it down in full sentences before building.",
+        "The written spec is also what the agent builds from, so its checks must be runnable."
+       ],
+       [
+        "DORA",
+        "Four measures of delivery that predict outcomes.",
+        "Kept all four and added the review queue. They are computed from the tools, and nobody meets to read them."
        ]
       ]
      }
@@ -130,13 +252,14 @@
   {
    "id": "limits",
    "small": "Honest limits",
-   "title": "How far to trust this table",
+   "title": "How far to trust this page",
    "blocks": [
     {
      "ul": [
       "<strong>It is our reading.</strong> The marks come from each method's primary text as we understand it. Practitioners of any of them will disagree with some.",
       "<strong>Methods are practised differently from how they are written.</strong> Many Scrum teams keep budgets and risk registers. The table records what the method defines, not what its users do.",
-      "<strong>\"Covered\" means the standard addresses it,</strong> not that the answer has been shown to work. Everything added in 2.3 is untested.",
+      "<strong>\"Covered\" means the standard addresses it,</strong> not that the answer has been shown to work. Tandem has not yet been used by a real team.",
+      "<strong>What is left out is a judgment.</strong> A team that finds it needs one of those parts should add it back and say why.",
       "<strong>Waterfall has no single text.</strong> We used Royce's 1970 paper and the V-model as it is commonly taught."
      ]
     },
@@ -222,7 +345,6 @@
   ],
   "status": {
    "C": "covered",
-   "N": "added in 2.3",
    "P": "partly",
    "O": "left out"
   },
@@ -250,8 +372,8 @@
      2,
      0
     ],
-    "s": "N",
-    "t": "Added: <a href=\"/scope/\">Scope and conformance</a>."
+    "s": "C",
+    "t": "<a href=\"/scope/\">Scope</a>: what it is for, who it is written for and what it does not cover."
    },
    {
     "name": "Defined terms",
@@ -267,8 +389,8 @@
      2,
      1
     ],
-    "s": "N",
-    "t": "Added: thirteen terms with a fixed meaning."
+    "s": "C",
+    "t": "A short list of words with a fixed meaning, on the <a href=\"/scope/#terms\">Scope</a> page."
    },
    {
     "name": "How to claim you follow it",
@@ -284,8 +406,8 @@
      2,
      0
     ],
-    "s": "N",
-    "t": "Added: three claims, each with the evidence it needs. There is no certifying body."
+    "s": "O",
+    "t": "Left out. There is no certifying body and no formal claim. <a href=\"/rules/\">The rules</a> are a checklist, each answered yes or no."
    },
    {
     "name": "A lifecycle from start to close",
@@ -301,8 +423,8 @@
      2,
      0
     ],
-    "s": "N",
-    "t": "Added: six phases in <a href=\"/project/\">Running a project</a>."
+    "s": "P",
+    "t": "A start with evidence of the problem and a named owner, foundations laid once, and an ending with a recorded decision, in <a href=\"/project/\">Running a project</a>. Five light phases, with no gates between them."
    },
    {
     "name": "A business case or justification",
@@ -318,8 +440,8 @@
      1,
      0
     ],
-    "s": "C",
-    "t": "The bet: one number, guard numbers, and a written reason to stop."
+    "s": "P",
+    "t": "For new product work only: the bet, with the problem and its evidence, one number, fixed time and what result would stop the work. Other work starts from evidence of the problem and a named owner."
    },
    {
     "name": "Requirements and acceptance criteria",
@@ -336,7 +458,7 @@
      0
     ],
     "s": "C",
-    "t": "The spec, with checks that can be run."
+    "t": "The spec, with checks that can be run. Every question it leaves open is answered by a person before the build."
    },
    {
     "name": "Architecture and design decisions",
@@ -353,7 +475,7 @@
      1
     ],
     "s": "C",
-    "t": "Decision records. The curriculum teaches the design itself."
+    "t": "A decision record when the design changes, drafted by an agent and signed by a person. The curriculum teaches the design itself."
    },
    {
     "name": "Roles and responsibilities",
@@ -369,8 +491,8 @@
      2,
      1
     ],
-    "s": "C",
-    "t": "Four roles, and a table of who answers for each stage."
+    "s": "P",
+    "t": "No fixed roles. Every change has a named owner, a sensitive change has a second person, and every duty of the watch has a named owner."
    },
    {
     "name": "Governance and escalation",
@@ -387,7 +509,7 @@
      0
     ],
     "s": "C",
-    "t": "Nine triggers that send a decision to a person; the layer above the pod."
+    "t": "Four triggers send a decision to a named person: meaning, risk, access, and anything that cannot be undone. Several teams on one product add one owner of the whole."
    },
    {
     "name": "Planning and scheduling",
@@ -403,8 +525,8 @@
      1,
      0
     ],
-    "s": "C",
-    "t": "Bets of fixed length with variable scope."
+    "s": "P",
+    "t": "No sprints and no commitments. New product work is a bet of fixed time and variable scope. A migration lists what exists, runs old and new side by side and moves people in groups."
    },
    {
     "name": "Estimation",
@@ -421,7 +543,7 @@
      0
     ],
     "s": "C",
-    "t": "<a href=\"/estimate/\">Estimate a project</a>: slices by risk tier."
+    "t": "<a href=\"/estimate/\">Estimate a project</a>: a count of slices by risk tier. No points."
    },
    {
     "name": "Budget and cost control",
@@ -437,8 +559,8 @@
      1,
      0
     ],
-    "s": "N",
-    "t": "Added: <a href=\"/costs/\">Budget and cost control</a>."
+    "s": "P",
+    "t": "<a href=\"/costs/\">Cost</a>: the five kinds of cost, spending caps on agent credentials enforced by the machine, and a budget with a stop on every packet. No budget is written into a bet, and nobody compares actual with estimate every week."
    },
    {
     "name": "Project risk management",
@@ -454,8 +576,8 @@
      2,
      1
     ],
-    "s": "N",
-    "t": "Added: a short register of project risks. Risk tiers already covered the risk of a single change."
+    "s": "O",
+    "t": "Left out. There is no risk register. The risk of a change is its tier, with a floor computed by the pipeline. Standing risks are duties of the watch, each with a named owner."
    },
    {
     "name": "Quality management and a definition of done",
@@ -472,7 +594,7 @@
      1
     ],
     "s": "C",
-    "t": "The contract: tests approved and locked by a person."
+    "t": "Tests the building agent writes and proves by breaking the code on purpose, a pipeline nobody can skip, and the owner accepting the change by name. On a sensitive change a second person approves the tests and locks them before the build."
    },
    {
     "name": "Verification and testing",
@@ -489,7 +611,7 @@
      2
     ],
     "s": "C",
-    "t": "Gates, a cold review by a second model, review by risk."
+    "t": "Gates, a cold review by a second model, and on a sensitive change a second person who reviews every line."
    },
    {
     "name": "Control of changes to scope",
@@ -505,8 +627,8 @@
      2,
      0
     ],
-    "s": "N",
-    "t": "Added: a table of who decides what gives way."
+    "s": "P",
+    "t": "Inside a bet, time is fixed and scope gives way, never below what users already have. Work that would change the scope of a spec goes to a named person. There is no separate change-control process."
    },
    {
     "name": "Release and configuration management",
@@ -523,7 +645,7 @@
      2
     ],
     "s": "C",
-    "t": "Staged, reversible releases; what cannot be reversed is rehearsed and capped."
+    "t": "Staged, reversible releases. What cannot be reversed is capped, pausable and rehearsed. Configuration, flags and permissions take the same staged path as code."
    },
    {
     "name": "Security built into the work",
@@ -557,7 +679,7 @@
      2
     ],
     "s": "C",
-    "t": "The watch: targets, alerts with a named person, caps, rehearsed recovery."
+    "t": "<a href=\"/watch/\">The watch</a>: written targets, alerts that reach a named person, rehearsed recovery, and a decision on a credible warning within a day."
    },
    {
     "name": "Vendors and procurement",
@@ -573,8 +695,8 @@
      2,
      0
     ],
-    "s": "N",
-    "t": "Added: what to agree with a model provider and an auditor."
+    "s": "P",
+    "t": "Vendors are on the register with an owner, and terms are agreed with a model provider before customer data or private code is sent to it. No procurement process."
    },
    {
     "name": "Stakeholders and communication",
@@ -590,8 +712,8 @@
      2,
      0
     ],
-    "s": "N",
-    "t": "Added: who needs to know what, and a seven-line weekly report."
+    "s": "P",
+    "t": "No written status report. Status is a page generated from the tools, and running software is shown every week."
    },
    {
     "name": "Documents and records",
@@ -608,7 +730,7 @@
      0
     ],
     "s": "C",
-    "t": "Twelve things that get written down, and the evidence trail."
+    "t": "Four records written by a person, four drafted by an agent and signed by a person, and four produced automatically, the evidence trail among them."
    },
    {
     "name": "Measures of progress",
@@ -625,7 +747,7 @@
      2
     ],
     "s": "C",
-    "t": "Twelve numbers. None is \"percentage complete\"."
+    "t": "The four delivery measures, the review queue, time spent waiting for a person, and escaped findings, all computed from the tools. None is \"percentage complete\"."
    },
    {
     "name": "A team rhythm of regular meetings",
@@ -642,7 +764,7 @@
      0
     ],
     "s": "C",
-    "t": "A daily written check-in, a weekly demo, the bet."
+    "t": "No daily meeting. Every week, evidence from real users and a demo of running software. Every quarter, the watch is rehearsed."
    },
    {
     "name": "Looking back and improving the method",
@@ -659,7 +781,7 @@
      2
     ],
     "s": "C",
-    "t": "Every finding is filed against the stage that should have caught it; the pod reviews the method each bet."
+    "t": "No retrospective meeting. A finding seen twice becomes a permanent check, and every incident review ends as a test, a rule or a removed permission."
    },
    {
     "name": "Working across several teams",
@@ -676,7 +798,7 @@
      1
     ],
     "s": "P",
-    "t": "A short layer above the pod. Not tested, and far thinner than SAFe."
+    "t": "Four additions: a written direction, one owner of the whole, declared dependencies between teams, and fixed dates with a floor. Far thinner than SAFe."
    },
    {
     "name": "Guidance on tailoring it",
@@ -693,7 +815,7 @@
      0
     ],
     "s": "C",
-    "t": "Six profiles."
+    "t": "<a href=\"/scope/#when\">What applies when</a>: the parts that apply only in some situations."
    },
    {
     "name": "Acceptance, handover and closure",
@@ -709,8 +831,8 @@
      2,
      0
     ],
-    "s": "N",
-    "t": "Added: acceptance as a recorded decision, a handover package, and retirement."
+    "s": "C",
+    "t": "Acceptance is a recorded decision: keep, change or remove. The register, the runbook and the evidence trail are the handover. What is retired comes off the register with its data and keys."
    },
    {
     "name": "Legal and compliance matters",
@@ -727,7 +849,7 @@
      0
     ],
     "s": "P",
-    "t": "Added as a list of questions to settle with a lawyer. The standard gives no legal advice."
+    "t": "Legal questions are settled once with a lawyer. The standard gives no legal advice."
    },
    {
     "name": "Skills, training and staffing",
@@ -761,7 +883,7 @@
      0
     ],
     "s": "O",
-    "t": "Left out on purpose. Tandem starts at a bet."
+    "t": "Left out on purpose. Tandem starts at a change, and at a bet for new product work."
    },
    {
     "name": "Delegating work to AI agents, and when a person must decide",

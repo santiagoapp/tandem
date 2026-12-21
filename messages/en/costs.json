@@ -1,11 +1,10 @@
 {
- "title": "Budget and cost control",
+ "title": "Cost",
  "pills": [
   "The standard",
-  "new in version 2.3",
   "numbers are starting points"
  ],
- "lede": "What a project costs when agents do the building, how to set a budget for it, and how to keep spend under control while it runs. The estimator gives a number. This part says what to do with it.",
+ "lede": "What work costs when agents do the building, and how to keep spend under control while it runs. The estimator gives a number. This page says what the number is made of and who may spend it.",
  "sections": [
   {
    "id": "structure",
@@ -17,52 +16,46 @@
       "head": [
        "Cost",
        "What drives it",
-       "Typical share",
-       "Who controls it"
+       "Typical share"
       ],
       "rows": [
        [
         "<strong>People's attention</strong>",
-        "Hours spent specifying, approving tests, reviewing and deciding. Set by the number of slices and their risk tiers.",
-        "Most of the total",
-        "Outcome owner"
+        "Hours spent writing specs, accepting changes, reviewing sensitive ones and deciding. Set by the number of slices and their risk tiers.",
+        "Most of the total"
        ],
        [
         "<strong>Models</strong>",
-        "Tokens used by building, reviewing and coordinating agents. Set by slices, tiers, and how often work is redone.",
-        "A few percent",
-        "Builder, inside a slice's allowance"
+        "Tokens used by building, reviewing and manager agents. Set by slices, tiers, and how often work is redone.",
+        "Under a tenth"
        ],
        [
         "<strong>Tooling</strong>",
         "Pipeline, hosting, monitoring, agent seats. A monthly amount that does not depend on output.",
-        "A few percent",
-        "Steward"
+        "A few percent"
        ],
        [
         "<strong>Outside assurance</strong>",
         "Audits and penetration tests for irreversible or sensitive work.",
-        "Small, or the largest single line when a smart contract is audited",
-        "Steward"
+        "Small, or the largest single line when a smart contract is audited"
        ],
        [
         "<strong>Reserve</strong>",
-        "Rework beyond the estimate, incidents, and a model or vendor change mid-project.",
-        "Hold 15 to 25% until your own figures say otherwise",
-        "Whoever pays"
+        "Rework beyond the estimate, incidents, and a model or vendor change part-way.",
+        "Hold 15 to 25% until your own figures say otherwise"
        ]
       ]
      }
     },
     {
-     "p": "The shares come from the <a href=\"/estimate/\">estimator's</a> examples and have not been measured on a real team. The pattern is the useful part: the cost of a project is the cost of people deciding, and the price of models barely moves it."
+     "p": "The shares come from the <a href=\"/estimate/\">estimator's</a> examples and have not been measured on a real team. The pattern is the useful part: the cost of the work is the cost of people deciding, and the price of models barely moves it."
     }
    ]
   },
   {
    "id": "drivers",
    "small": "Drivers",
-   "title": "What makes a project cost more",
+   "title": "What makes the work cost more",
    "blocks": [
     {
      "table": {
@@ -74,23 +67,23 @@
       "rows": [
        [
         "<strong>The mix of risk tiers</strong>",
-        "A sensitive slice takes about three times the attention of an ordinary one. An irreversible one takes over ten times.",
+        "In the estimator, a sensitive slice takes five times the attention of an ordinary one. An irreversible one takes nineteen times.",
         "Design changes to be reversible. Isolate the sensitive part so the heavy checks fall on little code."
        ],
        [
         "<strong>Rework</strong>",
         "A second round repeats about half a slice's work, and more of its model spend.",
-        "A precise spec. In the live experiment, nothing mattered more."
+        "A precise spec, with every open question answered by a person before the build."
        ],
        [
         "<strong>Waiting for people</strong>",
-        "Costs little in salary and most of the calendar. A project that takes twice as long holds its team twice as long.",
-        "Answer decision requests and reviews within hours. Limit slices in flight."
+        "Costs little in salary and can cost most of the calendar. Work that takes twice as long holds its team twice as long.",
+        "Answer decisions and reviews within hours. Stop building when the review queue passes two per reviewer."
        ],
        [
-        "<strong>The method's own checks</strong>",
-        "In the live experiment the full cycle used about three times the model usage of an unchecked build.",
-        "Nothing: this is what the checks cost. It is three times a small number."
+        "<strong>The checks themselves</strong>",
+        "Tests, gates and a cold review use more model time than building alone: expect about three times as much.",
+        "Nothing: this is what the checks cost. It is a multiple of a small number."
        ],
        [
         "<strong>Outside audits</strong>",
@@ -103,92 +96,39 @@
    ]
   },
   {
-   "id": "budget",
-   "small": "Budgeting",
-   "title": "Setting a budget for a bet",
-   "blocks": [
-    {
-     "p": "A bet has a fixed length, so most of its budget is known before any work is cut: the pod, for that many weeks. What varies is how many slices fit."
-    },
-    {
-     "table": {
-      "head": [
-       "Line",
-       "How to set it"
-      ],
-      "rows": [
-       [
-        "The pod",
-        "People × weeks × cost per week. Fixed by the length of the bet."
-       ],
-       [
-        "Model allowance",
-        "An amount per slice by tier, multiplied by the slices planned, plus the expected rework. The estimator's starting points are $8, $30 and $120 for Tiers 1 to 3."
-       ],
-       [
-        "Tooling",
-        "The monthly amount for the length of the bet."
-       ],
-       [
-        "Assurance",
-        "Each audit or outside test the bet needs, quoted in advance."
-       ],
-       [
-        "Reserve",
-        "A share of the total, held by whoever pays and released by a decision."
-       ]
-      ]
-     }
-    },
-    {
-     "p": "The budget is written into the bet next to its number and its reason to stop. A bet with no budget cannot be judged, because nobody can say whether the result was worth it."
-    }
-   ]
-  },
-  {
    "id": "control",
    "small": "Control",
    "title": "Keeping spend under control while the work runs",
    "blocks": [
     {
-     "p": "Agents spend money without anyone approving each purchase. Control comes from limits set in advance at three levels, each with a named person who is asked when it is reached."
+     "p": "Agents spend money without anyone approving each purchase. Control comes from two limits set in advance. Neither depends on an agent choosing to obey."
     },
     {
      "table": {
       "head": [
-       "Level",
-       "The limit",
-       "When it is reached",
-       "Who decides"
+       "Limit",
+       "What it is",
+       "When it is reached"
       ],
       "rows": [
        [
-        "<strong>Packet</strong>",
-        "Turns, tokens and time, written in the brief.",
-        "The agent stops and hands back.",
-        "The manager agent re-cuts the work; no person is needed."
+        "<strong>A budget and a stop on every packet</strong>",
+        "Turns, tokens and time, written into the packet before the agent starts.",
+        "The agent stops and reports to the owner of the change. This is a report, not a request for a decision: the owner re-cuts the work or gives it a larger budget."
        ],
        [
-        "<strong>Slice</strong>",
-        "The model allowance for its tier.",
-        "The manager agent stops and sends a decision request.",
-        "Builder"
-       ],
-       [
-        "<strong>Bet</strong>",
-        "The model allowance and the reserve.",
-        "No new slice starts.",
-        "Outcome owner; whoever pays, for the reserve"
+        "<strong>A spending cap on every agent credential</strong>",
+        "An amount set at the provider, on the credential the agent uses. The machine enforces it.",
+        "The provider refuses further use and the work stops. Only a named person can raise the cap."
        ]
       ]
      }
     },
     {
      "ul": [
-      "<strong>Limits are set at the provider,</strong> as a spending cap on the credential each agent uses. An instruction to \"stay under budget\" is not a control.",
-      "<strong>Spend is recorded per run</strong> in the run ledger, so cost can be traced to a slice and a tier.",
-      "<strong>Each week, compare actual with estimate</strong> for the slices that shipped, by tier. Forecast the rest from your own averages, not from the defaults.",
-      "<strong>Watch the trend, not the total.</strong> Rising cost per shipped slice means work is being cut too large, briefed too thinly, or redone."
+      "<strong>A limit is a credential, never an instruction.</strong> Telling an agent to \"stay under budget\" is not a control.",
+      "<strong>Spend is recorded per run</strong> in the run ledger, which the agents write. Cost can be traced to a change and its risk tier.",
+      "<strong>Nobody meets to read the spend.</strong> A person looks when a cap is reached or a packet stops on its budget. A packet that keeps reaching its budget was cut too large or described too thinly."
      ]
     }
    ]
@@ -207,29 +147,34 @@
       ],
       "rows": [
        [
-        "Model use inside a slice's allowance",
-        "Nobody. It was approved when the bet was placed.",
+        "Model use inside a packet's budget and under the cap",
+        "Nobody. It was approved when the budget and the cap were set.",
         "The run ledger"
        ],
        [
-        "Model use beyond a slice's allowance",
-        "Builder",
+        "A larger budget for a packet",
+        "The owner of the change",
         "The run ledger, with the reason"
        ],
        [
-        "Use of the bet's reserve",
-        "Whoever pays",
-        "The bet"
+        "A higher spending cap on a credential",
+        "The named person who owns that credential",
+        "The register"
        ],
        [
         "A new tool, model, provider or subscription",
-        "Steward",
-        "The register of vendors"
+        "A named person. An agent that needs one stops and asks.",
+        "The register"
        ],
        [
         "An audit or outside test",
-        "Steward, with the Outcome owner",
-        "The bet"
+        "The owner of the change, with whoever pays",
+        "The spec of the change it covers"
+       ],
+       [
+        "Use of the reserve",
+        "Whoever pays",
+        "A recorded decision"
        ]
       ]
      }
@@ -245,7 +190,7 @@
    "title": "The cost of running it",
    "blocks": [
     {
-     "p": "A project budget ends. The product keeps costing money, and estimates that stop at release are the ones that surprise people."
+     "p": "The building ends. The product keeps costing money, and estimates that stop at release are the ones that surprise people."
     },
     {
      "table": {
@@ -264,7 +209,7 @@
        ],
        [
         "The watch",
-        "A few hours of the Steward's time every week, and a rehearsal each quarter."
+        "A few hours every week, shared by the owners of its duties, and a rehearsal each quarter."
        ],
        [
         "Patching and dependency updates",
@@ -291,8 +236,8 @@
     {
      "ul": [
       "<strong>Starting points.</strong> None of the amounts or shares here was measured on a team working this way.",
-      "<strong>Prices move.</strong> Model prices and agent tools change within months. The structure of the budget will last longer than any number in it.",
-      "<strong>Your first two bets are the calibration.</strong> Record actual hours and spend per slice by tier, then replace the defaults."
+      "<strong>Prices move.</strong> Model prices and agent tools change within months. The structure of the cost will last longer than any number in it.",
+      "<strong>Your first weeks are the calibration.</strong> The run ledger records what each run spent. Use it, and the hours people actually gave, to replace the defaults."
      ]
     },
     {
@@ -300,7 +245,7 @@
       "href": "/estimate/",
       "small": "The numbers",
       "title": "Estimate a project",
-      "text": "Count the slices by risk tier, describe the pod, and get the time, the cost and whose hours they are."
+      "text": "Count the slices by risk tier, describe the team, and get the time, the cost and whose hours they are."
      }
     }
    ]

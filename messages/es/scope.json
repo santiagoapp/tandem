@@ -1,10 +1,9 @@
 {
- "title": "Alcance y conformidad",
+ "title": "Alcance",
  "pills": [
-  "El estándar",
-  "nuevo en la versión 2.3"
+  "El estándar"
  ],
- "lede": "Para qué sirve Tandem, qué gobierna, qué deja a otros, las palabras que usa y qué significa decir que un equipo trabaja conforme a él. Otros estándares empiezan por aquí. Las versiones anteriores a la 2.3 no lo hacían.",
+ "lede": "Para qué sirve Tandem, qué rige, para quién está escrito, qué deja a otros, qué partes se aplican solo en algunas situaciones y las palabras que usa con un sentido fijo.",
  "sections": [
   {
    "id": "purpose",
@@ -12,21 +11,24 @@
    "title": "Para qué sirve este estándar",
    "blocks": [
     {
-     "p": "Tandem es una forma de que un equipo pequeño y sus agentes de IA construyan y operen software de modo que una persona con nombre pueda responder por cada cambio. Existe porque los agentes volvieron rápido y barato escribir código, y dejaron tres cosas tan lentas y tan costosas como antes: decidir qué vale la pena construir, demostrar que lo que volvió es correcto y seguro, y mantener bajo control lo que ya está corriendo."
+     "p": "Tandem es una forma de que un equipo pequeño y sus agentes de IA construyan y operen software de modo que una persona con nombre pueda responder por cada cambio. Existe porque los agentes volvieron rápido y barato escribir código, y dejaron tres cosas tan lentas y tan costosas como antes: decidir qué vale la pena construir, demostrar que lo que volvió es correcto y seguro, y mantener bajo control lo que ya está en ejecución."
     },
     {
      "ul": [
-      "<strong>Es un estándar,</strong> así que dice qué debe cumplirse, no qué herramientas usar.",
-      "<strong>Es un método,</strong> así que también dice quién hace qué, en qué orden y con qué frecuencia.",
-      "<strong>Está hecho para comprobarse.</strong> Cada regla se puede responder con un sí o un no para un equipo dado en un día dado."
+      "<strong>Es un estándar,</strong> así que dice qué debe ser cierto, no qué herramientas usar.",
+      "<strong>Es un método,</strong> así que también dice quién actúa, en qué orden y con qué frecuencia.",
+      "<strong>Está hecho para comprobarse.</strong> Cada regla puede responderse con sí o no para un equipo dado en un día dado."
      ]
+    },
+    {
+     "p": "Conserva solo los pasos donde hace falta el juicio de una persona o que una persona responda. Lo que una máquina puede hacer es automático, y nadie asiste a una reunión cuyo único propósito sea informar el estado."
     }
    ]
   },
   {
    "id": "governs",
    "small": "Dentro del alcance",
-   "title": "Qué gobierna",
+   "title": "Qué rige",
    "blocks": [
     {
      "table": {
@@ -38,33 +40,38 @@
       "rows": [
        [
         "<strong>Un cambio</strong>",
-        "Cómo un cambio va de una especificación escrita a una decisión sobre su resultado, con un deber de seguridad y una pieza de evidencia en cada etapa.",
-        "<a href=\"/\">El ciclo</a>"
-       ],
-       [
-        "<strong>Lo que ya está corriendo</strong>",
-        "Deberes permanentes sobre claves, accesos, configuración, dependencias, límites a las pérdidas, recuperación y alertas.",
-        "<a href=\"/method/#s4\">La guardia</a>"
+        "Cómo un cambio va desde una especificación escrita hasta una decisión registrada sobre su resultado, en diez etapas, con un deber de seguridad y una evidencia en cada una.",
+        "<a href=\"/method/\">El método</a>"
        ],
        [
         "<strong>Personas y atención</strong>",
-        "Cuatro roles, cuatro niveles de riesgo que fijan cuánta atención recibe un cambio, y el ritmo del equipo.",
+        "Un responsable con nombre para cada cambio, una segunda persona en uno sensible, cuatro niveles de riesgo que fijan cuánta atención recibe un cambio, y aquello a lo que el equipo asiste.",
         "<a href=\"/method/\">El método</a>"
        ],
        [
         "<strong>Agentes</strong>",
-        "Cómo se corta el trabajo a la medida de un agente, cómo se coordinan los agentes y cuándo uno debe detenerse y preguntar a una persona.",
+        "Cómo se corta el trabajo para que quepa en un agente, cómo se comprueba el informe de un agente y cuándo una decisión debe ir a una persona.",
         "<a href=\"/agents/\">Agentes en acción</a>"
        ],
        [
+        "<strong>Lo que ya está en ejecución</strong>",
+        "Nueve deberes permanentes, cada uno con un responsable con nombre: el inventario, el acceso, la configuración, las dependencias, los objetivos y las alertas, la recuperación, las advertencias, una vía para reportar una vulnerabilidad y las personas perjudicadas. Tres más se aplican solo a productos particulares.",
+        "<a href=\"/watch/\">La guardia</a>"
+       ],
+       [
         "<strong>Un proyecto</strong>",
-        "Cómo el trabajo empieza, se acepta, se traspasa y se retira; los riesgos del proyecto; los informes; los proveedores.",
+        "Cómo empieza el trabajo, los cimientos que se ponen una sola vez antes de las funcionalidades, los proveedores, cómo termina el trabajo y qué añaden varios equipos sobre un mismo producto.",
         "<a href=\"/project/\">Dirigir un proyecto</a>"
        ],
        [
         "<strong>Dinero y tiempo</strong>",
-        "Cuánto cuesta un proyecto, cómo presupuestarlo y cómo controlar el gasto mientras corre.",
-        "<a href=\"/costs/\">Presupuesto y control de costos</a>, <a href=\"/estimate/\">Estimar un proyecto</a>"
+        "Cuánto cuesta el trabajo, cómo se limita el gasto y cómo estimar un proyecto a partir de un conteo de entregas verticales por nivel de riesgo.",
+        "<a href=\"/costs/\">Costo</a>, <a href=\"/estimate/\">Estimar un proyecto</a>"
+       ],
+       [
+        "<strong>La lista de verificación</strong>",
+        "Cada requisito como una regla numerada.",
+        "<a href=\"/rules/\">Las reglas</a>"
        ]
       ]
      }
@@ -77,7 +84,10 @@
    "title": "Para quién está escrito",
    "blocks": [
     {
-     "p": "El estándar se escribió para un contexto y se adaptó a cinco más. El caso por defecto es un equipo de dos a cinco personas, llamado célula, que es dueño de sus propios lanzamientos, puede llegar a sus usuarios y ve resultados en semanas. <a href=\"/method/#s2\">Seis perfiles</a> dicen qué cambia para un desarrollador en solitario, una startup en etapa temprana, un equipo que lanza algo que no puede retirar, una empresa regulada y varias células en un mismo producto."
+     "p": "Tandem está escrito para un equipo que construye su software con agentes de IA, lo lanza por sí mismo, lo opera después y puede llegar a las personas que lo usan. No fija ningún tamaño de equipo. No hay roles fijos: la responsabilidad sigue al código y al deber."
+    },
+    {
+     "p": "Un requisito limita a una persona que trabaja sola: un cambio sensible necesita una segunda persona, independiente del autor, que lo apruebe."
     },
     {
      "table": {
@@ -88,26 +98,85 @@
       "rows": [
        [
         "Control de versiones y un pipeline automatizado",
-        "Toda regla sobre pruebas de que algo funciona depende de comprobaciones que corren sin una persona."
+        "Toda regla sobre la prueba depende de comprobaciones que corren sin una persona y que nadie puede saltarse."
        ],
        [
-        "Trabajo que se puede comprobar con una prueba, una medición o una inspección con nombre",
+        "Trabajo que puede comprobarse con una prueba, una medición o una inspección con nombre",
         "Un agente no puede saber que terminó sin una comprobación."
        ],
        [
-        "Una persona con nombre para cada uno de los cuatro roles",
+        "Una persona con nombre que pueda ser responsable de cada cambio, y una segunda persona para los cambios sensibles",
         "Un agente puede hacer el trabajo. No puede responder por él."
        ],
        [
-        "Un segundo modelo, de otro proveedor cuando sea posible",
+        "Un segundo modelo que no escribió el cambio",
         "El modelo que escribió un cambio nunca es su único revisor."
        ],
        [
         "Una forma de lanzar a algunos usuarios antes que a todos",
-        "Los lanzamientos son escalonados y reversibles."
+        "Los lanzamientos son escalonados y reversibles. Donde el canal no puede escalonarse, el lanzamiento primero se congela y pasa un periodo de observación."
        ]
       ]
      }
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "small": "Qué se aplica y cuándo",
+   "title": "Partes que se aplican solo en algunas situaciones",
+   "blocks": [
+    {
+     "p": "La mayor parte del estándar se aplica a todo cambio y a todo lo que está en ejecución. Las partes de abajo se aplican solo donde existe su situación. Donde no existe, sáltalas."
+    },
+    {
+     "table": {
+      "head": [
+       "Parte",
+       "Se aplica cuando",
+       "Dónde"
+      ],
+      "rows": [
+       [
+        "<strong>Apuestas</strong>: una página con el problema y su evidencia, un número, tiempo fijo y alcance variable, y qué resultado detendría el trabajo",
+        "El trabajo es trabajo de producto nuevo, donde la pregunta es si construir o no. No es para migraciones, reemplazos, correcciones ni mantenimiento.",
+        "<a href=\"/method/\">El método</a>"
+       ],
+       [
+        "<strong>Topes permanentes y una pausa probada</strong>",
+        "Puede moverse dinero o datos irreemplazables.",
+        "<a href=\"/watch/\">La guardia</a>"
+       ],
+       [
+        "<strong>Un contrato de salida por escrito</strong>, con evals que incluyen entradas hostiles",
+        "El producto tiene una funcionalidad de IA.",
+        "<a href=\"/watch/\">La guardia</a>"
+       ],
+       [
+        "<strong>Condiciones acordadas con un proveedor de modelos</strong>",
+        "Se le envían datos de clientes o código privado.",
+        "<a href=\"/watch/\">La guardia</a>, <a href=\"/project/\">Dirigir un proyecto</a>"
+       ],
+       [
+        "<strong>Congelación y periodo de observación antes del lanzamiento</strong>",
+        "El canal de lanzamiento no puede escalonarse: tiendas de aplicaciones, firmware, instalaciones on-premise, contratos.",
+        "<a href=\"/method/\">El método</a>"
+       ],
+       [
+        "<strong>El agente coordinador</strong>",
+        "Varios agentes trabajan a la vez. Un solo agente no necesita coordinador.",
+        "<a href=\"/agents/\">Agentes en acción</a>"
+       ],
+       [
+        "<strong>Los añadidos para varios equipos</strong>: una dirección por escrito, un responsable del conjunto con una rama principal compartida y una demo integrada semanal, dependencias declaradas entre equipos y fechas fijas con un piso",
+        "Varios equipos trabajan en un mismo producto.",
+        "<a href=\"/project/\">Dirigir un proyecto</a>"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Los añadidos para un cambio sensible no están en esta lista, porque el nivel de riesgo los decide para cada cambio. El pipeline calcula el piso del nivel a partir de lo que toca el cambio. Su autor puede subirlo y nunca puede bajarlo."
     }
    ]
   },
@@ -120,40 +189,40 @@
      "table": {
       "head": [
        "No cubierto",
-       "Qué usar en su lugar, o cómo encaja Tandem"
+       "Qué hacer en su lugar"
       ],
       "rows": [
        [
-        "Sistemas críticos para la seguridad de las personas: dispositivos médicos, aviónica, control industrial",
-        "Tu sistema de calidad es el ciclo de vida oficial. Usa el ciclo como bucle interno bajo él."
+        "Sistemas críticos para la seguridad: dispositivos médicos, aviónica, control industrial, todo aquello donde no se permite aprender con usuarios reales",
+        "Tu sistema de calidad es el ciclo de vida oficial. Usa el ciclo como un bucle interno debajo de él, nunca en su lugar."
        ],
        [
-        "Qué modelo, herramienta de agentes o nube comprar",
-        "Tandem enuncia requisitos que una herramienta debe cumplir, como credenciales separadas por agente. No nombra productos."
-       ],
-       [
-        "Contratación, salarios, carreras y evaluación de desempeño",
-        "Fuera del alcance. Los roles son sombreros dentro de un equipo, no cargos."
+        "Proyectos de código abierto de voluntarios",
+        "No hay un equipo pagado y a menudo nadie a quien se pueda nombrar como responsable. Toma las reglas para todo cambio como una política de contribución, y protege primero la atención de los revisores."
        ],
        [
         "Investigación y entrenamiento de modelos",
-        "Trabajo que se espera que falle la mayor parte del tiempo. Usa exploraciones de tiempo acotado con una regla de decisión."
+        "Trabajo del que se espera que falle la mayor parte de las veces. Usa sondeos con tiempo acotado y una regla de decisión. Un resultado negativo es un trabajo terminado."
        ],
        [
-        "Proyectos de código abierto hechos por voluntarios",
-        "Sin apuestas y sin un ritmo pagado. Toma las reglas esenciales como política de contribución."
+        "Contratación, salarios, carreras y presupuestos de la empresa",
+        "Fuera del alcance. Ser responsable de un cambio o de un deber no es un cargo. <a href=\"/costs/\">Costo</a> dice cuánto cuesta el trabajo y cómo se limita el gasto, no cómo una empresa fija su presupuesto."
+       ],
+       [
+        "Qué modelo, herramienta de agentes o nube comprar",
+        "Tandem establece lo que una herramienta debe permitir, como el mínimo acceso para cada agente. No nombra productos."
        ],
        [
         "Ventas, marketing y precios",
-        "Fuera del alcance, salvo que una apuesta nombra el número que espera mover."
+        "Fuera del alcance, salvo que una apuesta nombra el único número que espera mover."
        ],
        [
         "Asesoría legal",
-        "El estándar dice qué consultar con un abogado, por ejemplo quién es dueño del código generado. No responde esas preguntas."
+        "Las cuestiones legales se resuelven una sola vez con un abogado. El estándar no las responde."
        ],
        [
         "Portafolio y estrategia de la empresa",
-        "Tandem empieza en una apuesta. Elegir entre productos ocurre por encima de él."
+        "Tandem empieza en un cambio, y en una apuesta cuando es trabajo de producto nuevo. La elección entre productos ocurre por encima de él."
        ]
       ]
      }
@@ -173,146 +242,85 @@
       ],
       "rows": [
        [
-        "<strong>Apuesta</strong>",
-        "Una cantidad fija de tiempo comprometida con un resultado, con un número que debería moverse y una razón escrita para parar."
+        "<strong>Responsable</strong>",
+        "La persona con nombre que responde por un cambio desde la especificación hasta producción. Un agente nunca es esa persona."
        ],
        [
-        "<strong>Entrega vertical</strong>",
-        "Un cambio comprobable que llega a los usuarios: una especificación, un conjunto de pruebas aprobadas, un lanzamiento."
+        "<strong>Segunda persona</strong>",
+        "Una persona independiente del autor que aprueba un cambio sensible."
        ],
        [
-        "<strong>Paquete</strong>",
-        "La unidad de trabajo que se entrega a un agente: un resultado, una comprobación, un alcance declarado y un presupuesto."
+        "<strong>Equipo</strong>",
+        "Las personas que construyen y operan el producto. El estándar no fija tamaño ni roles."
        ],
        [
-        "<strong>Devolución</strong>",
-        "Lo que un agente devuelve: qué cambió, la evidencia, qué no se hizo. Es una afirmación hasta que se comprueba."
-       ],
-       [
-        "<strong>Contrato</strong>",
-        "Las pruebas de una entrega vertical una vez que una persona las aprobó y las bloqueó."
-       ],
-       [
-        "<strong>Nivel</strong>",
-        "Uno de cuatro niveles de riesgo, determinado por lo que toca un cambio, que fija cómo se demuestra, se aprueba y se lanza."
-       ],
-       [
-        "<strong>Célula</strong>",
-        "De dos a cinco personas que trabajan en una apuesta a la vez."
-       ],
-       [
-        "<strong>Responsable del resultado, Constructor, Verificador, Custodio</strong>",
-        "Los cuatro roles. Cada uno nombra aquello por lo que responde una persona."
+        "<strong>Agente</strong>",
+        "Un modelo de IA que hace trabajo con herramientas. Un <strong>agente constructor</strong> escribe las pruebas y el cambio. Un <strong>agente revisor</strong> es un segundo modelo que no lo escribió. Los agentes no responden por nada."
        ],
        [
         "<strong>Agente coordinador</strong>",
-        "El agente que divide, enruta y comprueba el trabajo de otros agentes, y se detiene a preguntar a una persona ante disparadores definidos."
+        "El agente que divide, enruta y comprueba el trabajo de otros agentes. Se usa solo cuando varios agentes trabajan a la vez."
+       ],
+       [
+        "<strong>Entrega vertical</strong>",
+        "Un cambio que da la vuelta al ciclo."
+       ],
+       [
+        "<strong>Paquete</strong>",
+        "Lo que recibe un agente: un resultado, una comprobación, un alcance declarado, ninguna decisión abierta y un presupuesto con una parada."
+       ],
+       [
+        "<strong>Nivel de riesgo</strong>",
+        "Uno de cuatro niveles, del Nivel 0 al Nivel 3, fijado por lo que toca un cambio. Un nivel por paquete."
+       ],
+       [
+        "<strong>Cambio ordinario</strong>",
+        "Un cambio de Nivel 0 o Nivel 1. Una persona actúa en dos puntos: Especificación y Aceptación."
+       ],
+       [
+        "<strong>Cambio sensible</strong>",
+        "Un cambio de Nivel 2 o Nivel 3. Una persona actúa en cuatro puntos: Especificación, Plan, Pruebas y Aceptación. La decisión se registra cuando el trabajo termina."
+       ],
+       [
+        "<strong>Revisión en frío</strong>",
+        "Una revisión hecha por un segundo modelo que no escribió el cambio y no tiene el contexto del constructor. Una revisión es una muestra, no una prueba."
        ],
        [
         "<strong>La guardia</strong>",
-        "Los deberes permanentes sobre lo que ya está corriendo."
+        "Los deberes permanentes sobre lo que ya está en ejecución, cada uno con un responsable con nombre."
+       ],
+       [
+        "<strong>El inventario</strong>",
+        "La lista de todo lo que está en ejecución, cada elemento con un responsable: sistemas, datos, claves, dependencias, proveedores."
+       ],
+       [
+        "<strong>Registro de ejecución</strong>",
+        "El registro de lo que hicieron los agentes, guardado en el repositorio y escrito por los agentes."
+       ],
+       [
+        "<strong>Registro de hallazgos</strong>",
+        "El registro de lo que se encontró y dónde. Un hallazgo visto dos veces se convierte en una comprobación permanente."
+       ],
+       [
+        "<strong>Archivo de reglas</strong>",
+        "El archivo breve de instrucciones para agentes: solo lo que un agente no puede averiguar por sí mismo."
        ],
        [
         "<strong>Rastro de evidencia</strong>",
-        "Para cualquier cambio en producción: su especificación, sus pruebas, la ejecución del pipeline, las revisiones y el registro del lanzamiento, enlazados entre sí."
+        "Lo que enlaza un cambio en producción con su especificación, sus pruebas, la ejecución del pipeline, la revisión y el lanzamiento. Se produce automáticamente."
        ],
        [
-        "<strong>Solicitud de decisión</strong>",
-        "Una pregunta enviada a una persona: opciones, consecuencias, una recomendación y qué pasa mientras se espera."
-       ],
-       [
-        "<strong>Perfil</strong>",
-        "Una adaptación con nombre de las reglas por defecto para un tipo de equipo."
+        "<strong>Apuesta</strong>",
+        "Solo para trabajo de producto nuevo: una página con el problema y su evidencia, un número, tiempo fijo y alcance variable, y qué resultado detendría el trabajo."
        ]
       ]
      }
     },
     {
-     "p": "El plan de estudios tiene un glosario más largo para los términos técnicos."
-    }
-   ]
-  },
-  {
-   "id": "words",
-   "small": "Lenguaje normativo",
-   "title": "Debe, debería y puede",
-   "blocks": [
-    {
-     "table": {
-      "head": [
-       "Palabra",
-       "En Tandem significa",
-       "Dónde aparece"
-      ],
-      "rows": [
-       [
-        "<strong>Debe</strong>",
-        "Obligatorio para declarar conformidad. Ningún perfil lo relaja.",
-        "Las veintiuna reglas esenciales"
-       ],
-       [
-        "<strong>Debería</strong>",
-        "El valor por defecto. Un perfil con nombre puede reemplazarlo por la versión de ese perfil.",
-        "Las cuatro reglas por defecto"
-       ],
-       [
-        "<strong>Puede</strong>",
-        "Permitido. Una elección que queda en manos del equipo.",
-        "Las orientaciones, los ejemplos, el producto de referencia"
-       ],
-       [
-        "<strong>Números</strong>",
-        "Puntos de partida, salvo que una regla fije uno. Reemplázalos por tus propias mediciones.",
-        "Las reglas de tamaño, el estimador, las tablas de costos"
-       ]
-      ]
-     }
+     "p": "Donde una regla dice \"debe\", \"nunca\" o \"nadie\", es un requisito. Números como los umbrales de tamaño son nuestros propios puntos de partida: reemplázalos por tus mediciones. Todo lo que aparece en el producto de referencia, en los ejemplos y en los valores por defecto del estimador es ilustración."
     },
     {
-     "p": "Todo lo que hay en el producto de referencia, en los ejemplos y en los valores por defecto del estimador es ilustración. Solo las reglas son requisitos."
-    }
-   ]
-  },
-  {
-   "id": "conformance",
-   "small": "Conformidad",
-   "title": "Qué significa decir que trabajas conforme a Tandem",
-   "blocks": [
-    {
-     "p": "No existe un organismo certificador. Una declaración de conformidad es una afirmación que un equipo hace sobre sí mismo, así que debe ser lo bastante específica para que otra persona pueda comprobarla."
-    },
-    {
-     "table": {
-      "head": [
-       "Declaración",
-       "Qué debe cumplirse",
-       "Evidencia"
-      ],
-      "rows": [
-       [
-        "<strong>Usa el ciclo</strong>",
-        "Las ocho reglas sobre el flujo de cambios se cumplen en cada cambio.",
-        "El rastro de evidencia de cualquier cambio reciente."
-       ],
-       [
-        "<strong>Trabaja conforme a Tandem</strong>",
-        "Se cumplen las veintiuna reglas esenciales, y además las cuatro reglas por defecto o la versión que les da un perfil con nombre.",
-        "La <a href=\"/method/\">autoevaluación</a>, completada, con el perfil y la versión del estándar indicados."
-       ],
-       [
-        "<strong>Trabaja conforme a Tandem, verificado</strong>",
-        "Lo anterior, y además cada regla tiene un responsable y un enlace a su evidencia, comprobados por alguien ajeno a la célula.",
-        "Un registro fechado de esa comprobación, repetida al menos una vez al año."
-       ]
-      ]
-     }
-    },
-    {
-     "ul": [
-      "<strong>Indica la versión y el perfil.</strong> \"Trabajamos conforme a Tandem 2.3, perfil Regulado\" se puede comprobar. \"Seguimos Tandem\" no.",
-      "<strong>Registra cada excepción.</strong> Una regla que el equipo se salta queda escrita con su razón y una fecha de fin, y se revisa una vez por apuesta.",
-      "<strong>Las declaraciones parciales son declaraciones honestas.</strong> \"Cumplimos las reglas 1 a 8\" es mejor que un \"cumplimos el estándar\" que no es cierto."
-     ]
+     "p": "El plan de estudios tiene un glosario más largo para términos técnicos."
     }
    ]
   },
@@ -329,57 +337,42 @@
       ],
       "rows": [
        [
-        "PRINCE2, la PMBOK Guide o un proceso por fases con puntos de control (stage-gate)",
-        "La capa de entrega dentro de una fase. Tu caso de negocio, los límites de fase y el gobierno se mantienen; <a href=\"/project/\">Dirigir un proyecto</a> muestra cómo se corresponden las piezas."
+        "PRINCE2, la PMBOK Guide o un proceso stage-gate",
+        "La capa de entrega dentro de una etapa. Tu caso de negocio, los límites entre etapas y la gobernanza se quedan."
        ],
        [
         "Scrum",
-        "Un reemplazo de los compromisos de sprint y de la estimación en puntos. Se conservan la revisión periódica y la mirada a cómo trabaja el equipo."
+        "Un reemplazo de los compromisos de sprint, la reunión diaria y la estimación en puntos. La revisión periódica de software funcionando se conserva. El registro de hallazgos hace el trabajo de la reunión de retrospectiva."
        ],
        [
         "Kanban",
-        "Compatible. El límite de Tandem al trabajo en curso se pone en la revisión, no en la construcción."
+        "Compatible. El límite de trabajo en curso de Tandem es la cola de revisión, no el número de tareas en construcción."
        ],
        [
         "SAFe u otro marco de escalado",
-        "El método para un equipo. La planificación entre equipos de ese marco hace el trabajo de la capa de Tandem por encima de la célula."
+        "El método para un equipo. Tandem añade solo cuatro cosas para varios equipos, así que su planificación entre equipos sigue haciendo su trabajo."
        ],
        [
         "ITIL o una práctica de gestión de servicios",
-        "Una fuente de evidencia. La guardia cubre el mismo terreno que la habilitación de cambios, la gestión de incidentes y la gestión de niveles de servicio, para un solo producto."
+        "Una fuente de evidencia. La guardia cubre el mismo terreno que la habilitación de cambios, la gestión de incidentes y la gestión de niveles de servicio, para un producto."
        ],
        [
         "ISO 27001, SOC 2 o un marco de desarrollo seguro",
-        "Una forma de producir la evidencia que esos controles piden. Tandem no los sustituye."
+        "Una forma de producir la evidencia que piden esos controles. Tandem no los sustituye."
        ],
        [
         "Un regulador",
-        "Un bucle interno. Las reglas del regulador van primero allí donde difieran."
+        "Un bucle interno. Las reglas del regulador van primero dondequiera que difieran."
        ]
       ]
      }
-    }
-   ]
-  },
-  {
-   "id": "versions",
-   "small": "Versiones",
-   "title": "Cómo cambia el propio estándar",
-   "blocks": [
-    {
-     "ul": [
-      "<strong>Un cambio en una regla esencial</strong> da un nuevo primer número: 2 pasa a 3.",
-      "<strong>Una parte nueva, o un valor por defecto modificado,</strong> da un nuevo segundo número: 2.2 pasa a 2.3.",
-      "<strong>Las correcciones y las redacciones más claras</strong> se publican sin número nuevo.",
-      "<strong>Cada versión dice hasta dónde fue probada.</strong> Solo la versión 1.0 se probó contra casos reales."
-     ]
     },
     {
      "link": {
-      "href": "/tests/#version-history",
-      "small": "Pruebas de campo",
-      "title": "Historial de versiones",
-      "text": "Qué añadió cada versión y cómo se comprobó."
+      "href": "/compare/",
+      "small": "Antecedentes",
+      "title": "Otros métodos",
+      "text": "Qué definen diez métodos establecidos, qué conserva Tandem de ellos y qué deja fuera."
      }
     }
    ]

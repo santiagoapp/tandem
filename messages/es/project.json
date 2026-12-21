@@ -1,19 +1,17 @@
 {
  "title": "Dirigir un proyecto",
  "pills": [
-  "El estándar",
-  "nuevo en la versión 2.3",
-  "aún sin pruebas de campo"
+  "El estándar"
  ],
- "lede": "El ciclo describe un cambio, y una apuesta describe unas pocas semanas. El modelo en cascada, PRINCE2 y la PMBOK Guide describen algo que Tandem dejó fuera: un proyecto entero, desde la decisión de empezarlo hasta el día en que se apaga. Esta parte añade esa capa, y la mantiene tan liviana como el resto.",
+ "lede": "El ciclo describe un cambio. Esta página describe un trabajo completo, desde la decisión de empezarlo hasta el día en que se apaga. Añade poco, a propósito.",
  "sections": [
   {
    "id": "lifecycle",
    "small": "Ciclo de vida",
-   "title": "Seis fases, del inicio al retiro",
+   "title": "Cinco fases, del inicio al cierre",
    "blocks": [
     {
-     "p": "Aquí las fases no son una cola de departamentos. Las dos primeras ocurren una sola vez, y también la última. La entrega, la aceptación y la operación se solapan desde la primera apuesta, porque una entrega vertical llega a usuarios reales en cuestión de días."
+     "p": "Las fases no son una fila de departamentos. Inicio y Cimientos ocurren una sola vez, y Cierre también. Entrega y Operación se solapan desde la primera semana, porque una entrega vertical llega a usuarios reales en cuestión de días."
     },
     {
      "demo": "lifecycle"
@@ -21,255 +19,146 @@
    ]
   },
   {
-   "id": "risks",
-   "small": "Riesgo",
-   "title": "Riesgos del proyecto, que los niveles no cubren",
+   "id": "foundations",
+   "small": "Cimientos",
+   "title": "Qué está listo antes de la primera funcionalidad",
    "blocks": [
     {
-     "p": "Un nivel de riesgo describe un cambio. Un proyecto también carga con riesgos que no pertenecen a ningún cambio en particular. Se llevan en un registro corto, cada uno con un responsable, y se leen cada semana junto a los números."
-    },
-    {
-     "table": {
-      "head": [
-       "Riesgo",
-       "Cómo lo ves venir",
-       "Qué hacer antes de que ocurra"
-      ],
-      "rows": [
-       [
-        "<strong>La revisión se vuelve el cuello de botella</strong>",
-        "La cola de revisión y el tiempo \"esperando a una persona\" crecen semana tras semana.",
-        "Planifica a partir de las horas de revisión. Un segundo Verificador, paquetes más pequeños o menos entregas verticales sensibles por apuesta."
-       ],
-       [
-        "<strong>Una sola persona sostiene un rol</strong>",
-        "Solo una persona puede aprobar pruebas, desplegar o acceder a las claves.",
-        "Nombra un suplente para cada sombrero. Ensaya una semana sin cada persona."
-       ],
-       [
-        "<strong>El modelo cambia bajo tus pies</strong>",
-        "Un proveedor actualiza un modelo, lo retira o le cambia el precio.",
-        "Fija las versiones. Conserva un conjunto de fallos pasados para volver a ejecutarlo. Ten un segundo proveedor aprobado."
-       ],
-       [
-        "<strong>El gasto se adelanta a la estimación</strong>",
-        "El costo por entrega vertical lanzada sube; los paquetes agotan sus presupuestos.",
-        "Consulta <a href=\"/costs/\">Presupuesto y control de costos</a>."
-       ],
-       [
-        "<strong>El trabajo de otro equipo se atrasa</strong>",
-        "Una dependencia declarada se retrasa.",
-        "Declara las dependencias en la apuesta. Construye contra una interfaz probada, no contra el código del otro equipo."
-       ],
-       [
-        "<strong>Cambian las reglas</strong>",
-        "Un regulador, un banco asociado o una tienda de aplicaciones cambia sus condiciones.",
-        "Nombra un responsable para cada regla externa. Mantén el rastro de evidencia en una forma que un auditor pueda leer."
-       ],
-       [
-        "<strong>Nadie lo usa</strong>",
-        "El número de la apuesta no se mueve después del lanzamiento.",
-        "Una razón escrita para parar en cada apuesta, y la voluntad de usarla."
-       ],
-       [
-        "<strong>El equipo pierde la habilidad de comprobar</strong>",
-        "Las personas aprueban lo que ya no sabrían escribir ni explicar.",
-        "Práctica sin ayuda en las áreas sensibles durante el enfriamiento. Rota a quien verifica."
-       ]
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "reporting",
-   "small": "Interesados",
-   "title": "Quién necesita saber qué",
-   "blocks": [
-    {
-     "table": {
-      "head": [
-       "Quién",
-       "Qué necesita",
-       "Con qué frecuencia",
-       "Forma"
-      ],
-      "rows": [
-       [
-        "<strong>Quien paga</strong>",
-        "El número de la apuesta, lo gastado frente a la estimación y la decisión: mantener, cambiar o parar.",
-        "Cada apuesta",
-        "Una página. Una demo de software funcionando."
-       ],
-       [
-        "<strong>Usuarios y clientes</strong>",
-        "Qué cambió para ellos. Qué salió mal y qué se hizo al respecto.",
-        "Cada lanzamiento; cada incidente",
-        "Notas de lanzamiento en palabras sencillas. Un aviso a toda persona perjudicada."
-       ],
-       [
-        "<strong>Otros equipos</strong>",
-        "Qué necesitas de ellos y para cuándo; qué cambiaste de lo que ellos dependen.",
-        "Cuando se hace una apuesta; cuando cambia una interfaz",
-        "Dependencias declaradas y pruebas de interfaz."
-       ],
-       [
-        "<strong>Auditores y reguladores</strong>",
-        "Que una persona con nombre aprobó cada cambio sensible, y cómo se demostró.",
-        "A pedido",
-        "El rastro de evidencia, conservado como registro."
-       ],
-       [
-        "<strong>La propia célula</strong>",
-        "Qué llegó a producción, qué está en curso, qué está bloqueado.",
-        "A diario",
-        "Tres líneas escritas por persona."
-       ]
-      ]
-     }
-    },
-    {
-     "p": "<strong>El informe semanal tiene siete líneas:</strong> el número de la apuesta; las entregas verticales lanzadas por nivel; el tiempo de entrega; el tiempo esperando a una persona; el gasto frente a la estimación; los hallazgos que se le escaparon a la etapa que debió detectarlos; y los tres riesgos principales. Se genera desde las herramientas, no se arma a mano, y no contiene ningún porcentaje de avance."
-    }
-   ]
-  },
-  {
-   "id": "change",
-   "small": "Alcance",
-   "title": "Cambiar lo que hará el proyecto",
-   "blocks": [
-    {
-     "p": "Los métodos tradicionales fijan el alcance y controlan sus cambios. Tandem fija el tiempo y deja variar el alcance, así que el control de cambios es otra pregunta: no \"¿podemos añadir esto?\" sino \"¿qué cede su lugar?\""
-    },
-    {
-     "table": {
-      "head": [
-       "Solicitud",
-       "Quién decide",
-       "Qué pasa"
-      ],
-      "rows": [
-       [
-        "Quitar una entrega vertical de la apuesta actual",
-        "Responsable del resultado",
-        "Se registra en la apuesta. Nunca por debajo de lo que los usuarios ya tienen."
-       ],
-       [
-        "Añadir una entrega vertical a la apuesta actual",
-        "Responsable del resultado, con el Constructor",
-        "Sale otra entrega vertical del mismo nivel, o la solicitud espera a la próxima apuesta."
-       ],
-       [
-        "Cambiar lo que significa una entrega vertical",
-        "Responsable del resultado",
-        "La especificación se reescribe y las pruebas se aprueban de nuevo. El trabajo construido sobre la lectura anterior se rehace."
-       ],
-       [
-        "Mover una fecha fija",
-        "Quien sea dueño de la fecha, fuera de la célula",
-        "El orden es siempre: las comprobaciones, luego el alcance mínimo, luego la fecha."
-       ],
-       [
-        "Empezar algo nuevo",
-        "Quien decide las apuestas",
-        "Se convierte en una apuesta, a la que se da forma y que se decide junto con las demás. No hay un backlog al cual añadirlo."
-       ]
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "acceptance",
-   "small": "Aceptación",
-   "title": "Aceptar el trabajo y traspasarlo",
-   "blocks": [
-    {
-     "p": "Una entrega vertical está <strong>demostrada</strong> cuando pasan sus pruebas, sus controles y sus revisiones. Está <strong>aceptada</strong> cuando el Responsable del resultado, o el cliente si lo hay, confirma que hace lo que se pidió. Son personas distintas que responden preguntas distintas, y un proyecto necesita ambas."
+     "p": "El trabajo de más de unas pocas semanas empieza con dos cosas: evidencia del problema y un responsable con nombre. Después los cimientos se construyen una sola vez, antes de cualquier funcionalidad."
     },
     {
      "ul": [
-      "<strong>La aceptación es contra las comprobaciones de la especificación y el número de la apuesta,</strong> no contra una demostración que salió bien.",
-      "<strong>Queda registrada:</strong> quién aceptó, qué, cuándo y cualquier condición asociada.",
-      "<strong>Al inicio se nombra a un cliente que aceptará el trabajo,</strong> y ese cliente ve software funcionando al menos cada semana."
+      "<strong>Un pipeline que puede rechazar un cambio:</strong> pruebas, comprobaciones de seguridad y un escaneo de secretos, que nadie puede saltarse.",
+      "<strong>Un sandbox para agentes,</strong> con el mínimo acceso que la tarea necesita.",
+      "<strong>Credenciales de mínimo acceso</strong> para personas, agentes, cuentas de servicio y pipelines, cada credencial de agente con un tope de gasto.",
+      "<strong>El inventario</strong> de todo lo que está en ejecución, cada elemento con un responsable.",
+      "<strong>El archivo de reglas para agentes.</strong> Breve: solo lo que un agente no puede averiguar por sí mismo.",
+      "<strong>Una vía pública para reportar una vulnerabilidad,</strong> con un tiempo de respuesta declarado."
      ]
     },
     {
-     "p": "Cuando un producto pasa a otro equipo, a un cliente o a operación estable, el traspaso es un paquete de traspaso, no una reunión:"
+     "p": "Los cimientos se demuestran con el uso: un cambio que ningún usuario notaría da la vuelta a todo el ciclo y se revierte."
+    }
+   ]
+  },
+  {
+   "id": "delivery",
+   "small": "Entrega",
+   "title": "A qué asiste el equipo, y a qué no",
+   "blocks": [
+    {
+     "p": "Cada entrega vertical da la vuelta al ciclo y llega a los usuarios en horas o días. Alrededor de eso, el equipo asiste a muy poco."
     },
     {
      "table": {
       "head": [
-       "En el paquete de traspaso",
-       "Por qué lo necesita el siguiente dueño"
+       "Cuándo",
+       "Qué"
       ],
       "rows": [
        [
-        "Los registros: qué está corriendo, quién tiene qué accesos y claves, qué dependencias y proveedores hay",
-        "No puedes hacer la guardia de lo que no puedes enumerar."
+        "Cada semana",
+        "La evidencia de usuarios reales llega al equipo, y se muestra software funcionando."
        ],
        [
-        "El runbook, ensayado una vez con el nuevo dueño",
-        "Cómo pausar, inspeccionar y recuperar."
+        "Cada semana, pequeño",
+        "Una persona toma una muestra de unos pocos cambios que se fusionaron sin una revisión línea por línea. Esto no está demostrado: no conocemos ningún proyecto que deje fusionar cambios sin leerlos, así que la comprobación existe para averiguar si es seguro."
        ],
        [
-        "El rastro de evidencia y los registros de decisión",
-        "Por qué se construyó así, y la prueba de que se comprobó."
+        "Cada trimestre",
+        "Se ensaya la guardia: quién tiene qué acceso, una restauración cronometrada, y los topes y la pausa donde puede moverse dinero."
        ],
        [
-        "El archivo de reglas de los agentes, el conjunto de fallos pasados y las versiones de modelo en uso",
-        "Para que los agentes del siguiente equipo empiecen donde terminaron los tuyos."
-       ],
-       [
-        "Hallazgos abiertos, puntos débiles conocidos y obligaciones pendientes",
-        "Nada se traspasa como terminado cuando no lo está."
-       ],
-       [
-        "Los topes, la pausa y quién puede usarlos",
-        "Los límites a las pérdidas no deben caducar el día del traspaso."
+        "Cuando el trabajo termina",
+        "Una decisión registrada: mantener, cambiar o retirar."
        ]
       ]
      }
+    },
+    {
+     "p": "El estado es una página generada a partir de las herramientas, nunca escrita a mano. No hay reunión diaria, ni informe semanal escrito, ni estimación en puntos, ni compromiso de sprint. Un hallazgo visto dos veces se convierte en una comprobación permanente, y eso reemplaza a la retrospectiva."
+    }
+   ]
+  },
+  {
+   "id": "bets",
+   "small": "Trabajo de producto nuevo",
+   "title": "Una apuesta, solo cuando la pregunta es si construir o no",
+   "blocks": [
+    {
+     "p": "El trabajo de producto nuevo empieza con una <strong>apuesta</strong> en una página: el problema y su evidencia, un número, un tiempo fijo con alcance que puede variar, y qué resultado detendría el trabajo. La evidencia de usuarios llega cada semana, y el trabajo termina con una decisión registrada."
+    },
+    {
+     "p": "Una apuesta no se aplica a migraciones, reemplazos, correcciones ni mantenimiento. Nadie se pregunta si hay que hacerlos."
+    }
+   ]
+  },
+  {
+   "id": "migration",
+   "small": "Migraciones",
+   "title": "Reemplazar algo que la gente ya usa",
+   "blocks": [
+    {
+     "ul": [
+      "<strong>Lista lo que existe.</strong> Cada función, cada integración y cada grupo de usuarios del sistema viejo.",
+      "<strong>Corre lo viejo y lo nuevo en paralelo</strong> y compara lo que producen.",
+      "<strong>Mueve a las personas por grupos,</strong> con un camino de vuelta para cada grupo.",
+      "<strong>\"Recortar alcance\" nunca quita lo que los usuarios ya tienen.</strong> Lo que se puede recortar es lo nuevo."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "teams",
+   "small": "Varios equipos",
+   "title": "Varios equipos en un mismo producto",
+   "blocks": [
+    {
+     "p": "Un solo equipo no necesita nada de esto. Varios equipos en el mismo producto añaden cuatro cosas."
+    },
+    {
+     "ul": [
+      "<strong>Una dirección por escrito</strong> que todos los equipos pueden leer.",
+      "<strong>Un responsable del conjunto,</strong> con una rama principal compartida y una demo integrada cada semana.",
+      "<strong>Dependencias declaradas entre equipos.</strong> Cada equipo construye contra una interfaz probada, no contra el código de otro equipo.",
+      "<strong>Fechas fijas con un piso.</strong> Cuando una fecha está en riesgo el orden es siempre: las comprobaciones, luego el alcance mínimo, luego la fecha."
+     ]
     }
    ]
   },
   {
    "id": "vendors",
    "small": "Proveedores",
-   "title": "Proveedores de modelos, auditores y otros proveedores",
+   "title": "Proveedores de modelos y otros proveedores",
    "blocks": [
     {
-     "p": "Un equipo operado con agentes depende de proveedores que los métodos anteriores nunca conocieron. Trata a un proveedor de modelos como un proveedor crítico, y resuelve estos puntos antes de la primera apuesta."
+     "p": "Las condiciones se acuerdan con un proveedor de modelos antes de enviarle cualquier dato de clientes o código privado."
     },
     {
      "table": {
       "head": [
-       "Acuerda o decide",
+       "Acordar o decidir",
        "Por qué"
       ],
       "rows": [
        [
-        "Qué puede hacer el proveedor con lo que le envías, y cuánto tiempo lo conserva",
+        "Qué puede hacer el proveedor con lo que envías, y cuánto tiempo lo conserva",
         "El código, los datos de clientes y los prompts salen todos de tus sistemas."
        ],
        [
-        "Qué datos no se envían nunca a ningún modelo",
-        "Se decide de antemano y se impone mediante accesos, no mediante una instrucción."
+        "Qué datos nunca se envían a ningún modelo",
+        "Se decide por adelantado y se hace cumplir con el acceso, no con una instrucción."
        ],
        [
-        "Aviso de cambios y retiros de modelos",
-        "Un modelo que cambió es un miembro del equipo que cambió. Necesitas tiempo para volver a ejecutar tus comprobaciones."
+        "Un tope de gasto que puedas fijar, y una forma de ver el gasto por ejecución",
+        "Consulta <a href=\"/costs/#control\">Costo</a>."
        ],
        [
-        "Un límite de gasto que puedas fijar y una forma de ver el gasto por ejecución",
-        "Consulta <a href=\"/costs/\">Presupuesto y control de costos</a>."
+        "Qué modelo está en uso, registrado",
+        "Cambiar un modelo vuelve a correr los fallos pasados antes de confiar en el nuevo."
        ],
        [
-        "Una salida: un segundo proveedor aprobado, y prompts que no dependan de las funciones de un solo proveedor",
-        "Una caída del proveedor o un cambio de precio debería frenarte, no detenerte."
-       ],
-       [
-        "Para auditorías y pruebas de penetración: reservadas al inicio, contra un commit con nombre",
+        "Auditorías y pruebas de penetración reservadas al inicio",
         "Toman semanas y no se pueden apurar al final."
        ]
       ]
@@ -279,19 +168,19 @@
   },
   {
    "id": "legal",
-   "small": "Legal y registros",
-   "title": "Preguntas para resolver con un abogado, una vez",
+   "small": "Legal",
+   "title": "Preguntas para resolver con un abogado, una sola vez",
    "blocks": [
     {
-     "p": "El estándar no da asesoría legal. Enumera lo que un equipo que construye con agentes debería tener respondido por escrito antes de lanzar."
+     "p": "El estándar no da asesoría legal. Lista lo que un equipo que construye con agentes debe tener respondido por escrito antes de lanzar."
     },
     {
      "ul": [
-      "<strong>Quién es dueño del código y del texto que produjo un modelo,</strong> según las condiciones de tu proveedor y la ley de tu país, y qué puedes prometerle a un cliente al respecto.",
-      "<strong>Si el código generado reproduce código con licencia,</strong> y qué análisis haces para detectarlo.",
-      "<strong>Qué datos personales guarda el producto, con qué base y por cuánto tiempo,</strong> incluido todo lo que se envía a un modelo.",
+      "<strong>De quién es el código y el texto que produjo un modelo,</strong> según las condiciones de tu proveedor y la ley de tu país, y qué puedes prometerle a un cliente al respecto.",
+      "<strong>Si el código generado reproduce código con licencia,</strong> y qué escaneo haces para detectarlo.",
+      "<strong>Qué datos personales guarda el producto, sobre qué base y por cuánto tiempo,</strong> incluido todo lo que se envía a un modelo.",
       "<strong>Cuánto tiempo debe conservarse el rastro de evidencia,</strong> y quién puede leerlo.",
-      "<strong>Qué se le permite decir a un cliente a una función de IA,</strong> ya que una empresa queda obligada por lo que dice su asistente.",
+      "<strong>Qué se le permite decir a un cliente a una funcionalidad de IA,</strong> ya que una empresa queda obligada por lo que dice su asistente.",
       "<strong>Quién es la persona con nombre</strong> cuando un regulador, un cliente o un tribunal pregunta quién aprobó un cambio."
      ]
     }
@@ -300,85 +189,74 @@
   {
    "id": "closing",
    "small": "Cierre",
-   "title": "Terminar bien un proyecto",
+   "title": "Terminar bien el trabajo",
    "blocks": [
     {
      "ul": [
-      "<strong>Decide por escrito</strong> que termina: el número de la apuesta, lo que se gastó, lo que se aprendió.",
-      "<strong>Revisa el proyecto y el método:</strong> qué etapa dejaba pasar cosas una y otra vez, qué regla costó más de lo que ahorró.",
-      "<strong>Traspasa o retira.</strong> No hay un tercer estado. Un sistema que no tiene dueño se apaga.",
-      "<strong>En el retiro:</strong> borra o devuelve los datos, revoca claves y accesos, cancela las cuentas con proveedores, quítalo de los registros y avisa a sus usuarios.",
-      "<strong>Archiva</strong> el rastro de evidencia y los registros de decisión durante el tiempo que exijan la ley o tus clientes."
+      "<strong>La decisión queda registrada:</strong> mantener, cambiar o retirar. Es también la aceptación del trabajo.",
+      "<strong>Lo que se mantiene sigue en el inventario con un responsable.</strong> El inventario, el runbook y el rastro de evidencia son el traspaso. No hay un paquete aparte.",
+      "<strong>Lo que se retira sale del inventario junto con sus datos y claves:</strong> datos borrados o devueltos, claves y accesos revocados, cuentas de proveedores canceladas, usuarios avisados.",
+      "<strong>No hay un tercer estado.</strong> Un sistema del que nadie es responsable se apaga."
      ]
     }
    ]
   }
  ],
  "lifecycle": {
-  "heading": "Un proyecto bajo Tandem",
-  "goal": "Selecciona una fase para ver quién responde por ella, qué produce y qué debe cumplirse antes de la siguiente. Los métodos anteriores tienen un nombre para cada una.",
+  "heading": "Un proyecto con Tandem",
+  "goal": "Selecciona una fase para ver quién responde por ella, qué produce y qué debe ser cierto antes de la siguiente. Los métodos anteriores tienen un nombre para cada una.",
   "labels": {
    "who": "Quién responde",
    "produces": "Produce",
    "exit": "Termina cuando",
    "elsewhere": "En otros métodos es",
    "once": "una vez",
-   "repeats": "cada apuesta",
    "always": "continuo"
   },
   "phases": [
    {
     "name": "Inicio",
     "when": "once",
-    "text": "Decide si se empieza siquiera. Enuncia el problema y su evidencia, da forma a la primera apuesta, nombra la célula y sus cuatro sombreros, y estima el total a partir de un conteo de entregas verticales por nivel.",
-    "who": "Responsable del resultado, con la firma de quien paga",
-    "produces": "La primera apuesta. Una estimación con un rango. Una persona con nombre para cada sombrero. La lista de riesgos del proyecto.",
-    "exit": "La apuesta tiene la firma de quien paga, la estimación tiene un rango y los riesgos tienen responsables.",
+    "text": "Para trabajo de más de unas pocas semanas. Decide si empezar o no: enuncia el problema y la evidencia que lo respalda, y nombra al responsable.",
+    "who": "Quien paga, y el responsable que nombra",
+    "produces": "Evidencia del problema. Un responsable con nombre. Para trabajo de producto nuevo, una apuesta de una página.",
+    "exit": "La evidencia está escrita y una persona responde por el trabajo.",
     "elsewhere": "Iniciación; el caso de negocio; \"puesta en marcha de un proyecto\""
    },
    {
     "name": "Cimientos",
     "when": "once",
-    "text": "Antes de cualquier funcionalidad: un pipeline que puede fallar, los entornos, los registros, credenciales separadas para cada agente, topes y una pausa. Después, una entrega vertical trivial llevada hasta producción para demostrar que el camino funciona.",
-    "who": "Custodio",
-    "produces": "Un pipeline en verde con un cambio real. Los registros. El archivo de reglas. Las condiciones con proveedores acordadas.",
-    "exit": "Un cambio que ningún usuario notaría recorrió todo el ciclo y se puede revertir.",
-    "elsewhere": "Diseño y preparación; \"sprint cero\"; el esqueleto andante (walking skeleton)"
+    "text": "Antes de cualquier funcionalidad: un pipeline que puede rechazar un cambio, un sandbox para agentes, credenciales de mínimo acceso, el inventario, el archivo de reglas y el canal de vulnerabilidades.",
+    "who": "El responsable",
+    "produces": "Un pipeline que ha rechazado un cambio real. Un sandbox y credenciales de mínimo acceso. El inventario. El archivo de reglas. Una vía para reportar una vulnerabilidad.",
+    "exit": "Un cambio que ningún usuario notaría ha dado la vuelta a todo el ciclo y se ha revertido.",
+    "elsewhere": "Diseño y preparación; \"sprint cero\"; el esqueleto andante"
    },
    {
     "name": "Entrega",
-    "when": "every bet",
-    "text": "Apuestas de dos o cuatro semanas. Cada entrega vertical recorre el ciclo y llega a los usuarios en horas o días. El alcance varía; la fecha y las comprobaciones no.",
-    "who": "Constructor para cada entrega vertical; Responsable del resultado para la apuesta",
-    "produces": "Cambios en producción, cada uno con su rastro de evidencia. El informe semanal.",
-    "exit": "Se acabó el tiempo, o se cumple la razón para parar.",
-    "elsewhere": "Implementación y verificación; sprints; construcción y pruebas"
-   },
-   {
-    "name": "Aceptación",
-    "when": "every bet",
-    "text": "El Responsable del resultado, o el cliente, confirma que lo lanzado hace lo que se pidió y mira si el número se movió. Luego decide: mantener, cambiar o parar.",
-    "who": "Responsable del resultado",
-    "produces": "Un registro de aceptación. Una decisión. La siguiente apuesta, o ninguna.",
-    "exit": "La decisión queda escrita y alguien ajeno a la célula vio el número.",
-    "elsewhere": "Aceptación de usuario; el límite de fase; la revisión del sprint"
+    "when": "continuous",
+    "text": "Cada entrega vertical da la vuelta al ciclo y llega a los usuarios en horas o días. Cada semana, la evidencia de usuarios reales llega al equipo y se muestra software funcionando.",
+    "who": "El responsable de cada cambio. En un cambio sensible, aprueba la segunda persona.",
+    "produces": "Cambios en producción, cada uno con su rastro de evidencia. Una página de estado generada a partir de las herramientas.",
+    "exit": "El trabajo termina con una decisión registrada.",
+    "elsewhere": "Implementación y verificación; sprints; construir y probar"
    },
    {
     "name": "Operación",
     "when": "continuous",
-    "text": "Desde el primer lanzamiento, lo que está corriendo queda bajo la guardia: accesos, configuración, dependencias, topes, recuperación y alertas. Continúa después de la última apuesta.",
-    "who": "Custodio para el sistema; Responsable del resultado para el número",
-    "produces": "Tableros, alertas, ensayos, sistemas parchados, revisiones de incidentes.",
-    "exit": "Nunca termina. Solo acaba por traspaso o por retiro.",
-    "elsewhere": "Mantenimiento; operación del servicio; operación continua (run)"
+    "text": "Desde el primer lanzamiento, lo que está en ejecución queda bajo la guardia: el inventario, el acceso, la configuración, las dependencias, los objetivos, la recuperación y las advertencias. Continúa después de que la construcción se detiene.",
+    "who": "El responsable con nombre de cada deber de la guardia",
+    "produces": "Alertas que llegan a una persona con nombre. Sistemas parchados. Un ensayo cronometrado cada trimestre. Revisiones de incidentes sin culpables.",
+    "exit": "Nunca termina. Solo se detiene cuando el sistema se retira.",
+    "elsewhere": "Mantenimiento; operación del servicio; operación (\"run\")"
    },
    {
-    "name": "Retiro",
+    "name": "Cierre",
     "when": "once",
-    "text": "Traspasa el producto a otro dueño con un paquete completo, o apágalo: datos borrados o devueltos, claves revocadas, proveedores cancelados, usuarios avisados.",
-    "who": "Custodio, con el Responsable del resultado",
-    "produces": "El paquete de traspaso, o un registro cerrado y un aviso a los usuarios.",
-    "exit": "Cada sistema, clave y conjunto de datos tiene un nuevo dueño o ya no existe.",
+    "text": "Una decisión registrada: mantener, cambiar o retirar. Lo que se mantiene sigue en el inventario con un responsable. Lo que se retira sale de él junto con sus datos y claves.",
+    "who": "El responsable",
+    "produces": "La decisión. Para lo que se retira: datos borrados o devueltos, claves revocadas, usuarios avisados.",
+    "exit": "Todo lo que está en el inventario tiene un responsable o ya no existe.",
     "elsewhere": "Cierre; desmantelamiento; \"cierre de un proyecto\""
    }
   ]

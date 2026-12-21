@@ -1,0 +1,339 @@
+{
+ "title": "El método",
+ "pills": [
+  "El estándar",
+  "personas y agentes",
+  "diez etapas"
+ ],
+ "lede": "Un método de trabajo para un equipo y sus agentes. Dice quién responde por un cambio, cuánta atención recibe cada cambio, a qué asiste el equipo, qué se deja por escrito y qué se mide. Todo lo que una máquina puede hacer es automático. Las personas se reservan para los puntos donde hace falta un juicio o alguien tiene que responder por el resultado.",
+ "sections": [
+  {
+   "id": "why",
+   "small": "Por qué",
+   "title": "Qué cambió debajo de los métodos anteriores",
+   "blocks": [
+    {
+     "p": "Scrum, Kanban y los demás se diseñaron cuando escribir código era el paso lento y caro. Racionan la construcción. Con agentes, construir toma minutos. Los pasos lentos están ahora a ambos lados: decidir qué vale la pena construir y demostrar que lo que volvió es correcto y seguro."
+    },
+    {
+     "p": "Tandem raciona esos dos. Mantiene a una persona donde hace falta una decisión o un juicio, y quita a todos del camino en todo lo demás. La reunión que solo informa el estado desaparece, porque las herramientas pueden informarlo. Una comprobación que una máquina puede correr la corre una máquina, en cada cambio."
+    }
+   ]
+  },
+  {
+   "id": "cycle",
+   "small": "El ciclo",
+   "title": "Diez etapas, y quién actúa en cada una",
+   "blocks": [
+    {
+     "p": "Todo cambio da la vuelta al mismo ciclo. El diagrama muestra qué pasa en cada etapa; la tabla de abajo muestra quién actúa y qué añade un cambio sensible."
+    },
+    {
+     "demo": "legacy:aiCycle"
+    },
+    {
+     "table": {
+      "head": [
+       "Etapa",
+       "En un cambio ordinario",
+       "Un cambio sensible añade"
+      ],
+      "rows": [
+       [
+        "<strong>1&nbsp;·&nbsp;Especificación</strong>",
+        "El responsable escribe lo que se quiere como comprobaciones que se pueden correr. Un agente ataca el borrador. Cada pregunta que la especificación deja abierta la responde una persona antes de la construcción.",
+        "La segunda persona la lee."
+       ],
+       [
+        "<strong>2&nbsp;·&nbsp;Plan</strong>",
+        "Un agente planifica y corta el trabajo a la medida. Nadie lee el plan salvo que añada una dependencia, un flujo de datos o un permiso.",
+        "Una persona lee el plan."
+       ],
+       [
+        "<strong>3&nbsp;·&nbsp;Pruebas</strong>",
+        "El agente constructor escribe las pruebas, incluidas las de llamadas simultáneas y de fallos a medio camino, y las demuestra rompiendo el código a propósito. Nadie las aprueba.",
+        "La segunda persona aprueba las pruebas y las bloquea antes de la construcción. Se escriben notas de amenazas; un agente las redacta."
+       ],
+       [
+        "<strong>4&nbsp;·&nbsp;Construcción</strong>",
+        "Los agentes construyen en un sandbox con el mínimo acceso que la tarea necesita.",
+        ""
+       ],
+       [
+        "<strong>5&nbsp;·&nbsp;Controles</strong>",
+        "Un pipeline automatizado que nadie puede saltarse: pruebas, comprobaciones de seguridad y un escaneo de secretos.",
+        ""
+       ],
+       [
+        "<strong>6&nbsp;·&nbsp;Revisión en&nbsp;frío</strong>",
+        "Un modelo que no escribió el cambio lo revisa sin el contexto del constructor. Una revisión es una muestra, no una prueba.",
+        ""
+       ],
+       [
+        "<strong>7&nbsp;·&nbsp;Aceptación</strong>",
+        "El responsable lee los hallazgos y acepta el cambio con su nombre.",
+        "La segunda persona revisa cada línea y aprueba. El autor nunca es quien aprueba."
+       ],
+       [
+        "<strong>8&nbsp;·&nbsp;Lanzamiento</strong>",
+        "Escalonado y reversible, de forma automática. Donde el canal de lanzamiento no puede escalonarse, el lanzamiento primero se congela y pasa un periodo de observación.",
+        "Lo que no se puede revertir tiene tope, se puede pausar y se ensaya."
+       ],
+       [
+        "<strong>9&nbsp;·&nbsp;Observación</strong>",
+        "Producción se vigila contra objetivos escritos, y cada alerta llega a una persona con nombre.",
+        ""
+       ],
+       [
+        "<strong>10&nbsp;·&nbsp;Decisión</strong>",
+        "Una decisión registrada: mantener, cambiar o retirar. Esta es también la aceptación del trabajo.",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "p": "<strong>En un cambio ordinario una persona actúa en dos puntos:</strong> al escribir la especificación y al aceptar el resultado. En un cambio sensible una persona actúa en cuatro: la especificación, el plan, las pruebas y la aceptación. En ambos casos una persona registra además la decisión cuando el trabajo termina, no en cada cambio."
+    },
+    {
+     "p": "<strong>La especificación decide.</strong> Ninguna etapa posterior rescata una especificación floja, y los defectos que sobreviven a un buen proceso suelen ser preguntas que la especificación dejó abiertas. El tiempo dedicado a responderlas es el mejor invertido del ciclo."
+    }
+   ]
+  },
+  {
+   "id": "loops",
+   "small": "La forma",
+   "title": "Tres bucles, uno dentro del otro",
+   "blocks": [
+    {
+     "demo": "legacy:threeLoops"
+    }
+   ]
+  },
+  {
+   "id": "tiers",
+   "small": "Atención",
+   "title": "Cuatro niveles de riesgo",
+   "blocks": [
+    {
+     "p": "La atención de una persona es lo más escaso del sistema, así que se gasta según el riesgo. El Nivel 0 y el Nivel 1 son cambios ordinarios. El Nivel 2 y el Nivel 3 son cambios sensibles. El pipeline calcula el piso del nivel a partir de los archivos que toca un cambio."
+    },
+    {
+     "demo": "legacy:tiers"
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "small": "Personas",
+   "title": "Quién responde por qué",
+   "blocks": [
+    {
+     "ul": [
+      "<strong>El responsable.</strong> Todo cambio tiene una persona con nombre que responde por él, desde la especificación hasta producción. Escribe la especificación, dirige a los agentes, lee los hallazgos y acepta el resultado. Un agente nunca es esa persona.",
+      "<strong>La segunda persona.</strong> Un cambio sensible tiene una segunda persona, independiente del autor, que aprueba las pruebas y revisa cada línea. La revisión de un modelo nunca la sustituye.",
+      "<strong>El responsable de un deber.</strong> Cada deber permanente de <a href=\"/watch/\">la guardia</a> tiene un responsable con nombre, y también todo lo que está en ejecución.",
+      "<strong>Los agentes</strong> no responden por nada. Hacen la mayor parte del tecleo: planificar, construir, probar, revisar. Cada uno tiene su propia identidad acotada y el mínimo acceso que su trabajo necesita."
+     ]
+    },
+    {
+     "p": "Aquí no hay roles fijos ni cargos. La responsabilidad sigue al cambio, al código y al deber. Una persona puede ser responsable de muchas cosas; el único límite es que en un cambio sensible el autor y quien aprueba son personas distintas."
+    }
+   ]
+  },
+  {
+   "id": "rhythm",
+   "small": "Ritmo",
+   "title": "A qué asiste el equipo",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Cuándo",
+       "Qué",
+       "Cómo"
+      ],
+      "rows": [
+       [
+        "Cada semana",
+        "Usuarios y una demo",
+        "La evidencia de usuarios reales llega al equipo, y se muestra software funcionando. Nunca diapositivas."
+       ],
+       [
+        "Cada semana, pequeño",
+        "Una muestra de lo que nadie leyó",
+        "Una persona lee unos pocos cambios que se fusionaron sin una revisión línea por línea. Esta comprobación no está demostrada: existe para averiguar si fusionar así es seguro. Mantenla pequeña."
+       ],
+       [
+        "Cada trimestre",
+        "Se ensaya la guardia",
+        "Quién tiene qué acceso, una restauración cronometrada, y los topes y la pausa donde puede moverse dinero."
+       ],
+       [
+        "Cuando el trabajo termina",
+        "Una decisión",
+        "Mantener, cambiar o retirar, dejada por escrito por el responsable."
+       ],
+       [
+        "Cuando llega una advertencia",
+        "Una decisión en un día",
+        "Pausar, poner un tope, o una razón escrita para no hacerlo."
+       ],
+       [
+        "Después de un incidente",
+        "Una revisión sin culpables",
+        "Termina como una prueba, una regla o un permiso retirado, y a las personas perjudicadas se les avisa y se les repara el daño."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "<strong>La vía rápida.</strong> Una corrección urgente no espera: primero se revierte, después se revisa. La declara una persona con nombre, nunca un agente. El cambio es el más pequeño que detiene el daño, la revisión completa ocurre dentro de dos días hábiles, y cada uso se cuenta."
+    },
+    {
+     "p": "<strong>Lo que no está aquí.</strong> Ni reunión diaria, ni informe semanal escrito, ni reunión de retrospectiva, ni estimación en puntos, ni compromiso de sprint. El estado es una página generada a partir de las herramientas. Las lecciones se conservan con una regla en lugar de una reunión: un hallazgo visto dos veces se convierte en una comprobación permanente."
+    },
+    {
+     "p": "<strong>Apuestas, solo para trabajo de producto nuevo.</strong> Cuando la pregunta es si construir algo o no, el trabajo se compromete como una apuesta: una página con el problema y su evidencia, un número, tiempo fijo con alcance variable, y el resultado que detendría el trabajo. Las apuestas no sirven para migraciones, reemplazos, correcciones ni mantenimiento. Para una migración: lista lo que existe, corre lo viejo y lo nuevo en paralelo, y mueve a las personas por grupos. Recortar alcance nunca quita lo que los usuarios ya tienen."
+    }
+   ]
+  },
+  {
+   "id": "records",
+   "small": "Registros",
+   "title": "Qué se deja por escrito, y quién lo hace",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Escrito por una persona",
+       "Redactado por un agente, firmado por una persona",
+       "Producido automáticamente"
+      ],
+      "rows": [
+       [
+        "<strong>La especificación</strong>: comprobaciones que se pueden correr, el nivel de riesgo y cada decisión que, de otro modo, el agente tomaría en silencio.",
+        "<strong>El registro de decisión</strong>, cuando cambia el diseño: diez líneas sobre por qué se construyó así.",
+        "<strong>El rastro de evidencia</strong> de cada cambio: su especificación, sus pruebas, la ejecución del pipeline, la revisión y el despliegue."
+       ],
+       [
+        "<strong>La apuesta</strong>, para trabajo de producto nuevo.",
+        "<strong>Notas de amenazas</strong>, en cambios sensibles.",
+        "<strong>El inventario</strong> de lo que está en ejecución y quién es su responsable."
+       ],
+       [
+        "<strong>La decisión</strong> del final.",
+        "<strong>El runbook</strong>: cómo pausar, inspeccionar y recuperar. El ensayo lo demuestra.",
+        "<strong>El registro de ejecución</strong>: paquetes, intentos, costos y cada resolución que tomó una persona."
+       ],
+       [
+        "<strong>El archivo de reglas</strong> para los agentes. Breve: solo lo que un agente no puede averiguar por sí mismo.",
+        "<strong>El contrato de salida</strong>, donde el producto tiene una funcionalidad de IA.",
+        "<strong>El registro de hallazgos</strong>: cada hallazgo y la comprobación en que se convirtió."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "No hay un paquete de traspaso aparte. El inventario, el runbook y el rastro de evidencia son el traspaso."
+    }
+   ]
+  },
+  {
+   "id": "numbers",
+   "small": "Números",
+   "title": "Qué se mide",
+   "blocks": [
+    {
+     "p": "Se calculan a partir de las herramientas. Nadie se reúne para leerlos; una persona mira cuando alguno se mueve."
+    },
+    {
+     "table": {
+      "head": [
+       "Número",
+       "Qué te dice"
+      ],
+      "rows": [
+       [
+        "Tiempo de entrega",
+        "Desde la especificación hasta demostrado en main. El mismo día para un cambio ordinario, menos de dos días para uno sensible."
+       ],
+       [
+        "Frecuencia de despliegue",
+        "Cada cuánto main llega a los usuarios, por canal de lanzamiento."
+       ],
+       [
+        "Tasa de fallos de cambio",
+        "La proporción de lanzamientos que necesitaron una corrección o una reversión."
+       ],
+       [
+        "Tiempo de restauración",
+        "Desde que algo se rompe hasta que vuelve a funcionar."
+       ],
+       [
+        "La cola de revisión",
+        "Cambios que esperan a una persona. Este es el límite de trabajo en curso: cuando pasa de dos por revisor, se deja de construir y se empieza a revisar."
+       ],
+       [
+        "Espera por una persona",
+        "La parte del tiempo de entrega que un cambio pasó esperando una decisión o una aceptación. Suele ser la parte más grande, y el primer lugar donde mirar cuando el trabajo va lento."
+       ],
+       [
+        "Hallazgos escapados",
+        "Hallazgos detectados más tarde que la etapa que debió detectarlos. Esto dice si las comprobaciones funcionan."
+       ],
+       [
+        "El número de la apuesta",
+        "Solo para trabajo de producto nuevo: el único número sobre el que se hizo la apuesta."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "time",
+   "small": "Tiempo",
+   "title": "Las personas son la parte lenta, a propósito",
+   "blocks": [
+    {
+     "p": "La generación de código ya no es lo que un cambio espera. Las máquinas ocupan menos de una hora de un cambio ordinario, y una persona alrededor de una hora más. Ese es el diseño: el tiempo de una persona se gasta donde hace falta una decisión o un juicio, y en ningún otro lugar."
+    },
+    {
+     "demo": "legacy:cycleTime"
+    },
+    {
+     "link": {
+      "href": "/estimate/",
+      "small": "Para quien planifica el trabajo",
+      "title": "Estimar un proyecto",
+      "text": "De un conteo de cambios por nivel de riesgo al tiempo, el costo y de quién son las horas."
+     }
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "small": "Siguiente",
+   "title": "Las otras dos partes",
+   "blocks": [
+    {
+     "link": {
+      "href": "/agents/",
+      "small": "Cómo se reparte el trabajo",
+      "title": "Agentes en acción",
+      "text": "Cómo se corta el trabajo para que quepa en un agente, por qué un informe es solo una afirmación, y los cuatro disparadores que envían una decisión a una persona."
+     }
+    },
+    {
+     "link": {
+      "href": "/watch/",
+      "small": "Lo que ya está en ejecución",
+      "title": "La guardia",
+      "text": "Los deberes permanentes sobre todo lo que está en producción y no se está cambiando. La mayoría de las pérdidas reales ocurren ahí."
+     }
+    }
+   ]
+  }
+ ]
+}

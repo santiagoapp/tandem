@@ -1,10 +1,9 @@
 {
- "title": "Scope and conformance",
+ "title": "Scope",
  "pills": [
-  "The standard",
-  "new in version 2.3"
+  "The standard"
  ],
- "lede": "What Tandem is for, what it governs, what it leaves to others, the words it uses, and what it means to say a team works to it. Other standards open with this. Versions before 2.3 did not.",
+ "lede": "What Tandem is for, what it governs, who it is written for, what it leaves to others, which parts apply only in some situations, and the words it uses in a fixed sense.",
  "sections": [
   {
    "id": "purpose",
@@ -17,9 +16,12 @@
     {
      "ul": [
       "<strong>It is a standard,</strong> so it says what must be true, not which tools to use.",
-      "<strong>It is a method,</strong> so it also says who does what, in what order, and how often.",
+      "<strong>It is a method,</strong> so it also says who acts, in what order, and how often.",
       "<strong>It is meant to be checked.</strong> Every rule can be answered yes or no for a given team on a given day."
      ]
+    },
+    {
+     "p": "It keeps only the steps where a person's judgment or answerability is needed. What a machine can do is automatic, and nobody attends a meeting whose only purpose is to report status."
     }
    ]
   },
@@ -38,33 +40,38 @@
       "rows": [
        [
         "<strong>A change</strong>",
-        "How one change goes from a written spec to a decision about its result, with a security duty and a piece of evidence at every stage.",
-        "<a href=\"/\">The cycle</a>"
-       ],
-       [
-        "<strong>What is already running</strong>",
-        "Standing duties for keys, access, configuration, dependencies, limits on loss, recovery and warnings.",
-        "<a href=\"/method/#s4\">The watch</a>"
+        "How one change goes from a written spec to a recorded decision about its result, in ten stages, with a security duty and a piece of evidence at every one.",
+        "<a href=\"/method/\">The method</a>"
        ],
        [
         "<strong>People and attention</strong>",
-        "Four roles, four risk tiers that set how much attention a change gets, and the rhythm of the team.",
+        "A named owner for every change, a second person on a sensitive one, four risk tiers that set how much attention a change gets, and what the team attends.",
         "<a href=\"/method/\">The method</a>"
        ],
        [
         "<strong>Agents</strong>",
-        "How work is cut to fit an agent, how agents are coordinated, and when one must stop and ask a person.",
+        "How work is cut to fit an agent, how an agent's report is checked, and when a decision must go to a person.",
         "<a href=\"/agents/\">Agents at work</a>"
        ],
        [
+        "<strong>What is already running</strong>",
+        "Nine standing duties, each with a named owner: the register, access, configuration, dependencies, targets and alerts, recovery, warnings, a way to report a vulnerability, and people who are harmed. Three more apply only to particular products.",
+        "<a href=\"/watch/\">The watch</a>"
+       ],
+       [
         "<strong>A project</strong>",
-        "How work starts, is accepted, handed over and retired; project risks; reporting; vendors.",
+        "How work starts, the foundations laid once before features, suppliers, how work ends, and what several teams on one product add.",
         "<a href=\"/project/\">Running a project</a>"
        ],
        [
         "<strong>Money and time</strong>",
-        "What a project costs, how to budget it, and how to control spend while it runs.",
-        "<a href=\"/costs/\">Budget and cost control</a>, <a href=\"/estimate/\">Estimate a project</a>"
+        "What the work costs, how spending is capped, and how to estimate a project from a count of slices by risk tier.",
+        "<a href=\"/costs/\">Cost</a>, <a href=\"/estimate/\">Estimate a project</a>"
+       ],
+       [
+        "<strong>The checklist</strong>",
+        "Every requirement as one numbered rule.",
+        "<a href=\"/rules/\">The rules</a>"
        ]
       ]
      }
@@ -77,7 +84,10 @@
    "title": "Who it is written for",
    "blocks": [
     {
-     "p": "The standard was written for one setting and adapted to five more. The default is a team of two to five people, called a pod, that owns its own releases, can reach its users, and sees results within weeks. <a href=\"/method/#s2\">Six profiles</a> say what changes for a solo developer, an early startup, a team that ships something it cannot recall, a regulated firm, and several pods on one product."
+     "p": "Tandem is written for a team that builds its software with AI agents, releases it itself, runs it afterwards, and can reach the people who use it. It names no team size. There are no fixed roles: ownership follows the code and the duty."
+    },
+    {
+     "p": "One requirement limits a person working alone: a sensitive change needs a second person, independent of the author, who approves it."
     },
     {
      "table": {
@@ -88,26 +98,85 @@
       "rows": [
        [
         "Version control and an automated pipeline",
-        "Every rule about proof depends on checks that run without a person."
+        "Every rule about proof depends on checks that run without a person and that nobody can skip."
        ],
        [
         "Work that can be checked by a test, a measurement or a named inspection",
         "An agent cannot know it has finished without a check."
        ],
        [
-        "A named person for each of the four roles",
+        "A named person who can own each change, and a second person for sensitive changes",
         "An agent can do the work. It cannot answer for it."
        ],
        [
-        "A second model, from a different provider where possible",
+        "A second model that did not write the change",
         "The model that wrote a change is never its only reviewer."
        ],
        [
         "A way to release to some users before all of them",
-        "Releases are staged and reversible."
+        "Releases are staged and reversible. Where the channel cannot be staged, the release is frozen and soaked first."
        ]
       ]
      }
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "small": "What applies when",
+   "title": "Parts that apply only in some situations",
+   "blocks": [
+    {
+     "p": "Most of the standard applies to every change and to everything running. The parts below apply only where their situation exists. Where it does not, skip them."
+    },
+    {
+     "table": {
+      "head": [
+       "Part",
+       "Applies when",
+       "Where"
+      ],
+      "rows": [
+       [
+        "<strong>Bets</strong>: one page with the problem and its evidence, one number, fixed time and variable scope, and what result would stop the work",
+        "The work is new product work, where the question is whether to build at all. Not for migrations, replacements, fixes or maintenance.",
+        "<a href=\"/method/\">The method</a>"
+       ],
+       [
+        "<strong>Standing caps and a tested pause</strong>",
+        "Money or irreplaceable data can move.",
+        "<a href=\"/watch/\">The watch</a>"
+       ],
+       [
+        "<strong>A written output contract</strong>, with evals that include hostile inputs",
+        "The product has an AI feature.",
+        "<a href=\"/watch/\">The watch</a>"
+       ],
+       [
+        "<strong>Terms agreed with a model provider</strong>",
+        "Customer data or private code is sent to it.",
+        "<a href=\"/watch/\">The watch</a>, <a href=\"/project/\">Running a project</a>"
+       ],
+       [
+        "<strong>Freeze and soak before release</strong>",
+        "The release channel cannot be staged: app stores, firmware, on-premise installations, contracts.",
+        "<a href=\"/method/\">The method</a>"
+       ],
+       [
+        "<strong>The manager agent</strong>",
+        "Several agents work at once. One agent needs no manager.",
+        "<a href=\"/agents/\">Agents at work</a>"
+       ],
+       [
+        "<strong>The additions for several teams</strong>: a written direction, one owner of the whole with a shared main branch and a weekly integrated demo, declared dependencies between teams, and fixed dates with a floor",
+        "Several teams work on one product.",
+        "<a href=\"/project/\">Running a project</a>"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The additions for a sensitive change are not on this list, because the risk tier decides them for every change. The pipeline computes the tier's floor from what the change touches. Its author may raise it and can never lower it."
     }
    ]
   },
@@ -120,40 +189,40 @@
      "table": {
       "head": [
        "Not covered",
-       "What to use instead, or how Tandem fits"
+       "What to do instead"
       ],
       "rows": [
        [
-        "Safety-critical systems: medical devices, avionics, industrial control",
-        "Your quality system is the lifecycle of record. Use the cycle as an inner loop under it."
-       ],
-       [
-        "Which model, agent tool or cloud to buy",
-        "Tandem states requirements a tool must meet, such as separate credentials per agent. It names no products."
-       ],
-       [
-        "Hiring, pay, careers and performance review",
-        "Out of scope. The roles are hats on a team, not job titles."
-       ],
-       [
-        "Research and model training",
-        "Work expected to fail most of the time. Use time-boxed probes with a decision rule."
+        "Safety-critical systems: medical devices, avionics, industrial control, anything where learning on live users is not allowed",
+        "Your quality system is the lifecycle of record. Use the cycle as an inner loop under it, never in its place."
        ],
        [
         "Volunteer open-source projects",
-        "No bets and no paid rhythm. Take the core rules as a contribution policy."
+        "There is no paid team and often nobody who can be named as answerable. Take the rules for every change as a contribution policy, and protect reviewer attention first."
+       ],
+       [
+        "Research and model training",
+        "Work that is expected to fail most of the time. Use time-boxed probes with a decision rule. A negative result is a finished piece of work."
+       ],
+       [
+        "Hiring, pay, careers and company budgets",
+        "Out of scope. Owning a change or a duty is not a job title. <a href=\"/costs/\">Cost</a> says what the work costs and how spending is capped, not how a company sets its budget."
+       ],
+       [
+        "Which model, agent tool or cloud to buy",
+        "Tandem states what a tool must allow, such as least access for every agent. It names no products."
        ],
        [
         "Sales, marketing and pricing",
-        "Out of scope, except that a bet names the number it expects to move."
+        "Out of scope, except that a bet names the one number it expects to move."
        ],
        [
         "Legal advice",
-        "The standard says what to check with a lawyer, such as who owns generated code. It does not answer those questions."
+        "Legal questions are settled once with a lawyer. The standard does not answer them."
        ],
        [
         "Portfolio and company strategy",
-        "Tandem starts at a bet. Choosing between products happens above it."
+        "Tandem starts at a change, and at a bet for new product work. Choosing between products happens above it."
        ]
       ]
      }
@@ -173,146 +242,85 @@
       ],
       "rows": [
        [
-        "<strong>Bet</strong>",
-        "A fixed amount of time committed to one outcome, with one number that should move and a written reason to stop."
+        "<strong>Owner</strong>",
+        "The named person who answers for a change from spec to production. An agent is never that person."
        ],
        [
-        "<strong>Slice</strong>",
-        "One checkable change that reaches users: one spec, one set of approved tests, one release."
+        "<strong>Second person</strong>",
+        "A person independent of the author who approves a sensitive change."
        ],
        [
-        "<strong>Packet</strong>",
-        "The unit of work handed to one agent: one outcome, one check, a declared scope and a budget."
+        "<strong>Team</strong>",
+        "The people who build and run the product. The standard fixes no size and no roles."
        ],
        [
-        "<strong>Handback</strong>",
-        "What an agent returns: what changed, the evidence, what was not done. It is a claim until checked."
-       ],
-       [
-        "<strong>Contract</strong>",
-        "The tests for a slice once a person has approved and locked them."
-       ],
-       [
-        "<strong>Tier</strong>",
-        "One of four levels of risk, set by what a change touches, that fix how it is proven, approved and released."
-       ],
-       [
-        "<strong>Pod</strong>",
-        "Two to five people working on one bet at a time."
-       ],
-       [
-        "<strong>Outcome owner, Builder, Verifier, Steward</strong>",
-        "The four roles. Each names what a person answers for."
+        "<strong>Agent</strong>",
+        "An AI model doing work with tools. A <strong>building agent</strong> writes the tests and the change. A <strong>reviewing agent</strong> is a second model that did not write it. Agents answer for nothing."
        ],
        [
         "<strong>Manager agent</strong>",
-        "The agent that splits, routes and checks other agents' work, and stops to ask a person at named triggers."
+        "The agent that splits, routes and checks the work of other agents. Used only when several agents work at once."
+       ],
+       [
+        "<strong>Slice</strong>",
+        "One change that goes round the cycle."
+       ],
+       [
+        "<strong>Packet</strong>",
+        "What one agent is handed: one outcome, one check, a declared scope, no open decisions, and a budget with a stop."
+       ],
+       [
+        "<strong>Risk tier</strong>",
+        "One of four levels, Tier 0 to Tier 3, set by what a change touches. One tier per packet."
+       ],
+       [
+        "<strong>Ordinary change</strong>",
+        "A change in Tier 0 or Tier 1. A person acts at two points: Spec and Accept."
+       ],
+       [
+        "<strong>Sensitive change</strong>",
+        "A change in Tier 2 or Tier 3. A person acts at four points: Spec, Plan, Tests and Accept. The decision is recorded when the work ends."
+       ],
+       [
+        "<strong>Cold review</strong>",
+        "A review by a second model that did not write the change and does not have the builder's context. One review is a sample, not proof."
        ],
        [
         "<strong>The watch</strong>",
-        "The standing duties for what is already running."
+        "The standing duties over what is already running, each with a named owner."
+       ],
+       [
+        "<strong>The register</strong>",
+        "The list of everything running, each item with an owner: systems, data, keys, dependencies, vendors."
+       ],
+       [
+        "<strong>Run ledger</strong>",
+        "The record of what the agents did, kept in the repository and written by the agents."
+       ],
+       [
+        "<strong>Findings ledger</strong>",
+        "The record of what was found and where. A finding seen twice becomes a permanent check."
+       ],
+       [
+        "<strong>Rules file</strong>",
+        "The short file of instructions for agents: only what an agent cannot find out for itself."
        ],
        [
         "<strong>Evidence trail</strong>",
-        "For any change in production: its spec, tests, pipeline run, reviews and release record, linked together."
+        "What links a change in production to its spec, tests, pipeline run, review and release. Produced automatically."
        ],
        [
-        "<strong>Decision request</strong>",
-        "A question sent to a person: options, consequences, a recommendation, and what happens while waiting."
-       ],
-       [
-        "<strong>Profile</strong>",
-        "A named adaptation of the default rules for a kind of team."
+        "<strong>Bet</strong>",
+        "For new product work only: one page with the problem and its evidence, one number, fixed time and variable scope, and what result would stop the work."
        ]
       ]
      }
+    },
+    {
+     "p": "Where a rule says \"must\", \"never\" or \"nobody\", it is a requirement. Numbers such as the sizing thresholds are our own starting points: replace them with your measurements. Everything in the reference product, the examples and the estimator's defaults is illustration."
     },
     {
      "p": "The curriculum has a longer glossary for technical terms."
-    }
-   ]
-  },
-  {
-   "id": "words",
-   "small": "Normative language",
-   "title": "Must, should and may",
-   "blocks": [
-    {
-     "table": {
-      "head": [
-       "Word",
-       "In Tandem it means",
-       "Where it appears"
-      ],
-      "rows": [
-       [
-        "<strong>Must</strong>",
-        "Required to claim conformance. No profile relaxes it.",
-        "The twenty-one core rules"
-       ],
-       [
-        "<strong>Should</strong>",
-        "The default. A named profile may replace it with that profile's version.",
-        "The four default rules"
-       ],
-       [
-        "<strong>May</strong>",
-        "Permitted. A choice left to the team.",
-        "Guidance, examples, the reference product"
-       ],
-       [
-        "<strong>Numbers</strong>",
-        "Starting points, unless a rule states one. Replace them with your own measurements.",
-        "Sizing rules, the estimator, cost tables"
-       ]
-      ]
-     }
-    },
-    {
-     "p": "Everything in the reference product, the examples and the estimator's defaults is illustration. Only the rules are requirements."
-    }
-   ]
-  },
-  {
-   "id": "conformance",
-   "small": "Conformance",
-   "title": "What it means to say you work to Tandem",
-   "blocks": [
-    {
-     "p": "There is no certifying body. A conformance claim is a statement a team makes about itself, so it must be specific enough to be checked by someone else."
-    },
-    {
-     "table": {
-      "head": [
-       "Claim",
-       "What must be true",
-       "Evidence"
-      ],
-      "rows": [
-       [
-        "<strong>Uses the cycle</strong>",
-        "The eight rules for the flow of changes hold for every change.",
-        "The evidence trail of any recent change."
-       ],
-       [
-        "<strong>Works to Tandem</strong>",
-        "All twenty-one core rules hold, and either the four defaults or a named profile's version of them.",
-        "The <a href=\"/method/\">self-check</a>, completed, with the profile and the version of the standard named."
-       ],
-       [
-        "<strong>Works to Tandem, verified</strong>",
-        "As above, and every rule has an owner and a link to its evidence, checked by someone outside the pod.",
-        "A dated record of that check, repeated at least once a year."
-       ]
-      ]
-     }
-    },
-    {
-     "ul": [
-      "<strong>State the version and the profile.</strong> \"We work to Tandem 2.3, Regulated profile\" can be checked. \"We follow Tandem\" cannot.",
-      "<strong>Record every exception.</strong> A rule the team skips is written down with its reason and an end date, and reviewed once per bet.",
-      "<strong>Partial claims are honest claims.</strong> \"We keep rules 1 to 8\" is better than an untrue \"we conform\"."
-     ]
     }
    ]
   },
@@ -330,19 +338,19 @@
       "rows": [
        [
         "PRINCE2, the PMBOK Guide or a stage-gate process",
-        "The delivery layer inside a stage. Your business case, stage boundaries and governance stay; <a href=\"/project/\">Running a project</a> shows how the pieces map."
+        "The delivery layer inside a stage. Your business case, stage boundaries and governance stay."
        ],
        [
         "Scrum",
-        "A replacement for sprint commitments and estimation in points. The regular review and the look at how the team works are kept."
+        "A replacement for sprint commitments, the daily meeting and estimation in points. The regular review of working software is kept. The findings ledger does the job of the retrospective meeting."
        ],
        [
         "Kanban",
-        "Compatible. Tandem's limit on work in progress is placed on review, not on building."
+        "Compatible. Tandem's limit on work in progress is the review queue, not the number of tasks being built."
        ],
        [
         "SAFe or another scaling framework",
-        "The method for one team. Their planning across teams does the job of Tandem's layer above the pod."
+        "The method for one team. Tandem adds only four things for several teams, so their planning across teams still does its job."
        ],
        [
         "ITIL or a service-management practice",
@@ -358,28 +366,13 @@
        ]
       ]
      }
-    }
-   ]
-  },
-  {
-   "id": "versions",
-   "small": "Versions",
-   "title": "How the standard itself changes",
-   "blocks": [
-    {
-     "ul": [
-      "<strong>A change to a core rule</strong> gives a new first number: 2 becomes 3.",
-      "<strong>A new part, or a changed default,</strong> gives a new second number: 2.2 becomes 2.3.",
-      "<strong>Corrections and clearer wording</strong> are published without a new number.",
-      "<strong>Every version says how far it was tested.</strong> Only version 1.0 was tested against real cases."
-     ]
     },
     {
      "link": {
-      "href": "/tests/#version-history",
-      "small": "Field tests",
-      "title": "Version history",
-      "text": "What each version added and how it was checked."
+      "href": "/compare/",
+      "small": "Background",
+      "title": "Other methods",
+      "text": "What ten established methods define, what Tandem keeps from them and what it leaves out."
      }
     }
    ]

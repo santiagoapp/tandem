@@ -1,11 +1,10 @@
 {
- "title": "Qué contienen otros métodos",
+ "title": "Otros métodos",
  "pills": [
-  "Contexto",
-  "nuevo en la versión 2.3",
+  "Antecedentes",
   "nuestra lectura de cada método"
  ],
- "lede": "Para encontrar lo que le faltaba a Tandem, enumeramos las partes que definen los métodos establecidos, desde el modelo en cascada hasta la ingeniería de confiabilidad de sitios (SRE), y contrastamos cada una con el estándar. Faltaban diez partes, que se añaden en la versión 2.3. Dos más solo están cubiertas en parte, y dos se dejan fuera a propósito.",
+ "lede": "Las partes que definen los métodos establecidos, desde el modelo en cascada hasta la ingeniería de confiabilidad de sitios (SRE), puestas junto a lo que Tandem hace con cada una: qué conserva, qué deja fuera y por qué, y de dónde vienen sus propias partes.",
  "sections": [
   {
    "id": "matrix",
@@ -20,81 +19,61 @@
   {
    "id": "found",
    "small": "Hallazgos",
-   "title": "Qué mostró la comparación",
+   "title": "Qué muestra la comparación",
    "blocks": [
     {
      "ul": [
-      "<strong>Tandem tenía las partes de entrega y le faltaba el marco que las rodea.</strong> Los métodos escritos para gestionar proyectos, sobre todo PRINCE2 y la PMBOK Guide, empiezan diciendo para qué sirven, a quién se aplican y cómo empieza y termina un proyecto. Tandem empezaba por la mitad.",
-      "<strong>El costo era el vacío más grande.</strong> Todo método de gestión de proyectos trata el presupuesto como un tema de primer orden. Tandem tenía un estimador y nada sobre cómo fijar o controlar un presupuesto.",
-      "<strong>Los métodos ágiles comparten los puntos ciegos de Tandem.</strong> Scrum, Kanban, la programación extrema y Shape Up dicen poco sobre declaraciones de alcance, presupuestos, proveedores o cierre. Suponen que una organización a su alrededor se encarga de eso. Un equipo pequeño que usa agentes a menudo no tiene esa organización.",
-      "<strong>La práctica de gestión de servicios cubre lo que los métodos de entrega ignoran.</strong> ITIL y la ingeniería de confiabilidad de sitios son donde la operación, los incidentes y los proveedores se tratan en serio. La guardia se apoyó en ellos; ahora la sección de proveedores también.",
+      "<strong>Los métodos de gestión de proyectos aportan el marco.</strong> PRINCE2 y la PMBOK Guide dicen para qué sirven, a quién se aplican y cómo empieza y termina un proyecto. Tandem toma la forma breve de cada cosa: un alcance, un inicio y un cierre.",
+      "<strong>Los métodos ágiles suponen una organización a su alrededor.</strong> Scrum, Kanban, Extreme Programming y Shape Up dicen poco sobre alcance, costo, proveedores o cómo termina el trabajo. Un equipo pequeño que usa agentes a menudo no tiene esa organización, así que Tandem dice lo mínimo sobre cada cosa.",
+      "<strong>La gestión de servicios cubre lo que los métodos de entrega ignoran.</strong> ITIL y la ingeniería de confiabilidad de sitios son donde las operaciones, los incidentes y los proveedores se tratan en serio. La guardia se apoya en ellos.",
+      "<strong>Mucho de lo que definen los métodos anteriores es reporte.</strong> Las reuniones diarias, los informes de estado y los registros de riesgos existen para que la gente pueda enterarse de lo que está pasando. Cuando las herramientas registran cada cambio, esa información se genera, no se escribe.",
       "<strong>Nada anterior cubre a los agentes.</strong> Ningún método escrito antes de 2023 dice cómo dimensionar el trabajo para un modelo, comprobar su informe o decidir cuándo debe detenerse y preguntar."
      ]
     }
    ]
   },
   {
-   "id": "added",
-   "small": "Versión 2.3",
-   "title": "Qué se añadió y qué no",
+   "id": "keeps",
+   "small": "El criterio aplicado",
+   "title": "Qué conserva Tandem, y qué deja fuera",
    "blocks": [
+    {
+     "p": "Una pregunta decidió cada parte: ¿hace falta aquí el juicio de una persona, o que una persona responda? Lo que una máquina puede hacer es automático. La reunión que solo informa el estado desaparece. Lo que queda es donde una persona debe decidir, o debe responder por el resultado."
+    },
     {
      "table": {
       "head": [
-       "Añadido en 2.3",
-       "Dónde",
-       "Tomado sobre todo de"
+       "Conservado de métodos anteriores",
+       "Por qué hace falta una persona"
       ],
       "rows": [
        [
-        "Alcance, aplicabilidad y lo que queda fuera del alcance",
-        "<a href=\"/scope/\">Alcance y conformidad</a>",
-        "PRINCE2, la PMBOK Guide, estándares al estilo ISO"
+        "Una especificación escrita con comprobaciones que se pueden correr",
+        "Solo una persona puede decir qué se quiere. Cada pregunta que la especificación deja abierta la responde una persona antes de la construcción."
        ],
        [
-        "Términos definidos y palabras normativas",
-        "<a href=\"/scope/\">Alcance y conformidad</a>",
-        "Estándares al estilo ISO, la Scrum Guide"
+        "Una persona con nombre que responde por cada cambio",
+        "Un agente puede hacer el trabajo. No puede responder por él."
        ],
        [
-        "Cómo declarar la conformidad",
-        "<a href=\"/scope/#conformance\">Alcance y conformidad</a>",
-        "Estándares al estilo ISO, PRINCE2"
+        "Un aprobador independiente, solo en cambios sensibles",
+        "Donde un error es costoso, una segunda persona revisa cada línea. La revisión de un modelo nunca sustituye a esa persona."
        ],
        [
-        "Un ciclo de vida del inicio al retiro",
-        "<a href=\"/project/\">Dirigir un proyecto</a>",
-        "Cascada, PRINCE2"
+        "Una revisión periódica de software funcionando, con evidencia de usuarios reales",
+        "Juzgar si el producto es el correcto es un juicio sobre personas."
        ],
        [
-        "Riesgos del proyecto",
-        "<a href=\"/project/#risks\">Dirigir un proyecto</a>",
-        "PRINCE2, la PMBOK Guide"
+        "Una decisión cuando el trabajo termina: mantener, cambiar o retirar",
+        "Alguien tiene que responder por si valió la pena construirlo."
        ],
        [
-        "Interesados e informes",
-        "<a href=\"/project/#reporting\">Dirigir un proyecto</a>",
-        "La PMBOK Guide"
+        "Un ensayo de la recuperación, cada trimestre",
+        "Una restauración que nunca se ha cronometrado es una esperanza. Las personas deben saber qué hacer."
        ],
        [
-        "Control de cambios al alcance",
-        "<a href=\"/project/#change\">Dirigir un proyecto</a>",
-        "PRINCE2, invertido para tiempo fijo y alcance variable"
-       ],
-       [
-        "Aceptación, traspaso y cierre",
-        "<a href=\"/project/#acceptance\">Dirigir un proyecto</a>",
-        "Cascada, PRINCE2, ITIL"
-       ],
-       [
-        "Proveedores y proveedores de modelos",
-        "<a href=\"/project/#vendors\">Dirigir un proyecto</a>",
-        "ITIL, la PMBOK Guide"
-       ],
-       [
-        "Presupuesto y control de costos",
-        "<a href=\"/costs/\">Presupuesto y control de costos</a>",
-        "La PMBOK Guide, PRINCE2"
+        "Una revisión de incidentes sin culpables",
+        "A las personas perjudicadas se les avisa y se les repara el daño, y ese es un deber de una persona."
        ]
       ]
      }
@@ -102,25 +81,168 @@
     {
      "table": {
       "head": [
-       "No añadido",
+       "Conservado, y automático",
+       "Qué lo hace"
+      ],
+      "rows": [
+       [
+        "Pruebas, comprobaciones de seguridad y un escaneo de secretos en cada cambio",
+        "Un pipeline que nadie puede saltarse."
+       ],
+       [
+        "Una revisión independiente de cada cambio",
+        "Una revisión en frío por un segundo modelo."
+       ],
+       [
+        "Lanzamiento escalonado y reversible",
+        "El pipeline de lanzamiento."
+       ],
+       [
+        "Vigilar producción contra objetivos escritos",
+        "El monitoreo, con cada alerta llegando a una persona con nombre."
+       ],
+       [
+        "Medidas de entrega y estado",
+        "Se calculan a partir de las herramientas. Una persona mira cuando alguna se mueve."
+       ],
+       [
+        "El rastro de evidencia, el inventario, el registro de ejecución y el registro de hallazgos",
+        "Se producen a medida que se hace el trabajo."
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Dejado fuera",
        "Por qué"
       ],
       "rows": [
        [
-        "Habilidades, formación y dotación de personal",
-        "El plan de estudios cubre las habilidades. La contratación, los salarios y las carreras difieren demasiado entre organizaciones como para estandarizarlos."
+        "Una reunión diaria",
+        "Informa el estado. El estado es una página generada a partir de las herramientas."
        ],
        [
-        "Portafolio y estrategia",
-        "Elegir entre productos es una decisión distinta de construir uno. SAFe y la PMBOK Guide lo cubren."
+        "Un informe de estado escrito",
+        "Lo mismo. Nunca se escribe a mano."
+       ],
+       [
+        "Una reunión de retrospectiva",
+        "Un hallazgo visto dos veces se convierte en una comprobación permanente. Eso cambia el siguiente trabajo sin una reunión."
+       ],
+       [
+        "Compromisos de sprint y estimación en puntos",
+        "Una estimación es un conteo de entregas verticales por nivel de riesgo. Para trabajo de producto nuevo el tiempo es fijo y el alcance cede."
+       ],
+       [
+        "Un registro de riesgos",
+        "El riesgo de un cambio es su nivel, calculado por el pipeline. Los riesgos permanentes son deberes de la guardia, cada uno con un responsable con nombre."
+       ],
+       [
+        "Roles fijos",
+        "La responsabilidad sigue al código y al deber. Nombrar a un responsable es obligatorio; un cargo no lo es."
+       ],
+       [
+        "Aprobación de cada plan y de cada conjunto de pruebas",
+        "En un cambio ordinario el agente constructor demuestra sus pruebas rompiendo el código a propósito. Una persona lee el plan y aprueba las pruebas solo en un cambio sensible."
+       ],
+       [
+        "Puertas de fase con aprobación formal entre etapas",
+        "Reemplazadas por evidencia en cada etapa y revisión fijada por el riesgo. Un equipo regulado conserva sus puertas y usa Tandem dentro de ellas."
+       ],
+       [
+        "Un paquete de traspaso",
+        "El inventario, el runbook y el rastro de evidencia son el traspaso."
+       ],
+       [
+        "Una declaración formal o un certificado",
+        "No hay organismo certificador. <a href=\"/rules/\">Las reglas</a> pueden responderse, cada una, con sí o no."
+       ],
+       [
+        "Apuestas para todo el trabajo",
+        "Una apuesta responde si construir o no. Una migración, una corrección o el mantenimiento no plantean esa pregunta."
+       ],
+       [
+        "Habilidades, dotación de personal, portafolio y estrategia",
+        "El plan de estudios cubre las habilidades. El resto difiere demasiado entre organizaciones como para estandarizarlo."
        ],
        [
         "Escalado detallado entre muchos equipos",
-        "Tandem tiene una capa corta por encima de la célula. No se ha probado, y una organización grande debería usar un marco de escalado a su alrededor."
+        "Tandem añade cuatro cosas para varios equipos. Una organización grande debería usar un marco de escalado alrededor."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "origins",
+   "small": "De dónde viene",
+   "title": "Qué toma Tandem, y qué cambia",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "De",
+       "Conserva",
+       "Cambia, para los agentes"
+      ],
+      "rows": [
+       [
+        "Shape Up",
+        "Tiempo fijo y alcance variable; una apuesta con una razón escrita para detenerse.",
+        "Las apuestas se aplican solo a trabajo de producto nuevo, donde la pregunta es si construir o no. El periodo de descanso entre ciclos de Shape Up no se adopta."
        ],
        [
-        "Puntos de control entre fases con aprobación formal",
-        "Reemplazados por evidencia en cada etapa y una revisión determinada por el riesgo. Un equipo regulado conserva sus puntos de control y usa Tandem dentro de ellos."
+        "Kanban",
+        "Limitar el trabajo en curso; tirar, no empujar.",
+        "El límite es la cola de revisión, porque la revisión es ahora el cuello de botella. Cuando pasa de dos por revisor, se deja de construir."
+       ],
+       [
+        "Extreme Programming",
+        "Pruebas primero, lanzamientos pequeños, propiedad compartida.",
+        "El agente constructor escribe las pruebas y las demuestra rompiendo el código a propósito. Una persona las aprueba solo en cambios sensibles."
+       ],
+       [
+        "Scrum",
+        "Una revisión periódica de software funcionando.",
+        "Se hace cada semana, con evidencia de usuarios reales. La reunión de retrospectiva se abandona en favor del registro de hallazgos. Los compromisos de sprint, la reunión diaria y la estimación en puntos se abandonan."
+       ],
+       [
+        "Descubrimiento continuo",
+        "Evidencia de usuarios cada semana; probar primero el supuesto más riesgoso.",
+        "El equipo que construye la escucha directamente, porque a menudo no hay un product manager aparte."
+       ],
+       [
+        "Lean Startup",
+        "Construir, medir, aprender; decidir por adelantado qué te haría detenerte.",
+        "Toda apuesta dice qué resultado detendría el trabajo, y todo trabajo termina en una decisión registrada: mantener, cambiar o retirar."
+       ],
+       [
+        "DevSecOps",
+        "Seguridad en cada etapa, automatizada, a cargo del equipo que construye.",
+        "Extendida a los agentes y al propio pipeline: ambos reciben el mínimo acceso que su trabajo necesita, y las herramientas se tratan como cambios."
+       ],
+       [
+        "Ingeniería de confiabilidad de sitios (SRE)",
+        "Objetivos escritos de confiabilidad, recuperación ensayada, revisiones sin culpables.",
+        "Toda revisión termina como una prueba, una regla o un permiso retirado, así que los agentes también aprenden de ella."
+       ],
+       [
+        "Team Topologies",
+        "Equipos pequeños que son dueños de lo que construyen y operan.",
+        "No se fija ningún tamaño de equipo. La responsabilidad sigue al código y al deber, y varios equipos en un mismo producto declaran sus dependencias entre sí."
+       ],
+       [
+        "Working backwards",
+        "Escribirlo en oraciones completas antes de construir.",
+        "La especificación escrita es también aquello a partir de lo cual construye el agente, así que sus comprobaciones deben poder correrse."
+       ],
+       [
+        "DORA",
+        "Cuatro medidas de entrega que predicen resultados.",
+        "Se conservaron las cuatro y se añadió la cola de revisión. Se calculan a partir de las herramientas, y nadie se reúne para leerlas."
        ]
       ]
      }
@@ -130,13 +252,14 @@
   {
    "id": "limits",
    "small": "Límites honestos",
-   "title": "Cuánto confiar en esta tabla",
+   "title": "Cuánto confiar en esta página",
    "blocks": [
     {
      "ul": [
       "<strong>Es nuestra lectura.</strong> Las marcas salen del texto principal de cada método tal como lo entendemos. Quienes practican cualquiera de ellos no estarán de acuerdo con algunas.",
       "<strong>Los métodos se practican de forma distinta a como están escritos.</strong> Muchos equipos de Scrum llevan presupuestos y registros de riesgos. La tabla registra lo que el método define, no lo que hacen quienes lo usan.",
-      "<strong>\"Cubierto\" significa que el estándar lo aborda,</strong> no que se haya demostrado que la respuesta funciona. Todo lo añadido en 2.3 está sin probar.",
+      "<strong>\"Cubierto\" significa que el estándar lo aborda,</strong> no que se haya demostrado que la respuesta funciona. Tandem todavía no ha sido usado por un equipo real.",
+      "<strong>Lo que se deja fuera es un juicio.</strong> Un equipo que descubra que necesita una de esas partes debería volver a añadirla y decir por qué.",
       "<strong>El modelo en cascada no tiene un texto único.</strong> Usamos el artículo de Royce de 1970 y el modelo en V tal como se enseña comúnmente."
      ]
     },
@@ -222,7 +345,6 @@
   ],
   "status": {
    "C": "cubierto",
-   "N": "añadido en 2.3",
    "P": "en parte",
    "O": "omitido"
   },
@@ -237,7 +359,7 @@
   "nobody": "ninguno de los diez",
   "rows": [
    {
-    "name": "Una declaración del alcance y de para quién es",
+    "name": "Una declaración del alcance y para quién es",
     "v": [
      1,
      2,
@@ -250,8 +372,8 @@
      2,
      0
     ],
-    "s": "N",
-    "t": "Añadido: <a href=\"/scope/\">Alcance y conformidad</a>."
+    "s": "C",
+    "t": "<a href=\"/scope/\">Alcance</a>: para qué sirve, para quién está escrito y qué no cubre."
    },
    {
     "name": "Términos definidos",
@@ -267,8 +389,8 @@
      2,
      1
     ],
-    "s": "N",
-    "t": "Añadido: trece términos con un significado fijo."
+    "s": "C",
+    "t": "Una lista breve de palabras con un sentido fijo, en la página <a href=\"/scope/#terms\">Alcance</a>."
    },
    {
     "name": "Cómo declarar que lo sigues",
@@ -284,11 +406,11 @@
      2,
      0
     ],
-    "s": "N",
-    "t": "Añadido: tres declaraciones, cada una con la evidencia que necesita. No existe un organismo certificador."
+    "s": "O",
+    "t": "Omitido. No hay organismo certificador ni declaración formal. <a href=\"/rules/\">Las reglas</a> son una lista de verificación, cada una respondida con sí o no."
    },
    {
-    "name": "Un ciclo de vida del inicio al cierre",
+    "name": "Un ciclo de vida de inicio a cierre",
     "v": [
      2,
      2,
@@ -301,11 +423,11 @@
      2,
      0
     ],
-    "s": "N",
-    "t": "Añadido: seis fases en <a href=\"/project/\">Dirigir un proyecto</a>."
+    "s": "P",
+    "t": "Un inicio con evidencia del problema y un responsable con nombre, cimientos puestos una sola vez, y un cierre con una decisión registrada, en <a href=\"/project/\">Dirigir un proyecto</a>. Cinco fases ligeras, sin puertas entre ellas."
    },
    {
-    "name": "Un caso de negocio o una justificación",
+    "name": "Un caso de negocio o justificación",
     "v": [
      1,
      2,
@@ -318,8 +440,8 @@
      1,
      0
     ],
-    "s": "C",
-    "t": "La apuesta: un número, números de resguardo y una razón escrita para parar."
+    "s": "P",
+    "t": "Solo para trabajo de producto nuevo: la apuesta, con el problema y su evidencia, un número, tiempo fijo y qué resultado detendría el trabajo. El resto del trabajo parte de la evidencia del problema y de un responsable con nombre."
    },
    {
     "name": "Requisitos y criterios de aceptación",
@@ -336,10 +458,10 @@
      0
     ],
     "s": "C",
-    "t": "La especificación, con comprobaciones que se pueden ejecutar."
+    "t": "La especificación, con comprobaciones que se pueden correr. Cada pregunta que deja abierta la responde una persona antes de la construcción."
    },
    {
-    "name": "Decisiones de arquitectura y diseño",
+    "name": "Arquitectura y decisiones de diseño",
     "v": [
      2,
      1,
@@ -353,7 +475,7 @@
      1
     ],
     "s": "C",
-    "t": "Registros de decisión. El plan de estudios enseña el diseño en sí."
+    "t": "Un registro de decisión cuando cambia el diseño, redactado por un agente y firmado por una persona. El plan de estudios enseña el diseño en sí."
    },
    {
     "name": "Roles y responsabilidades",
@@ -369,11 +491,11 @@
      2,
      1
     ],
-    "s": "C",
-    "t": "Cuatro roles, y una tabla de quién responde por cada etapa."
+    "s": "P",
+    "t": "Sin roles fijos. Todo cambio tiene un responsable con nombre, un cambio sensible tiene una segunda persona, y cada deber de la guardia tiene un responsable con nombre."
    },
    {
-    "name": "Gobierno y escalamiento de decisiones",
+    "name": "Gobernanza y escalamiento",
     "v": [
      1,
      2,
@@ -387,7 +509,7 @@
      0
     ],
     "s": "C",
-    "t": "Nueve disparadores que envían una decisión a una persona; la capa por encima de la célula."
+    "t": "Cuatro disparadores envían una decisión a una persona con nombre: significado, riesgo, acceso y todo lo que no se puede deshacer. Varios equipos en un mismo producto añaden un responsable del conjunto."
    },
    {
     "name": "Planificación y calendario",
@@ -403,8 +525,8 @@
      1,
      0
     ],
-    "s": "C",
-    "t": "Apuestas de duración fija con alcance variable."
+    "s": "P",
+    "t": "Sin sprints y sin compromisos. El trabajo de producto nuevo es una apuesta de tiempo fijo y alcance variable. Una migración lista lo que existe, corre lo viejo y lo nuevo en paralelo y mueve a las personas por grupos."
    },
    {
     "name": "Estimación",
@@ -421,7 +543,7 @@
      0
     ],
     "s": "C",
-    "t": "<a href=\"/estimate/\">Estimar un proyecto</a>: entregas verticales por nivel de riesgo."
+    "t": "<a href=\"/estimate/\">Estimar un proyecto</a>: un conteo de entregas verticales por nivel de riesgo. Sin puntos."
    },
    {
     "name": "Presupuesto y control de costos",
@@ -437,8 +559,8 @@
      1,
      0
     ],
-    "s": "N",
-    "t": "Añadido: <a href=\"/costs/\">Presupuesto y control de costos</a>."
+    "s": "P",
+    "t": "<a href=\"/costs/\">Costo</a>: los cinco tipos de costo, topes de gasto en las credenciales de agentes que la máquina hace cumplir, y un presupuesto con una parada en cada paquete. No se escribe ningún presupuesto dentro de una apuesta, y nadie compara lo real con lo estimado cada semana."
    },
    {
     "name": "Gestión de riesgos del proyecto",
@@ -454,8 +576,8 @@
      2,
      1
     ],
-    "s": "N",
-    "t": "Añadido: un registro corto de riesgos del proyecto. Los niveles de riesgo ya cubrían el riesgo de un cambio individual."
+    "s": "O",
+    "t": "Omitido. No hay registro de riesgos. El riesgo de un cambio es su nivel, con un piso calculado por el pipeline. Los riesgos permanentes son deberes de la guardia, cada uno con un responsable con nombre."
    },
    {
     "name": "Gestión de calidad y una definición de terminado",
@@ -472,7 +594,7 @@
      1
     ],
     "s": "C",
-    "t": "El contrato: pruebas aprobadas y bloqueadas por una persona."
+    "t": "Pruebas que el agente constructor escribe y demuestra rompiendo el código a propósito, un pipeline que nadie puede saltarse, y el responsable que acepta el cambio con su nombre. En un cambio sensible una segunda persona aprueba las pruebas y las bloquea antes de la construcción."
    },
    {
     "name": "Verificación y pruebas",
@@ -489,7 +611,7 @@
      2
     ],
     "s": "C",
-    "t": "Controles, una revisión en frío por un segundo modelo, revisión según el riesgo."
+    "t": "Controles, una revisión en frío por un segundo modelo, y en un cambio sensible una segunda persona que revisa cada línea."
    },
    {
     "name": "Control de cambios al alcance",
@@ -505,8 +627,8 @@
      2,
      0
     ],
-    "s": "N",
-    "t": "Añadido: una tabla de quién decide qué cede su lugar."
+    "s": "P",
+    "t": "Dentro de una apuesta, el tiempo es fijo y el alcance cede, nunca por debajo de lo que los usuarios ya tienen. El trabajo que cambiaría el alcance de una especificación va a una persona con nombre. No hay un proceso aparte de control de cambios."
    },
    {
     "name": "Gestión de lanzamientos y de configuración",
@@ -523,7 +645,7 @@
      2
     ],
     "s": "C",
-    "t": "Lanzamientos escalonados y reversibles; lo que no se puede revertir se ensaya y lleva un tope."
+    "t": "Lanzamientos escalonados y reversibles. Lo que no se puede revertir tiene tope, se puede pausar y se ensaya. La configuración, los flags y los permisos siguen la misma ruta escalonada que el código."
    },
    {
     "name": "Seguridad integrada en el trabajo",
@@ -543,7 +665,7 @@
     "t": "Un deber de seguridad en cada etapa del ciclo, y la guardia."
    },
    {
-    "name": "Operación, incidentes y niveles de servicio",
+    "name": "Operaciones, incidentes y niveles de servicio",
     "v": [
      1,
      0,
@@ -557,7 +679,7 @@
      2
     ],
     "s": "C",
-    "t": "La guardia: objetivos, alertas con una persona con nombre, topes, recuperación ensayada."
+    "t": "<a href=\"/watch/\">La guardia</a>: objetivos escritos, alertas que llegan a una persona con nombre, recuperación ensayada, y una decisión sobre una advertencia creíble en un día."
    },
    {
     "name": "Proveedores y adquisiciones",
@@ -573,8 +695,8 @@
      2,
      0
     ],
-    "s": "N",
-    "t": "Añadido: qué acordar con un proveedor de modelos y con un auditor."
+    "s": "P",
+    "t": "Los proveedores están en el inventario con un responsable, y las condiciones se acuerdan con un proveedor de modelos antes de enviarle datos de clientes o código privado. Sin proceso de adquisiciones."
    },
    {
     "name": "Interesados y comunicación",
@@ -590,8 +712,8 @@
      2,
      0
     ],
-    "s": "N",
-    "t": "Añadido: quién necesita saber qué, y un informe semanal de siete líneas."
+    "s": "P",
+    "t": "Sin informe de estado escrito. El estado es una página generada a partir de las herramientas, y cada semana se muestra software funcionando."
    },
    {
     "name": "Documentos y registros",
@@ -608,7 +730,7 @@
      0
     ],
     "s": "C",
-    "t": "Doce cosas que se dejan por escrito, y el rastro de evidencia."
+    "t": "Cuatro registros escritos por una persona, cuatro redactados por un agente y firmados por una persona, y cuatro producidos automáticamente, entre ellos el rastro de evidencia."
    },
    {
     "name": "Medidas de avance",
@@ -625,10 +747,10 @@
      2
     ],
     "s": "C",
-    "t": "Doce números. Ninguno es el \"porcentaje de avance\"."
+    "t": "Las cuatro medidas de entrega, la cola de revisión, el tiempo de espera por una persona y los hallazgos escapados, todos calculados a partir de las herramientas. Ninguna es el \"porcentaje completado\"."
    },
    {
-    "name": "Un ritmo de equipo con reuniones regulares",
+    "name": "Un ritmo de equipo con reuniones periódicas",
     "v": [
      0,
      0,
@@ -642,7 +764,7 @@
      0
     ],
     "s": "C",
-    "t": "Un reporte diario por escrito, una demo semanal, la apuesta."
+    "t": "Sin reunión diaria. Cada semana, evidencia de usuarios reales y una demo de software funcionando. Cada trimestre, se ensaya la guardia."
    },
    {
     "name": "Mirar atrás y mejorar el método",
@@ -659,7 +781,7 @@
      2
     ],
     "s": "C",
-    "t": "Cada hallazgo se archiva contra la etapa que debió detectarlo; la célula revisa el método en cada apuesta."
+    "t": "Sin reunión de retrospectiva. Un hallazgo visto dos veces se convierte en una comprobación permanente, y toda revisión de incidentes termina como una prueba, una regla o un permiso retirado."
    },
    {
     "name": "Trabajo entre varios equipos",
@@ -676,7 +798,7 @@
      1
     ],
     "s": "P",
-    "t": "Una capa corta por encima de la célula. Sin probar, y mucho más delgada que SAFe."
+    "t": "Cuatro añadidos: una dirección por escrito, un responsable del conjunto, dependencias declaradas entre equipos y fechas fijas con un piso. Mucho más ligero que SAFe."
    },
    {
     "name": "Orientación para adaptarlo",
@@ -693,7 +815,7 @@
      0
     ],
     "s": "C",
-    "t": "Seis perfiles."
+    "t": "<a href=\"/scope/#when\">Qué se aplica y cuándo</a>: las partes que se aplican solo en algunas situaciones."
    },
    {
     "name": "Aceptación, traspaso y cierre",
@@ -709,8 +831,8 @@
      2,
      0
     ],
-    "s": "N",
-    "t": "Añadido: la aceptación como decisión registrada, un paquete de traspaso y el retiro."
+    "s": "C",
+    "t": "La aceptación es una decisión registrada: mantener, cambiar o retirar. El inventario, el runbook y el rastro de evidencia son el traspaso. Lo que se retira sale del inventario junto con sus datos y claves."
    },
    {
     "name": "Asuntos legales y de cumplimiento",
@@ -727,7 +849,7 @@
      0
     ],
     "s": "P",
-    "t": "Añadido como una lista de preguntas para resolver con un abogado. El estándar no da asesoría legal."
+    "t": "Las cuestiones legales se resuelven una sola vez con un abogado. El estándar no da asesoría legal."
    },
    {
     "name": "Habilidades, formación y dotación de personal",
@@ -744,7 +866,7 @@
      1
     ],
     "s": "O",
-    "t": "Se deja fuera a propósito. El plan de estudios, en su propio sitio, enseña las habilidades. La contratación y los salarios no se cubren."
+    "t": "Omitido a propósito. El plan de estudios, en su propio sitio, enseña las habilidades. La contratación y los salarios no se cubren."
    },
    {
     "name": "Portafolio y estrategia",
@@ -761,7 +883,7 @@
      0
     ],
     "s": "O",
-    "t": "Se deja fuera a propósito. Tandem empieza en una apuesta."
+    "t": "Omitido a propósito. Tandem empieza en un cambio, y en una apuesta cuando es trabajo de producto nuevo."
    },
    {
     "name": "Delegar trabajo en agentes de IA, y cuándo debe decidir una persona",

@@ -1,0 +1,162 @@
+{
+ "title": "The watch",
+ "pills": [
+  "The standard",
+  "standing duties",
+  "what is already running"
+ ],
+ "lede": "The cycle governs what is changing. The watch governs what is already running. Many real incidents, and most of the money lost in them, involved no code change at all: a key that too many people held, a configuration pushed everywhere at once, a warning nobody had to answer. These duties carry more weight than anything in the cycle.",
+ "sections": [
+  {
+   "id": "duties",
+   "small": "The duties",
+   "title": "Standing duties, each with a named owner",
+   "blocks": [
+    {
+     "demo": "legacy:watch"
+    },
+    {
+     "table": {
+      "head": [
+       "Duty",
+       "What it requires",
+       "How often"
+      ],
+      "rows": [
+       [
+        "<strong>The register</strong>",
+        "Everything running is on a list with an owner: systems, data, keys, dependencies, vendors. What has no owner is switched off, with its data and keys.",
+        "Kept by the tools, read quarterly"
+       ],
+       [
+        "<strong>Least access</strong>",
+        "People, agents, service accounts and pipelines have the least access their job needs. Limits are credentials, never instructions. Backups are out of reach of anything that can delete production.",
+        "Re-justified quarterly"
+       ],
+       [
+        "<strong>Everything that alters production</strong>",
+        "Configuration, flags, permissions and operator commands take the same staged path as code.",
+        "On every such change"
+       ],
+       [
+        "<strong>The supply chain</strong>",
+        "Dependencies and tools are changes: pinned, no automatic merging, a cooling-off period. A critical patch has an owner and a deadline.",
+        "On every update"
+       ],
+       [
+        "<strong>Targets and alerts</strong>",
+        "Production is watched against written targets, and every alert reaches a named person.",
+        "All the time"
+       ],
+       [
+        "<strong>Recovery</strong>",
+        "Restoring from backup, rolling back, and working without your own tools are rehearsed and timed.",
+        "Rehearsed quarterly"
+       ],
+       [
+        "<strong>Warnings</strong>",
+        "A credible warning about something live gets a decision within a day: pause, cap, or a written reason not to.",
+        "Within a day"
+       ],
+       [
+        "<strong>Vulnerability reports</strong>",
+        "A public way to report a flaw, with a stated response time and a named person who answers.",
+        "Always open"
+       ],
+       [
+        "<strong>People who are harmed</strong>",
+        "When something goes wrong, the people affected are told and put right. Their reports count as evidence, not as noise.",
+        "Every incident"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "applies",
+   "small": "Where it applies",
+   "title": "Three duties for particular products",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "If",
+       "Then"
+      ],
+      "rows": [
+       [
+        "Money or irreplaceable data can move",
+        "<strong>Caps and a pause.</strong> Standing limits on how much can move, and a pause someone can reach, in force at all times and tested every quarter. Not only during a release."
+       ],
+       [
+        "The product has an AI feature",
+        "<strong>An output contract.</strong> What the feature may state, promise and do, and what it must refuse, checked by evals that include hostile inputs on every change."
+       ],
+       [
+        "Customer data or private code is sent to a model provider",
+        "<strong>Terms agreed first.</strong> What may be sent, what the provider may keep, and what it may train on are settled before anything is sent."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "fast-lane",
+   "small": "Urgent fixes",
+   "title": "The fast lane: revert first, review after",
+   "blocks": [
+    {
+     "p": "Staging everything must not make an emergency slower. When something live is causing harm, the first move is to go back to the last good state, and the review comes after."
+    },
+    {
+     "ul": [
+      "A named person declares it. An agent never does.",
+      "The change is the smallest that stops the harm: a revert, a flag turned off, a cap lowered, the pause.",
+      "The full review happens within two working days.",
+      "Each use is counted. A fast lane used often is a sign the staged path is too slow."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rehearsal",
+   "small": "Every quarter",
+   "title": "The rehearsal",
+   "blocks": [
+    {
+     "p": "Once a quarter the owners of the duties do three things, and write down how long each took."
+    },
+    {
+     "ul": [
+      "<strong>Access.</strong> Read the list of who and what can reach production, and remove what cannot be justified.",
+      "<strong>Recovery.</strong> Restore from a backup and roll back a release, on the clock.",
+      "<strong>Caps and the pause,</strong> where money can move: trip them on purpose and check that they hold."
+     ]
+    },
+    {
+     "p": "A duty that has never been rehearsed is a document, not a control."
+    }
+   ]
+  },
+  {
+   "id": "incident",
+   "small": "When it goes wrong",
+   "title": "After an incident",
+   "blocks": [
+    {
+     "p": "The review has no blame in it and one fixed ending: a test, a rule or a removed permission. A lesson that lives only in a document will be forgotten; a lesson that is a check cannot be. The people who were harmed are told what happened and put right."
+    },
+    {
+     "link": {
+      "href": "/rules/",
+      "small": "Check your team",
+      "title": "The rules",
+      "text": "The whole standard as a list to tick."
+     }
+    }
+   ]
+  }
+ ]
+}

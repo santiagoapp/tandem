@@ -10,5 +10,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> { c
 
 export default async function Page({ params }: Props) {
   const { locale } = await params; setRequestLocale(locale);
-  return <><LocBar page="compare" /><DocPage doc={await loadDoc(locale as Locale, 'compare')} /></>;
+  return <><LocBar page="compare" /><DocPage doc={await loadDoc(locale as Locale, 'compare')} locale={locale as Locale} /></>;
 }

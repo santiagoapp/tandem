@@ -9,19 +9,19 @@ export default function install(window, __) {
   const D = window.PATH_DEMOS || (window.PATH_DEMOS = {});
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const STG = [__(0), __(1), __(2), __(3), __(4), __(5), __(6), __(7), __(8), __(9)];
-  const ROLE = { O: __(10), B: __(11), V: __(12), S: __(13) };
+  const ROLE = { O: __(10), S: __(13) }; // O: the owner of the change. S: the second person, who acts only on sensitive changes (Tier 2 and 3).
 
   // Per tier, per stage: minutes of machine time, minutes of attention by role, minutes waiting for a person (working hours).
   // [machine, {role: minutes}, wait]
   const T = [
     { name: __(14), label: __(15), eg: __(16), model: 1, dec: 0,
-      st: [[1, { B: 5 }, 0], [0, {}, 0], [0, {}, 0], [5, {}, 0], [5, {}, 0], [0, {}, 0], [0, { V: 2 }, 0], [2, {}, 0], [0, {}, 0], [0, {}, 0]] },
+      st: [[1, { O: 5 }, 0], [0, {}, 0], [0, {}, 0], [5, {}, 0], [5, {}, 0], [0, {}, 0], [0, { O: 2 }, 0], [2, {}, 0], [0, {}, 0], [0, {}, 0]] },
     { name: __(17), label: __(18), eg: __(19), model: 8, dec: 0.5,
-      st: [[2, { O: 10, B: 25 }, 0], [3, { B: 5 }, 0], [5, { V: 15 }, 20], [20, {}, 0], [8, {}, 0], [5, { V: 10 }, 0], [0, { V: 20 }, 120], [15, { B: 5 }, 0], [0, {}, 0], [0, { O: 5, B: 5 }, 0]] },
+      st: [[2, { O: 35 }, 0], [3, {}, 0], [5, {}, 0], [20, {}, 0], [8, {}, 0], [5, {}, 0], [0, { O: 10 }, 30], [15, { O: 5 }, 0], [0, {}, 0], [0, { O: 10 }, 0]] },
     { name: __(20), label: __(21), eg: __(22), model: 30, dec: 1.5,
-      st: [[3, { O: 20, B: 60, V: 10 }, 0], [5, { B: 10, S: 5 }, 30], [8, { V: 45 }, 60], [40, {}, 0], [12, {}, 0], [10, { V: 20, B: 5 }, 0], [0, { V: 90 }, 240], [180, { B: 10, S: 5 }, 0], [0, {}, 0], [0, { O: 10, B: 10 }, 0]] },
+      st: [[3, { O: 80, S: 10 }, 0], [5, { O: 10, S: 5 }, 30], [8, { S: 45 }, 60], [40, {}, 0], [12, {}, 0], [10, { O: 5, S: 20 }, 0], [0, { S: 90 }, 240], [180, { O: 10, S: 5 }, 0], [0, {}, 0], [0, { O: 20 }, 0]] },
     { name: __(23), label: __(24), eg: __(25), model: 120, dec: 3,
-      st: [[5, { O: 60, B: 150, V: 30 }, 0], [10, { B: 30, S: 30 }, 120], [15, { V: 120 }, 240], [90, {}, 0], [20, {}, 0], [20, { V: 45, B: 15 }, 0], [0, { V: 240, B: 240 }, 480], [240, { B: 60, S: 60 }, 480], [0, {}, 0], [0, { O: 30, B: 30 }, 0]] }
+      st: [[5, { O: 210, S: 30 }, 0], [10, { O: 30, S: 30 }, 120], [15, { S: 120 }, 240], [90, {}, 0], [20, {}, 0], [20, { O: 15, S: 45 }, 0], [0, { O: 240, S: 240 }, 480], [240, { O: 60, S: 60 }, 480], [0, {}, 0], [0, { O: 60 }, 0]] }
   ];
   // Why each stage costs what it does. Shown on the page so a manager can disagree with a specific line.
   const WHY = [
@@ -82,22 +82,22 @@ export default function install(window, __) {
     ['rework', __(122), 0, 70, 5, 20, '%'], ['waitx', __(123), 25, 800, 25, 100, '%'], ['modelx', __(124), 25, 400, 25, 100, '%'],
     ['tools', __(125), 0, 5000, 100, 1200, '$'], ['audit', __(126), 0, 150000, 5000, 40000, '$'], ['auditd', __(127), 0, 60, 1, 15, '']
   ];
-  const OVERHEAD = 2.5, WATCH = 2, SETUP = 40, COOL = 1.25, REDO = 0.5; // hours per person per week of rhythm; Steward hours per week on the watch; hours to set up a new product; cool-down; share of a slice repeated on rework
+  const OVERHEAD = 1.25, WATCH = 2, SETUP = 40, REDO = 0.5; // hours per person per week of rhythm (the weekly hour with users and the demo, plus the quarterly rehearsal spread over the quarter); hours per week on the watch; hours to set up a new product; share of a slice repeated on rework
   function calc(v, o) {
     o = o || {}; const n = [v.n0, v.n1, v.n2, v.n3], rw = Math.min(0.9, (v.rework / 100) * (o.rw || 1)), wx = (v.waitx / 100) * (o.wx || 1), mx = o.mx || 1, ppl = v.people + (o.plus || 0);
-    let mach = 0, attn = 0, wait = 0, model = 0, lead = 0, slices = 0; const role = { O: 0, B: 0, V: 0, S: 0 };
+    let mach = 0, attn = 0, wait = 0, model = 0, lead = 0, slices = 0; const role = { O: 0, S: 0 };
     T.forEach((t, k) => { const p = per(t), f = n[k] * (1 + rw * REDO); slices += n[k];
       mach += f * p.m * mx; attn += f * (p.a + t.dec * 5); wait += f * (p.w + t.dec * 60) * wx; model += n[k] * (1 + rw) * t.model * (v.modelx / 100);
       Object.keys(role).forEach(r => { role[r] += f * p.role[r]; }); role.O += f * t.dec * 5;
       lead += f * (p.m * mx + p.a + (p.w + t.dec * 60) * wx); });
-    const setup = v.fresh ? SETUP * 60 : 0; attn += setup; role.S += setup;
-    const capDay = ppl * Math.max(0.5, v.focus - OVERHEAD / 5) * 60 - WATCH * 60 / 5;     // minutes of slice work the pod can give per day
+    const setup = v.fresh ? SETUP * 60 : 0; attn += setup; role.O += setup;
+    const capDay = ppl * Math.max(0.5, v.focus - OVERHEAD / 5) * 60 - WATCH * 60 / 5;     // minutes of slice work the team can give per day
     const byPeople = attn / Math.max(30, capDay), byFlow = lead / (480 * 2 * ppl);       // two slices in flight per person
-    const days = Math.max(Math.max(byPeople, byFlow) * COOL, v.n3 ? v.auditd + 3 : 0), weeks = days / 5;
+    const days = Math.max(Math.max(byPeople, byFlow), v.n3 ? v.auditd + 3 : 0), weeks = days / 5;
     const ohHours = weeks * (ppl * OVERHEAD + WATCH), hours = attn / 60 + ohHours;
     const cost = { people: hours * v.rate, model, tools: v.tools * weeks / 4.35, audit: v.n3 * v.audit };
-    const pod = ppl * 40 * weeks * v.rate;
-    return { pod, slices, mach, attn, wait, role, days, weeks, hours, cost, total: cost.people + cost.model + cost.tools + cost.audit, bound: byPeople >= byFlow ? 'people' : 'flow', byPeople, byFlow, ppl };
+    const team = ppl * 40 * weeks * v.rate;
+    return { team, slices, mach, attn, wait, role, days, weeks, hours, cost, total: cost.people + cost.model + cost.tools + cost.audit, bound: byPeople >= byFlow ? 'people' : 'flow', byPeople, byFlow, ppl };
   }
   D.estimate = el => {
     const v = { fresh: false }; IN.forEach(x => v[x[0]] = x[5]);
@@ -113,12 +113,12 @@ export default function install(window, __) {
       const warn = [];
       if (v.people === 1 && (v.n2 || v.n3)) warn.push(__(136));
       if (v.people === 2 && v.n3) warn.push(__(137));
-      if (r.role.V / r.attn > 0.45 && v.people > 1) warn.push(__(138));
+      if (r.role.S / r.attn > 0.45 && v.people > 1) warn.push(__(138));
       if (!r.slices) warn.push(__(139));
       const sens = [[__(140), calc(v, { mx: 0.5 })], [__(141), calc(v, { wx: 0.5 })], [__(142), calc(v, { rw: 0.5 })], [__(143), calc(v, { plus: 1 })]].map(s => [s[0], r.days - s[1].days, r.total - s[1].total]);
-      const smax = Math.max(...sens.map(s => Math.abs(s[1])), 0.1), bets = Math.ceil(r.weeks / 4), c = r.cost;
+      const smax = Math.max(...sens.map(s => Math.abs(s[1])), 0.1), c = r.cost;
       const roleRows = Object.keys(ROLE).map(k => [ROLE[k], r.role[k] / 60]).filter(x => x[1] > 0.05);
-      out.innerHTML = `<div class="stats est"><div><b>${wk(r)}${__(161)}${wk(lo)}${__(162)}${wk(hi)}${__(163)}${money(r.total)}${__(164)}${money(lo.total)}${__(165)}${money(hi.total)}</small></div><div><b>${Math.round(r.hours)}${__(166)}${Math.round(r.mach / 60)}${__(167)}${bets}${__(168)}${bets > 1 ? __(144) : ''}${__(169)}${warn.map(w => `<p class="verdict warn">${esc(w)}</p>`).join('')}${__(170)}${r.bound === 'people' ? __(145) : __(146)}</b>${r.bound === 'people' ? `${__(147)}${Math.round((r.ppl * Math.max(0.5, v.focus - OVERHEAD / 5) * 60 - WATCH * 12) / 60)}${__(148)}${Math.round(r.attn / 60)}${__(149)}` : `${__(150)}`}${__(171)}${Math.round(r.mach / (r.mach + r.attn) * 100)}${__(172)}${Math.round(c.model / r.total * 100)}${__(173)}${Math.round(r.hours)}${__(174)}${v.rate}</td><td class="num">${money(c.people)}${__(175)}${r.slices}${__(176)}${money(c.model)}${__(177)}${(r.weeks / 4.35).toFixed(1)}${__(178)}${money(c.tools)}</td></tr>${v.n3 ? `${__(151)}${v.n3}${__(152)}${money(c.audit)}</td></tr>` : ''}${__(179)}${money(r.total)}${__(180)}${r.slices ? money(r.total / r.slices) : ''}${__(181)}${money(r.pod)}${__(182)}${roleRows.map(x => `<tr><td>${x[0]}</td><td class="num">${Math.round(x[1])} h</td></tr>`).join('')}${__(183)}${Math.round(r.hours - r.attn / 60)}${__(184)}${sens.map(s => `<div class="r"><b>${esc(s[0])}</b><span class="tr"><i class="t2" style="width:${Math.max(0, s[1] / smax * 100).toFixed(1)}%"></i></span><span class="n">${s[1] > 0.2 ? __(153) + (Math.round(s[1] * 2) / 2) + __(154) : __(155)}${s[2] < -1 ? __(156) + money(-s[2]) + __(157) : s[2] > 1 ? __(158) + money(s[2]) + __(159) : ''}</span></div>`).join('')}${__(185)}${assets(v, r).map(a => `<li><strong>${a[0]}${__(160)}${a[1]}</li>`).join('')}</ul>`;
+      out.innerHTML = `<div class="stats est"><div><b>${wk(r)}${__(161)}${wk(lo)}${__(162)}${wk(hi)}${__(163)}${money(r.total)}${__(164)}${money(lo.total)}${__(165)}${money(hi.total)}</small></div><div><b>${Math.round(r.hours)}${__(166)}${Math.round(r.mach / 60)}${__(167)}${r.slices}${__(168)}${r.slices === 1 ? '' : __(144)}${__(169)}${warn.map(w => `<p class="verdict warn">${esc(w)}</p>`).join('')}${__(170)}${r.bound === 'people' ? __(145) : __(146)}</b>${r.bound === 'people' ? `${__(147)}${Math.round((r.ppl * Math.max(0.5, v.focus - OVERHEAD / 5) * 60 - WATCH * 12) / 60)}${__(148)}${Math.round(r.attn / 60)}${__(149)}` : `${__(150)}`}${__(171)}${Math.round(r.mach / (r.mach + r.attn) * 100)}${__(172)}${Math.round(c.model / r.total * 100)}${__(173)}${Math.round(r.hours)}${__(174)}${v.rate}</td><td class="num">${money(c.people)}${__(175)}${r.slices}${__(176)}${money(c.model)}${__(177)}${(r.weeks / 4.35).toFixed(1)}${__(178)}${money(c.tools)}</td></tr>${v.n3 ? `${__(151)}${v.n3}${__(152)}${money(c.audit)}</td></tr>` : ''}${__(179)}${money(r.total)}${__(180)}${r.slices ? money(r.total / r.slices) : ''}${__(181)}${money(r.team)}${__(182)}${roleRows.map(x => `<tr><td>${x[0]}</td><td class="num">${Math.round(x[1])} h</td></tr>`).join('')}${__(183)}${Math.round(r.hours - r.attn / 60)}${__(184)}${sens.map(s => `<div class="r"><b>${esc(s[0])}</b><span class="tr"><i class="t2" style="width:${Math.max(0, s[1] / smax * 100).toFixed(1)}%"></i></span><span class="n">${s[1] > 0.2 ? __(153) + (Math.round(s[1] * 2) / 2) + __(154) : __(155)}${s[2] < -1 ? __(156) + money(-s[2]) + __(157) : s[2] > 1 ? __(158) + money(s[2]) + __(159) : ''}</span></div>`).join('')}${__(185)}${assets(v, r).map(a => `<li><strong>${a[0]}${__(160)}${a[1]}</li>`).join('')}</ul>`;
     }
     const assets = (v, r) => [
       [__(186), `${v.people}${__(188)}${v.n2 || v.n3 ? __(187) : ''}`],
