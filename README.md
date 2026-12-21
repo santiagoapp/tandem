@@ -2,7 +2,7 @@
 
 A standard for building software with AI agents, by Santiago Pereira.
 
-Live: https://santiagoapp.github.io/tandem/
+Live: https://santiagoapp.github.io/tandem/ · [Español](https://santiagoapp.github.io/tandem/es/) · [中文](https://santiagoapp.github.io/tandem/zh/)
 
 Tandem has four parts, each interactive:
 

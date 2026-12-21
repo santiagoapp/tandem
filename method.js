@@ -31,7 +31,7 @@
   const LANE = ['A person', 'An AI agent', 'Automation'];
 
   D.aiCycle = el => {
-    let i = 0, turn = 1, timer = null; const CX = 380, CYc = 218, R = 172, BW = 88, BH = 34, N = CY.length;
+    let i = 0, turn = 1, timer = null; const CX = 380, CYc = 218, R = 172, BW = 104, BH = 34, N = CY.length;
     const ang = k => (-90 + k * 360 / N) * Math.PI / 180, pt = (a, r) => [CX + (r || R) * Math.cos(a), CYc + (r || R) * Math.sin(a)];
     const gap = a => { const tx = Math.abs(Math.sin(a)), ty = Math.abs(Math.cos(a)); return (Math.min(tx > .01 ? (BW / 2) / tx : 1e9, ty > .01 ? (BH / 2) / ty : 1e9) + 5) / R; };
     el.innerHTML = `<div class="hd">The cycle: DevSecOps with AI in it</div>

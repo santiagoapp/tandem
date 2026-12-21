@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tandem</title>
+<meta name="tandem-langs" content="en es zh">
+<meta name="claude:search" content="Tandem: an interactive standard for building software with AI agents. A ten-stage DevSecOps cycle, a working method for small teams and their agents (roles, risk tiers, a manager agent, when a person decides), a reference product (a small neobank run with agents), field tests, and a curriculum of ten chapters and eighty lessons with animations, diagrams, AI labs and checks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=29">
+</head>
+<body>
+<header class="topbar"><button class="menu-btn" id="menu-btn" aria-label="打开菜单" aria-expanded="false" aria-controls="rail"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button><a href="#map"><b>Tandem</b></a><span id="top-where"></span></header>
+<div class="shell">
+  <aside class="rail" id="rail">
+    <div class="rail-top"><a class="brand" href="#map"><svg class="logo" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1D1D1F"/><circle cx="14" cy="18" r="7" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="22" cy="18" r="7" fill="none" stroke="#fff" stroke-width="2.4"/></svg><span><b>Tandem</b><small>与 AI 代理协作构建软件的标准</small></span></a><button class="rail-close" id="rail-close">完成</button></div>
+    <div class="rail-search"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" id="rail-q" placeholder="搜索课程" aria-label="搜索课程" autocomplete="off"></div>
+    <ol class="rail-hits" id="rail-hits" aria-live="polite"></ol>
+    <nav aria-label="栏目"><ol class="stops" id="stops"></ol></nav>
+    <div class="overall"><div class="ov-head"><b>你的进度</b><small id="sync">保存在此浏览器中</small></div><div class="bar"><i id="overall-bar"></i></div><small id="overall-text"></small><small id="labs-text"></small></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="view"></main>
+  <footer class="site-foot"><span class="ded">献给我挚爱的 Leidy 和我的儿子 Joaquín。</span><span>© 2026 Santiago Pereira · Tandem，版本 <span id="foot-v">2.2</span></span><span>内容 <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · 代码 <a href="https://github.com/santiagoapp/tandem/blob/main/LICENSE">MIT</a> · <a href="https://github.com/santiagoapp/tandem/blob/main/CONTRIBUTING.md">参与贡献</a> · <a href="https://github.com/santiagoapp/tandem">GitHub 源码</a></span></footer>
+</div>
+<script src="content.js?v=29"></script>
+<script src="ailabs.js?v=29"></script>
+<script src="flaws.js?v=29"></script>
+<script src="glossary.js?v=29"></script>
+<script src="extra.js?v=29"></script>
+<script src="extra2.js?v=29"></script>
+<script src="demos.js?v=29"></script>
+<script src="sessions.js?v=29"></script>
+<script src="visuals.js?v=29"></script>
+<script src="algos.js?v=29"></script>
+<script src="algos2.js?v=29"></script>
+<script src="thread.js?v=29"></script>
+<script src="method.js?v=29"></script>
+<script src="agents.js?v=29"></script>
+<script src="estimate.js?v=29"></script>
+<script src="fieldtests.js?v=29"></script>
+<script src="live.js?v=29"></script>
+<script src="app.js?v=29"></script>
+</body>
+</html>

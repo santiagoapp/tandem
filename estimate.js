@@ -37,7 +37,7 @@
     ['Agent build time', '20 minutes for an ordinary slice', 'A median of 13 minutes per issue-sized task.', 'AIDev, 2025'],
     ['Review reading speed', 'At most 400 changed lines in a sitting', '200 to 400 lines per review and sessions under an hour find most defects.', 'SmartBear and Cisco, 2006'],
     ['Start to finish', 'About 5 working hours for an ordinary slice', 'A quarter of teams ship a change in under a day. The median is between a day and a week.', 'DORA, 2025'],
-    ['Model spend', '$8 for an ordinary slice, $30 sensitive, $120 irreversible', 'About $13 per developer per active day with one agent. Setups with several agents use roughly 7 to 15 times the tokens of a single one.', 'Anthropic documentation, 2025 and 2026'],
+    ['Model spend', '$8 for an ordinary slice, $30 sensitive, $120 irreversible', 'About $13 per developer per active day with one agent. Setups with several agents use roughly 2 to 7 times the tokens of a single agent.', 'Anthropic documentation, 2025 and 2026'],
     ['A person-hour', '$60', 'Fully loaded: about $93 in the United States, $45 to $75 in Western Europe, $40 to $60 in Latin America.', 'Derived from national wage statistics, 2025'],
     ['Tooling', '$1,200 a month', '$215 to $295 a month for a lean team of five, $800 to $1,600 with heavy agent use.', 'List prices, December 2026'],
     ['An outside audit', '$40,000 and 15 working days', '$25,000 to $100,000 and 2 to 12 weeks for a typical smart-contract audit.', 'Audit firms\' published guides, 2026'],
