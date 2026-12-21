@@ -1,0 +1,32 @@
+{
+  "tagline": "A standard for building with AI agents",
+  "description": "Tandem: a standard for building software with AI agents. A ten-stage cycle, a working method for small teams and their agents, and a way to estimate a project.",
+  "menu": "Open the menu",
+  "done": "Done",
+  "language": "Language",
+  "sections": "Sections",
+  "onThisPage": "On this page",
+  "groups": {
+    "standard": "The standard",
+    "learn": "Learn it",
+    "curriculum": "Curriculum"
+  },
+  "nav": {
+    "method": "The method",
+    "agents": "Agents at work",
+    "estimate": "Estimate a project",
+    "tests": "Field tests",
+    "map": "Overview",
+    "path": "The core path",
+    "glossary": "Glossary"
+  },
+  "dedication": "Dedicated to my beloved Leidy and my son Joaquín.",
+  "versionLine": "Tandem, version {version}",
+  "content": "Content",
+  "code": "Code",
+  "contribute": "Contribute",
+  "source": "Source on GitHub",
+  "search": "Search lessons",
+  "progress": "Your progress",
+  "saved": "Saved in this browser"
+}

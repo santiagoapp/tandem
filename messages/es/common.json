@@ -1,0 +1,32 @@
+{
+  "tagline": "Un estándar para construir con agentes de IA",
+  "description": "Tandem: un estándar para construir software con agentes de IA. Un ciclo de diez etapas, un método de trabajo para equipos pequeños y sus agentes, y una forma de estimar un proyecto.",
+  "menu": "Abrir el menú",
+  "done": "Listo",
+  "language": "Idioma",
+  "sections": "Secciones",
+  "onThisPage": "En esta página",
+  "groups": {
+    "standard": "El estándar",
+    "learn": "Apréndelo",
+    "curriculum": "Plan de estudios"
+  },
+  "nav": {
+    "method": "El método",
+    "agents": "Agentes en acción",
+    "estimate": "Estimar un proyecto",
+    "tests": "Pruebas de campo",
+    "map": "Visión general",
+    "path": "La ruta esencial",
+    "glossary": "Glosario"
+  },
+  "dedication": "Dedicado a mi amada Leidy y a mi hijo Joaquín.",
+  "versionLine": "Tandem, versión {version}",
+  "content": "Contenido",
+  "code": "Código",
+  "contribute": "Contribuir",
+  "source": "Código fuente en GitHub",
+  "search": "Buscar lecciones",
+  "progress": "Tu progreso",
+  "saved": "Guardado en este navegador"
+}

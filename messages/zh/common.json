@@ -1,0 +1,32 @@
+{
+  "tagline": "与 AI 代理协作构建软件的标准",
+  "description": "Tandem：与 AI 代理协作构建软件的标准。十个阶段的周期、面向小团队及其代理的工作方法，以及估算项目的方式。",
+  "menu": "打开菜单",
+  "done": "完成",
+  "language": "语言",
+  "sections": "栏目",
+  "onThisPage": "本页内容",
+  "groups": {
+    "standard": "本标准",
+    "learn": "学习",
+    "curriculum": "课程"
+  },
+  "nav": {
+    "method": "方法",
+    "agents": "工作中的代理",
+    "estimate": "估算项目",
+    "tests": "实地检验",
+    "map": "概览",
+    "path": "核心路径",
+    "glossary": "术语表"
+  },
+  "dedication": "献给我挚爱的 Leidy 和我的儿子 Joaquín。",
+  "versionLine": "Tandem，版本 {version}",
+  "content": "内容",
+  "code": "代码",
+  "contribute": "参与贡献",
+  "source": "GitHub 源码",
+  "search": "搜索课程",
+  "progress": "你的进度",
+  "saved": "保存在此浏览器中"
+}
