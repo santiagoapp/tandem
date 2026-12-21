@@ -1,6 +1,0 @@
-:HL["/tandem/next/_next/static/chunks/0tdtp_p-bbnji.css","style"]
-:HL["https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap","style"]
-3:[["children",{"s":"__PAGE__","h":160}]]
-2:[["children",{"s":{"n":"page","t":"d","k":"method","s":[]},"h":131136,"c":"$Q3"}]]
-1:[["children",{"s":{"n":"locale","t":"d","k":"en","s":[]},"h":393248,"c":"$Q2"}]]
-0:{"b":"jcLm0UXZHwj71mUVwGVOZ","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
